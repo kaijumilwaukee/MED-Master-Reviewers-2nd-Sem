@@ -1,0 +1,5 @@
+# MED YL2 Master Reviewers, 2nd Semester
+
+| Subject | Prelims | Midterms | Finals |
+| --- | --- | --- | --- |
+| PHARM20 | [Open](PHARM20-2S-Prelims.html) | | |
