@@ -4736,6 +4736,10 @@ html[data-export] .rv-sec{content-visibility:visible!important}
 [data-fill-row]>*{flex:1 1 160px;min-width:min(100%,160px);box-sizing:border-box}
 [data-fill-row="170"]>*{flex-basis:170px}
 html[data-theme="dark"] mark{background:#6B5A16;color:#FFF7DC;}
+/* MR-PATCH case chart dark */
+html[data-theme="dark"] [data-case-chart]{background:color-mix(in srgb, #E9B65C 7%, var(--card)) !important;border-color:color-mix(in srgb, #E9B65C 28%, var(--card)) !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}
+html[data-theme="dark"] [data-case-chart] > div:first-child{border-bottom-color:color-mix(in srgb, #E9B65C 45%, var(--card)) !important}
+html[data-theme="dark"] [data-case-chart] div{border-color:color-mix(in srgb, #E9B65C 16%, var(--card))}
 html[data-theme="dark"] [data-sec-hdr]{filter:none !important}
 html[data-theme="dark"]{--mech-tx-mix:30%;--mech-box:color-mix(in srgb, var(--card) 90%, #fff);--mech-ring:55%;--mech-ring-base:var(--ink)}
 @supports (color: oklch(from red l c h)){html:not([data-theme="dark"]){--ac-dk:oklch(from color-mix(in srgb, var(--ac) 86%, #14101C) min(l, 0.52) c h);--ac-solid:oklch(from color-mix(in srgb, var(--ac) 92%, #14101C) min(l, 0.54) c h);--comp-tx:oklch(from color-mix(in srgb, var(--comp) 92%, #14101C) min(l, 0.52) c h)}html[data-theme="dark"]:root{--ac-dk:oklch(from color-mix(in srgb, var(--ac) 62%, #FFFFFF) max(l, 0.8) c h);--ac-solid:oklch(from color-mix(in srgb, var(--ac) 84%, #05060A) min(l, 0.54) c h);--comp-tx:oklch(from color-mix(in srgb, var(--comp) 62%, #FFFFFF) max(l, 0.8) c h)}}
