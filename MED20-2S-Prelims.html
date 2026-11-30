@@ -4641,9 +4641,6 @@ html[data-theme="dark"]{
 }
 body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);line-height:1.68;-webkit-font-smoothing:antialiased;}
 html{color-scheme:light dark;font-size:clamp(16px,calc(12.5px + 0.28vw + 0.22vh),19.5px);}
-html[data-compact="1"]{font-size:clamp(13.5px,calc(10.5px + 0.24vw + 0.18vh),16px);}
-html[data-compact="1"] body{line-height:1.5;}
-@media print{html[data-compact="1"]{font-size:16px;}}
 mark{background:#FDF3D4;}
 *{box-sizing:border-box;}
 a{color:var(--ac);}
@@ -4746,8 +4743,6 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
           <sc-if value="{{ modeMenuOpen }}">
             <div data-menu="1" style="{{ modeMenuStyle }}"><div style="width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:7px;border-radius:10px;background:var(--surface);border:0;box-shadow:0 1px 3px rgba(0,0,0,.10),0 14px 34px rgba(0,0,0,.16)">
               <button onClick="{{ toggleRecall }}" role="switch" title="Hide in-lecture answers so you can self-test" data-tap="1" style="{{ swRecallBtn }}" style-hover="background:color-mix(in srgb, var(--ink) 6%, transparent)"><span style="{{ swRecallLbl }}">Recall</span><span style="{{ swRecallTrack }}"><span style="{{ swRecallKnob }}"></span></span></button>
-              <button onClick="{{ toggleTheme }}" role="switch" title="Switch between light and dark" data-tap="1" style="{{ swDarkBtn }}" style-hover="background:color-mix(in srgb, var(--ink) 6%, transparent)"><span style="{{ swDarkLbl }}">Dark mode</span><span style="{{ swDarkTrack }}"><span style="{{ swDarkKnob }}"></span></span></button>
-              <button onClick="{{ toggleCompact }}" role="switch" title="Smaller text and tighter spacing to fit more on screen" data-tap="1" style="{{ swCompBtn }}" style-hover="background:color-mix(in srgb, var(--ink) 6%, transparent)"><span style="{{ swCompLbl }}">Compress</span><span style="{{ swCompTrack }}"><span style="{{ swCompKnob }}"></span></span></button>
               <div style="height:0.5px;background:color-mix(in srgb, var(--ink) 13%, transparent);margin:5px 8px"></div>
               <button onClick="{{ goTemplates }}" title="Answer templates and study patterns" data-tap="1" style="{{ templatesStyle }}" style-hover="background:color-mix(in srgb, var(--ink) 6%, transparent)"><span style="flex:1 1 auto;text-align:left">Templates</span><sc-if value="{{ isTemplates }}"><svg width="13" height="10" viewBox="0 0 14 11" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M1.2 5.6 L5 9.4 L12.8 1.6"></path></svg></sc-if></button>
             </div></div>
@@ -9015,8 +9010,10 @@ class Component extends DCLogic {
     var savedTheme = null;
     try { savedTheme = localStorage.getItem("reviewer:theme"); } catch(e){}
     try { if(localStorage.getItem("reviewer:rail") === "hide") this.setState({railHide: true}); } catch(e){}
-    try { if(localStorage.getItem("reviewer:compact") === "1"){ document.documentElement.setAttribute("data-compact","1"); this.setState({compact:true}); } } catch(e){}
-    if(savedTheme){ document.documentElement.setAttribute("data-theme", savedTheme); this.setState({theme: savedTheme}); }
+    /* MR-PATCH device theme */ var selfT = this, mqT = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    var applySys = function(){ var t = mqT && mqT.matches ? "dark" : "light", d = document.documentElement; d.setAttribute("data-theme", t); try { d.style.setProperty("--comp", d.getAttribute(t === "dark" ? "data-comp-dark" : "data-comp-light") || "#B4560F"); } catch(e){} selfT.setState({theme: t}); };
+    applySys(); if(mqT){ if(mqT.addEventListener) mqT.addEventListener("change", applySys); else if(mqT.addListener) mqT.addListener(applySys); }
+    try { localStorage.removeItem("reviewer:theme"); localStorage.removeItem("reviewer:compact"); } catch(e){}
     try {
       var savedRecall = localStorage.getItem(PKEY(SUBJECT.id + ":recall")) === "1";
       this.setState({recall: savedRecall});
