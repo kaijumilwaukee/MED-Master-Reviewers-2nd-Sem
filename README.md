@@ -6,5 +6,6 @@
 | MIC20 | [Open](MIC20-2S-Prelims.html) | | |
 | CE20 | [Open](CE20-2S-Prelims.html) | | |
 | MED20 | [Open](MED20-2S-Prelims.html) | | |
+| PATHO20 | [Open](PATHO20-2S-Prelims.html) | | |
 
 All subjects: https://kaijumilwaukee.github.io/MED-Master-Reviewers-2nd-Sem/
