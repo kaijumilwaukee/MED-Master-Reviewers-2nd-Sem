@@ -5525,9 +5525,9 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
         <div data-menuwrap="1" style="position:relative;flex:0 0 auto">
           <button onClick="{{ toggleSubjMenu }}" title="Switch module" style="{{ subjBtnStyle }}"><span>{{ subjLabel }}</span><svg width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;opacity:.65"><path d="M1 1.4 L5 4.8 L9 1.4"></path></svg></button>
           <sc-if value="{{ subjMenuOpen }}">
-            <div class="rv-rail" data-rail-state="in" style="transform-origin:left top;position:absolute;z-index:50;top:44px;left:0;box-sizing:border-box;width:min(540px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:6px;padding:10px;border-radius:14px;background:var(--surface);border:0;box-shadow:0 1px 3px rgba(0,0,0,.10),0 14px 34px rgba(0,0,0,.16)">
+            <div class="rv-rail" data-rail-state="in" style="transform-origin:left top;position:absolute;z-index:50;top:44px;left:0;box-sizing:border-box;width:min(440px,calc(100vw - 32px));display:flex;flex-direction:column;gap:2px;padding:6px;max-height:70vh;overflow-y:auto;border-radius:14px;background:var(--surface);border:0;box-shadow:0 1px 3px rgba(0,0,0,.10),0 14px 34px rgba(0,0,0,.16)">
               <sc-for list="{{ subjMenu }}" as="o" hint-placeholder-count="6">
-                <button onClick="{{ o.onClick }}" title="{{ o.name }}" style="{{ o.style }}" style-hover="background:var(--ac-06)"><span style="{{ o.artStyle }}"><span style="font-family:var(--f-mono);font-size:.56rem;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.35)">{{ o.code }}</span></span><span style="font-size:0.74rem;font-weight:600;line-height:1.25;text-align:left;color:{{ o.codeColor }};min-width:0">{{ o.name }}</span></button>
+                <button onClick="{{ o.onClick }}" title="{{ o.name }}" style="{{ o.style }}" style-hover="background:var(--ac-06)"><span style="font-weight:600;color:{{ o.codeColor }}">{{ o.code }} - {{ o.name }}</span><!-- MR-PATCH dropdown list --></button>
               </sc-for>
             </div>
           </sc-if>
@@ -10685,9 +10685,9 @@ class Component extends DCLogic {
       subjMenu: (SUBJECT.modules || []).map(function(md, i){
         var on = md.id === activeId, sj = {code: SUBJECT.code, accent: SUBJECT.accent};
         return {
-          code: String(md.id).toUpperCase(), name: String(md.short || md.title || md.id).replace(/^\s*M\d+[a-z]?\s*·\s*/i, ""), on: on,
+          code: String(md.id).toUpperCase(), name: String(md.short || md.title || md.id).replace(/^\s*[a-z]+[\d.]+[a-z]?\s*[·:\-]\s*/i, ""), on: on,
           codeColor: on ? "var(--ac-dk)" : "var(--ink)",
-          style: "display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;box-sizing:border-box;min-height:44px;font-family:var(--f-sans);padding:7px;border-radius:12px;cursor:pointer;border:0;background:" + (on ? "var(--ac-10)" : "transparent") + ";box-shadow:" + (on ? "inset 0 0 0 1.5px var(--ac)" : "none"),
+          style: "display:block;width:100%;text-align:left;box-sizing:border-box;min-height:40px;font-family:var(--f-sans);font-size:0.88rem;line-height:1.35;padding:9px 12px;border-radius:10px;cursor:pointer;border:0;background:" + (on ? "var(--ac-10)" : "transparent") + ";box-shadow:" + (on ? "inset 0 0 0 1.5px var(--ac)" : "none"),
           artStyle: "display:flex;align-items:flex-end;box-sizing:border-box;width:100%;aspect-ratio:5/7;border-radius:10px;padding:7px;color:#fff;box-shadow:6px 7px 0 -1px rgba(0,0,0,.14),0 10px 18px -10px rgba(0,0,0,.5);" + cardArt(sj.code, sj.accent),
           onClick: function(){ self.setState({subjMenuOpen: false}); goMod(md.id); }
         };
