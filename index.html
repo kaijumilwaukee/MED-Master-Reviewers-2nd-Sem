@@ -56,15 +56,41 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 .band h2{margin:3px 0 8px;color:#fff;font-size:1.25rem;letter-spacing:-.02em;font-weight:750}
 .cnt{display:inline-block;font:600 .68rem var(--f-sans);color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:3px 10px}
 .tiles{padding-top:12px}
+
+/* RACK-REDESIGN */
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(https://fonts.gstatic.com/s/archivo/v19/k3k8o8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2) format('woff2')}
+:root{--f-disp:Archivo,var(--f-sans)}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+.brand{flex:1;font:700 1rem var(--f-disp);font-stretch:112%;letter-spacing:-.01em}
+.seg{display:flex;padding:3px;border-radius:11px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.seg a{font:600 .82rem var(--f-sans);color:var(--ink-soft);text-decoration:none;padding:6px 11px;border-radius:8px}
+.seg a[aria-current]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg a:focus-visible,.search:focus-visible,.rack a:focus-visible,.resume:focus-visible,.tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:36px;align-items:center;margin:14px 0 40px}
+h1{margin:0 0 16px;line-height:.8}
+h1 .big{display:block;font:900 clamp(6rem,20vw,11rem) var(--f-disp);font-stretch:125%;letter-spacing:-.06em}
+h1 .sm{display:block;font:500 clamp(1.4rem,4vw,2rem) var(--f-disp);font-stretch:75%;letter-spacing:.01em;color:var(--ink-soft);margin-top:-4px;line-height:1}
+@media(max-width:520px){.brand{display:none}.hin{justify-content:space-between}}
+.lede{font-size:1rem;opacity:1;max-width:44ch;margin:0 0 14px}
+.tally{margin:0 0 14px;color:var(--ink-soft);font-size:.95rem}.tally b{font:800 1.5rem var(--f-disp);color:var(--ink);margin-right:2px}
+.resume{display:none;align-items:center;gap:9px;background:none;box-shadow:none;color:var(--ink);padding:0;margin:0;border-radius:0;font-weight:600;font-size:.95rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.resume.show{display:inline-flex}.resume .dot{width:10px;height:10px;border-radius:50%;background:var(--rc)}
+.rack{margin:0;padding:16px 16px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.rk-head,.rk-row{display:grid;grid-template-columns:1fr repeat(3,30px);gap:10px;align-items:center}
+.rk-head{font:600 .72rem var(--f-sans);color:var(--mute);margin-bottom:6px;text-align:center}
+.rk-row{padding:5px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.rk-row .nm{font:650 .84rem var(--f-disp);font-stretch:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tube{justify-self:center;width:16px;height:30px;border-radius:3px 3px 8px 8px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-top:7px solid color-mix(in srgb,var(--ink) 14%,transparent);display:block}
+a.tube{border-color:color-mix(in srgb,var(--ac) 55%,transparent);border-top-color:var(--ac);background:linear-gradient(transparent 45%,color-mix(in srgb,var(--ac) 30%,transparent) 45%)}
+@media(hover:hover){a.tube:hover{transform:translateY(-2px)}}
+.rack figcaption{font-size:.74rem;color:var(--mute);margin-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="hin"><div class="logo">YL2</div><div class="ht"><b>Master Reviewers</b><span>2nd Semester · AY 2026-2027</span></div><input class="search" id="q" type="search" placeholder="Search subjects…" autocomplete="off"></div></header>
+<header><div class="hin"><span class="brand">MED YL2 reviewers</span><nav class="seg" aria-label="Semester"><a href="https://kaijumilwaukee.github.io/MED-Master-Reviewers-1st-Sem/">1st sem</a><a href="https://kaijumilwaukee.github.io/MED-Master-Reviewers-2nd-Sem/" aria-current="page">2nd sem</a></nav><input class="search" id="q" type="search" placeholder="Find a subject" autocomplete="off" aria-label="Find a subject"></div></header>
 <main>
-<div class="eyebrow">MED YL2 · School of Medicine</div>
-<h1>All subjects,<br>one place.</h1>
-<p class="lede">Every 2nd sem Master Reviewer by subject and period. Coloured tiles are ready to open; dashed ones are still waiting for their trans.</p>
-<div class="stats"><div class="stat"><b>11</b><span>Subjects</span></div><div class="stat"><b>4/33</b><span>Reviewers ready</span></div></div>
-<a class="resume" id="resume" href="#"><div><div class="rk">Continue where you left off</div><div class="rt" id="rt"></div></div><span class="ra">→</span></a>
-<div class="sec"><span class="eyebrow">Subjects</span></div>
+<section class="hero"><div class="ht2"><h1><span class="big">2nd</span><span class="sm">semester</span></h1><p class="lede">This semester's subjects, with a slot for each period. A coloured cap in the rack means that reviewer is ready; tap it to open, or use the subject cards below.</p><p class="tally"><b>6</b> of 33 reviewers ready</p><a class="resume" id="resume" href="#"><span class="dot"></span><span>Last opened: <span id="rt"></span></span></a></div>
+<figure class="rack" aria-label="Reviewer progress by subject and period"><div class="rk-head"><span></span><span>Pre</span><span>Mid</span><span>Fin</span></div><div id="rack"></div><figcaption>Each row is a subject; each tube is a period.</figcaption></figure></section>
 <div class="grid" id="grid">
 <article class="card" style="--ac:#0F52BA" data-q="patho20 pathology">
 <div class="band"><div class="book"><i>PATH</i><b>1</b></div><div class="bt"><span class="code">PATHO20 · 2nd Sem</span><h2>Pathology</h2><span class="cnt">1 of 3 ready</span></div></div>
@@ -101,13 +127,15 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 <div class="tiles"><div class="tile"><span class="k">01</span><span class="pn">Prelims</span><span class="st">Not yet</span></div><div class="tile"><span class="k">02</span><span class="pn">Midterms</span><span class="st">Not yet</span></div><div class="tile"><span class="k">03</span><span class="pn">Finals</span><span class="st">Not yet</span></div></div></article>
 </div>
 <div class="empty" id="empty">No subject matches that search.</div>
-<footer>Built with the MED YL2 Master Reviewer</footer>
 </main>
 <script>
 (function(){
+var KEY='yl2-last';
 var cols={"PATHO20": "#0F52BA", "PHARM20": "#5D3FD3", "MED20": "#C41E3A", "SURG20": "#B03A7A", "PED20": "#008B8B", "CE20": "#9A8700", "PSYC20": "#4655C8", "PAR20": "#8B5A2B", "RAD20": "#454A52", "PPR22": "#4E8A1E", "MIC20": "#EC6530"},names={"PATHO20": "Pathology", "PHARM20": "Pharmacology", "MED20": "Medicine", "SURG20": "Surgery", "PED20": "Pediatrics", "CE20": "Clinical Epidemiology", "PSYC20": "Psychiatry", "PAR20": "Parasitology", "RAD20": "Radiology", "PPR22": "Physician-Patient Relationships", "MIC20": "Microbiology"};
 document.querySelectorAll('a.tile.on').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('yl2-last',a.dataset.file)}catch(e){}})});
-try{var f=localStorage.getItem('yl2-last');if(f){var m=f.match(/^([A-Z0-9]+)-2S-(\w+)\.html$/);if(m){var r=document.getElementById('resume');r.href=f;r.style.setProperty('--rc',cols[m[1]]||'#5D3FD3');document.getElementById('rt').textContent=(names[m[1]]||m[1])+' · '+m[2];r.classList.add('show')}}}catch(e){}
+try{var f=localStorage.getItem('yl2-last');if(f){var m=f.match(/^([A-Z0-9]+)-2S-(\w+)\.html$/);if(m){var r=document.getElementById('resume');r.href=f;r.style.setProperty('--rc',cols[m[1]]||'#5D3FD3');document.getElementById('rt').textContent=(names[m[1]]||m[1])+', '+m[2];r.classList.add('show')}}}catch(e){}
+
+var rk=document.getElementById('rack');[].slice.call(document.querySelectorAll('.card')).forEach(function(c){var row=document.createElement('div');row.className='rk-row';row.style.setProperty('--ac',c.style.getPropertyValue('--ac'));var nm=document.createElement('span');nm.className='nm';nm.textContent=c.querySelector('h2').textContent;row.appendChild(nm);[].slice.call(c.querySelectorAll('.tile')).forEach(function(t){var on=t.classList.contains('on'),e=document.createElement(on?'a':'span');e.className='tube';if(on){e.href=t.getAttribute('href');e.addEventListener('click',function(){try{localStorage.setItem(KEY,t.dataset.file)}catch(x){}})}e.title=nm.textContent+', '+t.querySelector('.pn').textContent+(on?'':' (not yet)');e.setAttribute('aria-label',e.title);row.appendChild(e)});rk.appendChild(row)});
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card'));
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var s=!v||c.dataset.q.indexOf(v)>-1;c.style.display=s?'':'none';if(s)n++});document.getElementById('empty').style.display=n?'none':'block'});
 })();
