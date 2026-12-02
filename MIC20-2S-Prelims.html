@@ -8066,7 +8066,7 @@ class Component extends DCLogic {
     var PAL = [["#C2410C","#fff","#FF8A3D"],["#BE123C","#fff","#F25C7A"],["#1D4ED8","#fff","#3B9BF5"],["#047857","#fff","#2CC28A"],["#6D28D9","#fff","#A07CF5"],["#0F766E","#fff","#2BC4C9"],["#3730A3","#fff","#7C8CF8"],["#A16207","#fff","#F5B83D"]];
     PAL = subjRamp(n).map(function(p){ return [p[0], "#fff", p[1]]; });
     var pad = function(i){ return (i < 9 ? "0" : "") + (i + 1); };
-    o.isFlow = false; o.isChecks = false; o.isInfo = true;
+    o.isFlow = false; o.isChecks = false; o.isSheet = false; o.isInfo = true;
     o.infoNum = st === "bignum"; o.infoLet = st === "letters"; o.infoCol = st === "columns"; o.infoPill = st === "pills"; o.infoStack = st === "stack"; o.infoMetro = st === "metro"; o.infoLine = st === "line"; o.infoVert = st === "vertical";
     var LET = /^\s*([A-Za-z0-9]{1,3})\s*[·:\-–]\s+(.+)$/;
     var lettered = st === "letters" && items.every(function(x){ return LET.test(String(x.t || "")); });
