@@ -8994,6 +8994,22 @@ function expandAcronyms(m){
   var res = Object.assign({}, m, {sections: secs});
   return res;
 }
+/* MR-PATCH rich rationale */
+function RICHEL(v){
+  var s = String(v == null ? "" : v);
+  if(!s) return "";
+  var h = React.createElement, out = [];
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+    if(!p) return;
+    var m;
+    if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
+    else if((m = /^~~([\s\S]+)~~$/.exec(p))) out.push(h("em", {key:i}, m[1]));
+    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(h("span", {key:i, style:{fontFamily:"var(--f-mono)", fontSize:".92em"}}, m[1]));
+    else if(/^\{(?:MK|OT|BK|HL)\}$/.test(p)) return;
+    else out.push(p);
+  });
+  return h(React.Fragment, null, out);
+}
 function subjRamp(n, vivid){
   var A = SUBJECT.accent || "#0F52BA", C = (COMPS[String(SUBJECT.id || "").split("-")[0]] || COMPS["patho20"])[0], out = [];
   for(var i = 0; i < n; i++){
@@ -11391,7 +11407,7 @@ class Component extends DCLogic {
         numOnly: String(isExam ? pos + 1 : i + 1),
         numTotal: "of " + (isExam ? iter.length : total),
         q: it.q,
-        r: String(it.r || "").replace(/\s*\(Sec\.[^)]*\)\s*$/, ""),
+        r: RICHEL(String(it.r || "").replace(/\s*\(Sec\.[^)]*\)\s*$/, "")),
         hasSrc: done && !!src, src: src || "",
         examPending: isExam && (pending || chosen === undefined),
         examMsg: !pending ? "Not answered in this sitting." : chosen !== undefined ? "Answer saved. You can change it until you submit." : "The key and rationale stay hidden until you submit.",
@@ -11584,7 +11600,7 @@ class Component extends DCLogic {
             n: String(sxWhole ? sxNo : wi + 1),
             q: it.q,
             a: isMC ? (it.opts[it.a] || "") : it.a,
-            note: it.note,
+            note: RICHEL(it.note),
             open: isOpen || (isMC && answered),
             isMC: isMC,
             hasBatches: batches.length > 0,

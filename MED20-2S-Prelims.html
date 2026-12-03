@@ -5047,6 +5047,8 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                   </ul>
                 </sc-if>
 
+                <sc-if value="{{ b.isDrugMap }}">{{ b.dmEl }}</sc-if>
+
                 <sc-if value="{{ b.isFolders }}">
                   <div data-folders="1" data-folder-look="{{ b.folderLook }}" style="{{ b.stackStyle }}">
                     <sc-if value="{{ b.hasTitle }}"><div style="margin:0 0 10px;font-size:0.66rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ac-dk)"><sc-for list="{{ b.folderHeadParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></sc-if>
@@ -6492,6 +6494,48 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      Preventive, Family, and Community Medicine  PFCM21 .... #C08A0B
      Physician-Patient Relationships (Bioethics)  PPR21 .... #168A36   */
 /* Reference module rendered by the Templates tab — real blocks through the real renderer. */
+/* MR-PATCH drugmap */
+function buildDrugMap(b){
+  var h = React.createElement, cls = b.classes || [], ramp = subjRamp(Math.max(cls.length, 2), true);
+  var strip = function(t){ return String(t == null ? "" : t).replace(/\*\*|==|~~|`|%%|!!|\{(?:MK|OT|BK|HL)\}/g, "").trim(); };
+  var nDrugs = cls.reduce(function(a, c){ return a + (c.drugs || []).length; }, 0);
+  var uid = "dm-" + Math.random().toString(36).slice(2, 7);
+  var chip = function(txt, k){ return h("span", {key:k, style:{display:"inline-flex", alignItems:"center", gap:6, fontSize:"0.72rem", fontWeight:700, letterSpacing:".04em", padding:"5px 11px", borderRadius:999, background:"var(--ac-06)", color:"var(--ac-dk)", border:"1px solid color-mix(in srgb, var(--ac) 28%, transparent)"}}, txt); };
+  var capsule = function(c){ return h("svg", {width:26, height:12, viewBox:"0 0 26 12", "aria-hidden":"true", style:{flex:"none", marginTop:5}},
+    h("rect", {x:0.75, y:0.75, width:24.5, height:10.5, rx:5.25, fill:"var(--card)", stroke:c, strokeWidth:1.5}),
+    h("path", {d:"M6 0.75 H13 V11.25 H6 A5.25 5.25 0 0 1 6 0.75 Z", fill:c})); };
+  var index = h("div", {style:{display:"flex", flexWrap:"wrap", gap:7, margin:"14px 0 18px"}}, cls.map(function(c, i){
+    var col = ramp[i][0];
+    return h("button", {key:i, type:"button", onClick:function(){ var el = document.getElementById(uid + "-" + i); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); },
+      style:{display:"inline-flex", alignItems:"center", gap:7, cursor:"pointer", fontFamily:"var(--f-sans)", fontSize:"0.78rem", fontWeight:600, color:"var(--ink)", background:"color-mix(in srgb, " + col + " 9%, var(--card))", border:"1px solid color-mix(in srgb, " + col + " 35%, transparent)", borderRadius:999, padding:"6px 12px 6px 8px"}},
+      h("span", {style:{width:9, height:9, borderRadius:999, background:col, flex:"none"}}), strip(c.name));
+  }));
+  var cards = h("div", {style:{display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap:14, alignItems:"start"}}, cls.map(function(c, i){
+    var col = ramp[i][0], ds = c.drugs || [];
+    return h("div", {key:i, id:uid + "-" + i, style:{scrollMarginTop:96, borderRadius:16, overflow:"hidden", background:"color-mix(in srgb, " + col + " 5%, var(--card))", border:"1px solid color-mix(in srgb, " + col + " 30%, transparent)", boxShadow:"0 10px 26px -20px " + col}},
+      h("div", {style:{display:"flex", alignItems:"center", gap:11, padding:"13px 15px", color:"#fff", background:"linear-gradient(120deg, " + col + " 0%, color-mix(in srgb, " + col + " 70%, #120a20) 100%)"}},
+        h("span", {style:{fontFamily:"var(--f-mono)", fontSize:"0.78rem", fontWeight:700, width:30, height:30, borderRadius:9, display:"inline-flex", alignItems:"center", justifyContent:"center", background:"rgba(255,255,255,.18)", border:"1px solid rgba(255,255,255,.35)", flex:"none"}}, (i < 9 ? "0" : "") + (i + 1)),
+        h("span", {style:{display:"flex", flexDirection:"column", minWidth:0, flex:1}},
+          h("span", {style:{fontSize:"0.98rem", fontWeight:700, letterSpacing:"-.01em", lineHeight:1.2}}, strip(c.name)),
+          c.sec ? h("span", {style:{fontSize:"0.66rem", fontWeight:700, letterSpacing:".12em", textTransform:"uppercase", opacity:.82, marginTop:3}}, strip(c.sec)) : null),
+        h("span", {style:{fontSize:"0.7rem", fontWeight:700, padding:"4px 9px", borderRadius:999, background:"rgba(255,255,255,.2)", flex:"none"}}, ds.length + (ds.length === 1 ? " drug" : " drugs"))),
+      h("div", {style:{padding:"6px 15px 10px"}}, ds.map(function(d, j){
+        return h("div", {key:j, style:{display:"flex", gap:11, alignItems:"flex-start", padding:"10px 0", borderTop:j ? "1px dashed color-mix(in srgb, " + col + " 28%, transparent)" : "0"}},
+          capsule(col),
+          h("span", {style:{display:"flex", flexDirection:"column", gap:2, minWidth:0}},
+            h("span", {style:{fontSize:"0.93rem", fontWeight:700, color:"color-mix(in srgb, " + col + " 55%, var(--ink))", lineHeight:1.3}}, strip(d[0])),
+            d[1] ? h("span", {style:{fontSize:"0.82rem", color:"var(--muted)", lineHeight:1.45}}, strip(d[1])) : null));
+      })));
+  }));
+  return h("div", {"data-drugmap":"1", className:"rv-card", style:{background:"var(--card)", border:"1px solid var(--card-line)", borderRadius:20, padding:"20px 20px 16px"}},
+    h("div", {style:{display:"flex", flexWrap:"wrap", alignItems:"flex-end", justifyContent:"space-between", gap:12}},
+      h("div", {style:{display:"flex", flexDirection:"column", gap:4}},
+        h("span", {style:{fontSize:"0.66rem", fontWeight:700, letterSpacing:".16em", textTransform:"uppercase", color:"var(--ac-dk)"}}, strip(b.kicker || "Drug atlas")),
+        h("span", {style:{fontSize:"1.35rem", fontWeight:700, letterSpacing:"-.02em", color:"var(--ink)", lineHeight:1.15}}, strip(b.title || "Drug classification"))),
+      h("div", {style:{display:"flex", gap:7, flexWrap:"wrap"}}, [chip(cls.length + " classes", "c"), chip(nDrugs + " drugs", "d")])),
+    index, cards,
+    b.caption ? h("div", {style:{marginTop:14, paddingTop:12, borderTop:"1px solid var(--card-line)", fontSize:"0.78rem", color:"var(--muted)", lineHeight:1.5}}, strip(b.caption)) : null);
+}
 var TEMPLATE_MOD = {
   id: "tpl",
   short: "REFERENCE \u00B7 Card Templates",
@@ -6870,6 +6914,15 @@ var TEMPLATE_MOD = {
       ]
     },
     {
+      id: "tpl-drugmap",
+      title: "Drug atlas (drugmap)",
+      blocks: [
+        {t:"prose", text:"The Compiled Drug Classification at the end of every PHARM20 module: one card per class in its ramp colour, drugs as capsule rows with a one-line discriminator, a clickable class index and class and drug counts on top."},
+        {t:"drugmap", kicker:"Drug atlas", title:"Drug classification, example", classes:[{name:"First class", sec:"Sec. II", drugs:[["Drug one","What sets it apart"],["Drug two","What sets it apart"]]},{name:"Second class", sec:"Sec. III", drugs:[["Drug three","What sets it apart"]]}], caption:"Read one card per class; tap a class in the index to jump to it."},
+        {t:"note", label:"How to ask", text:"\"compile the drugs as a drug atlas\" \u00b7 \"drugmap for this module\""}
+      ]
+    },
+    {
       id: "tpl-folders",
       title: "Folder tabs",
       blocks: [
@@ -7185,6 +7238,22 @@ function expandAcronyms(m){
   var secs = (m.sections || []).map(function(s){ return Object.assign({}, s, {blocks: (s.blocks || []).map(function(b){ return walk(b, null, "blocks"); })}); });
   var res = Object.assign({}, m, {sections: secs});
   return res;
+}
+/* MR-PATCH rich rationale */
+function RICHEL(v){
+  var s = String(v == null ? "" : v);
+  if(!s) return "";
+  var h = React.createElement, out = [];
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+    if(!p) return;
+    var m;
+    if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
+    else if((m = /^~~([\s\S]+)~~$/.exec(p))) out.push(h("em", {key:i}, m[1]));
+    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(h("span", {key:i, style:{fontFamily:"var(--f-mono)", fontSize:".92em"}}, m[1]));
+    else if(/^\{(?:MK|OT|BK|HL)\}$/.test(p)) return;
+    else out.push(p);
+  });
+  return h(React.Fragment, null, out);
 }
 function subjRamp(n, vivid){
   var A = SUBJECT.accent || "#0F52BA", C = (COMPS[String(SUBJECT.id || "").split("-")[0]] || COMPS["patho20"])[0], out = [];
@@ -8088,7 +8157,7 @@ class Component extends DCLogic {
       isList:  b.t === "list" && !b.ord,
       isListOrd: b.t === "list" && !!b.ord,
       isNote:  b.t === "note",
-      isFolders: b.t === "folders",
+      isFolders: b.t === "folders", isDrugMap: b.t === "drugmap", dmEl: b.t === "drugmap" ? buildDrugMap(b) : null,
       isKey:   b.t === "key",
       isAssess: b.t === "assess", isFlow: b.t === "flow" && !b.chart, isChart: b.t === "flow" && !!b.chart, isScale: b.t === "scale", isCfx: b.t === "causefx", isChecks: b.t === "checks",
       isMech:  b.t === "mech" && b.layout !== "vertical",
@@ -8143,7 +8212,7 @@ class Component extends DCLogic {
       };
     })();
     function hasFigureAsset(slot){ return !!FIGURE_ASSETS[slot]; }
-    var KNOWN_BLOCKS = ["assess","flow","scale","checks","head","prose","list","note","key","mech","table","entity","test","case","figure","figrow","figtext","columns","folders","causefx","ai"];
+    var KNOWN_BLOCKS = ["assess","flow","scale","checks","head","prose","list","note","key","mech","table","entity","test","case","figure","figrow","figtext","columns","folders","causefx","ai","drugmap"];
     var problems = [];
     if(b.t === "ai" && !(b.items || []).length) problems.push("ai needs items");
     if(b.t === "causefx" && !(b.rows || []).length) problems.push("causefx needs rows");
@@ -8154,6 +8223,7 @@ class Component extends DCLogic {
     if(b.t === "columns" && !(b.cols || []).length) problems.push("columns needs cols");
     if(b.t === "mech" && b.branches && b.branches.length && !b.label) problems.push("mech with branches needs label");
     if(b.t === "folders" && !(b.tabs || []).length) problems.push("folders needs tabs");
+    if(b.t === "drugmap" && !(b.classes || []).length) problems.push("drugmap needs classes");
     if(KNOWN_BLOCKS.indexOf(b.t) === -1) problems.push('Unknown block type "' + b.t + '"');
     if(b.t === "assess" && !(b.ask || []).length && !(b.look || []).length) problems.push("assess needs ask or look");
     if(b.t === "flow" && !(b.nodes || b.groups || b.chart)) problems.push("flow needs nodes");
@@ -9582,7 +9652,7 @@ class Component extends DCLogic {
         numOnly: String(isExam ? pos + 1 : i + 1),
         numTotal: "of " + (isExam ? iter.length : total),
         q: it.q,
-        r: String(it.r || "").replace(/\s*\(Sec\.[^)]*\)\s*$/, ""),
+        r: RICHEL(String(it.r || "").replace(/\s*\(Sec\.[^)]*\)\s*$/, "")),
         hasSrc: done && !!src, src: src || "",
         examPending: isExam && (pending || chosen === undefined),
         examMsg: !pending ? "Not answered in this sitting." : chosen !== undefined ? "Answer saved. You can change it until you submit." : "The key and rationale stay hidden until you submit.",
@@ -9775,7 +9845,7 @@ class Component extends DCLogic {
             n: String(sxWhole ? sxNo : wi + 1),
             q: it.q,
             a: isMC ? (it.opts[it.a] || "") : it.a,
-            note: it.note,
+            note: RICHEL(it.note),
             open: isOpen || (isMC && answered),
             isMC: isMC,
             hasBatches: batches.length > 0,
