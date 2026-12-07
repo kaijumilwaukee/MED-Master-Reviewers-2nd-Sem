@@ -10664,7 +10664,35 @@ class Component extends DCLogic {
 (function(){var a=document.createElement('a');a.href='index.html#prelims/CE20';a.textContent='\u2190 All subjects';
 a.setAttribute('style','position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;font:600 13px system-ui,-apple-system,sans-serif;padding:9px 14px;border-radius:999px;background:rgba(27,26,30,.88);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)');
 function add(){document.body.appendChild(a)}document.body?add():document.addEventListener('DOMContentLoaded',add)})();
-</script></body>
+</script><!-- CALM-LAYER v1 (scoped by data-calm on .rv-module) -->
+<style id="calm-layer">
+.rv-module[data-calm] .rv-sec{margin-bottom:84px!important}
+.rv-module[data-calm] [data-head-block="1"]{background:transparent!important;box-shadow:none!important;border-radius:0!important;border-left:3px solid var(--ac-solid);margin:44px 0 14px!important;align-items:center!important}
+.rv-module[data-calm] [data-head-block="1"]>span{background:none!important;color:var(--ac-dk)!important;font-family:var(--f-mono)!important;font-weight:700!important;min-width:auto!important;padding:2px 4px 2px 12px!important;border:0!important}
+.rv-module[data-calm] [data-head-block="1"] h3{color:var(--ink)!important;padding:2px 10px!important;font-weight:650!important}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"]{background:transparent!important;padding:14px 16px 6px!important;border-bottom:0!important}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"] *{color:var(--ink)!important}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"]>div:first-child{color:var(--ac-dk)!important;opacity:1!important}
+.rv-module[data-calm] .rv-table th{background:color-mix(in srgb,var(--ac-solid) 7%,var(--card))!important;color:var(--mute)!important;border-bottom:1px solid var(--card-line)!important}
+.rv-module[data-calm] .rv-table td[style*="ac-dk"],.rv-module[data-calm] .rv-table td[style*="ac-dk"] strong{color:var(--ink)!important;font-weight:650!important}
+.rv-module[data-calm] .calm-sn{background:transparent!important;border-left:2px solid var(--card-line)!important;border-radius:0!important;padding:4px 12px!important;max-height:1.9em;overflow:hidden;cursor:pointer;opacity:.8;transition:opacity .15s}
+.rv-module[data-calm] .calm-sn>span:first-child{color:var(--mute)!important;font-size:.66rem!important;margin-bottom:6px!important}
+.rv-module[data-calm] .calm-sn>span:first-child::after{content:"Tap to show";margin-left:8px;font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.7}
+.rv-module[data-calm] .calm-sn.open{max-height:none;opacity:1}
+.rv-module[data-calm] .calm-sn.open>span:first-child::after{content:"Tap to hide"}
+.rv-module[data-calm] .calm-rep{display:none!important}
+.rv-module[data-calm] .rv-blocks p,.rv-module[data-calm] .rv-blocks>div>ul{max-width:76ch}
+</style>
+<script id="calm-script">(function(){
+var ON=/^m1(\.|$)/i, CH=/^(must know|book|old trans|old transes)$/i;
+function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.querySelector('.rv-sec[id]');var id=s?s.id.split('-')[0]:'';
+ if(!ON.test(id)){if(m.hasAttribute('data-calm'))m.removeAttribute('data-calm');return}
+ if(m.getAttribute('data-calm')!==id)m.setAttribute('data-calm',id);
+ m.querySelectorAll('.rv-card[style*="--rat-bg"]:not(.calm-sn)').forEach(function(c){c.classList.add('calm-sn');c.addEventListener('click',function(){c.classList.toggle('open')})});
+ m.querySelectorAll('.rv-sec').forEach(function(sec){var seen={};sec.querySelectorAll('span').forEach(function(sp){if(sp.children.length)return;var t=sp.textContent.trim();if(!CH.test(t))return;var chip=sp.closest('[data-dc-tpl]')||sp;if(chip.closest('.calm-sn'))return;var k=t.toLowerCase();if(seen[k])chip.classList.add('calm-rep');else seen[k]=1})})}
+var q=0;new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script>
+</body>
 </html>
 
 <!-- MR-PATCH raw tables -->
