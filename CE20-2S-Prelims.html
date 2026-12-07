@@ -10693,7 +10693,7 @@ function add(){document.body.appendChild(a)}document.body?add():document.addEven
 .rv-module[data-calm] .calm-sn.open>span:first-child::after{content:"Tap to hide"}
 </style>
 <script id="calm-script">(function(){
-var ON=/^m1(\.|$)/i, CH=/^(must know|book|old trans|old transes)$/i;
+var ON=/./, CH=/^(must know|book|old trans|old transes)$/i;
 function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.querySelector('.rv-sec[id]');var id=s?s.id.split('-')[0]:'';
  if(!ON.test(id)){if(m.hasAttribute('data-calm'))m.removeAttribute('data-calm');return}
  if(m.getAttribute('data-calm')!==id)m.setAttribute('data-calm',id);

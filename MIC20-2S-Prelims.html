@@ -10351,7 +10351,44 @@ class Component extends DCLogic {
 (function(){var a=document.createElement('a');a.href='index.html#prelims/MIC20';a.textContent='\u2190 All subjects';
 a.setAttribute('style','position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;font:600 13px system-ui,-apple-system,sans-serif;padding:9px 14px;border-radius:999px;background:rgba(27,26,30,.88);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)');
 function add(){document.body.appendChild(a)}document.body?add():document.addEventListener('DOMContentLoaded',add)})();
-</script></body>
+</script><!-- CALM-LAYER v1 (scoped by data-calm on .rv-module) -->
+<style id="calm-layer">
+.rv-module[data-calm] .rv-sec{margin-bottom:84px!important}
+.rv-module[data-calm] [data-head-block="1"]{background:transparent!important;box-shadow:none!important;border-radius:0!important;border-left:3px solid var(--ac-solid);margin:44px 0 14px!important;align-items:center!important}
+.rv-module[data-calm] [data-head-block="1"]>span{background:none!important;color:var(--ac-dk)!important;font-family:var(--f-mono)!important;font-weight:700!important;min-width:auto!important;padding:2px 4px 2px 12px!important;border:0!important}
+.rv-module[data-calm] [data-head-block="1"] h3{color:var(--ink)!important;padding:2px 10px!important;font-weight:650!important}
+.rv-module[data-calm] .calm-rep{display:none!important}
+.rv-module[data-calm] .rv-blocks p,.rv-module[data-calm] .rv-blocks>div>ul{max-width:76ch}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"]{background:color-mix(in srgb,var(--ac-solid) 16%,var(--card))!important;border-left:4px solid var(--ac-solid)!important;padding:12px 16px 10px!important}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"] *{color:var(--ink)!important}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"]>div:first-child{color:var(--ac-dk)!important;opacity:1!important}
+.rv-module[data-calm] .rv-table>div:first-child[style*="ac-solid"]>div:nth-child(2){font-size:1.02rem!important}
+.rv-module[data-calm] .rv-table th{background:var(--card)!important;color:var(--ac-dk)!important;font-weight:800!important;border-bottom:2px solid var(--ac-solid)!important}
+.rv-module[data-calm] .rv-table td[style*="ac-dk"]{background:color-mix(in srgb,var(--ac-solid) 5%,var(--card))!important}
+.rv-module[data-calm] .rv-table tbody tr:hover td{background:color-mix(in srgb,var(--ac-solid) 8%,var(--card))!important}
+.rv-module[data-calm] .calm-sn{padding:8px 14px!important;max-height:2.6em;overflow:hidden;cursor:pointer}
+.rv-module[data-calm] .calm-sn>span:first-child{margin-bottom:8px!important}
+.rv-module[data-calm] .calm-sn>span:first-child::after{content:"Tap to view";margin-left:auto;font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.8}
+.rv-module[data-calm] .calm-sn{transition:max-height .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.rv-module[data-calm] .calm-sn>:not(:first-child){opacity:0;transform:translateY(-4px);transition:opacity .25s .05s,transform .3s}
+.rv-module[data-calm] .calm-sn.open>:not(:first-child){opacity:1;transform:none}
+.rv-module[data-calm] .calm-sn.open{box-shadow:0 6px 18px -12px var(--rat-lb)}
+.rv-module[data-calm] .calm-sn>span:first-child::before{content:"";order:9;margin-left:6px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.rv-module[data-calm] .calm-sn.open>span:first-child::before{transform:rotate(225deg) translate(-1px,-1px)}
+.rv-module[data-calm] .calm-sn>span:first-child::after{order:8}
+@media(prefers-reduced-motion:reduce){.rv-module[data-calm] .calm-sn,.rv-module[data-calm] .calm-sn *{transition:none!important}}
+.rv-module[data-calm] .calm-sn.open>span:first-child::after{content:"Tap to hide"}
+</style>
+<script id="calm-script">(function(){
+var ON=/./, CH=/^(must know|book|old trans|old transes)$/i;
+function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.querySelector('.rv-sec[id]');var id=s?s.id.split('-')[0]:'';
+ if(!ON.test(id)){if(m.hasAttribute('data-calm'))m.removeAttribute('data-calm');return}
+ if(m.getAttribute('data-calm')!==id)m.setAttribute('data-calm',id);
+ m.querySelectorAll('.rv-card[style*="--rat-bg"]:not(.calm-sn)').forEach(function(c){c.classList.add('calm-sn');c.addEventListener('click',function(){var o=c.classList.toggle('open');c.style.maxHeight=o?c.scrollHeight+'px':''})});
+ m.querySelectorAll('.rv-sec').forEach(function(sec){var seen={};sec.querySelectorAll('span').forEach(function(sp){if(sp.children.length)return;var t=sp.textContent.trim();if(!CH.test(t))return;var chip=sp.closest('[data-dc-tpl]')||sp;if(chip.closest('.calm-sn'))return;var k=t.toLowerCase();if(seen[k])chip.classList.add('calm-rep');else seen[k]=1})})}
+var q=0;new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script>
+</body>
 </html>
 
 <!-- MR-PATCH raw tables -->
