@@ -10682,7 +10682,14 @@ function add(){document.body.appendChild(a)}document.body?add():document.addEven
 .rv-module[data-calm] .calm-sn{padding:8px 14px!important;max-height:2.6em;overflow:hidden;cursor:pointer}
 .rv-module[data-calm] .calm-sn>span:first-child{margin-bottom:8px!important}
 .rv-module[data-calm] .calm-sn>span:first-child::after{content:"Tap to view";margin-left:auto;font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.8}
-.rv-module[data-calm] .calm-sn.open{max-height:none}
+.rv-module[data-calm] .calm-sn{transition:max-height .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.rv-module[data-calm] .calm-sn>:not(:first-child){opacity:0;transform:translateY(-4px);transition:opacity .25s .05s,transform .3s}
+.rv-module[data-calm] .calm-sn.open>:not(:first-child){opacity:1;transform:none}
+.rv-module[data-calm] .calm-sn.open{box-shadow:0 6px 18px -12px var(--rat-lb)}
+.rv-module[data-calm] .calm-sn>span:first-child::before{content:"";order:9;margin-left:6px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.rv-module[data-calm] .calm-sn.open>span:first-child::before{transform:rotate(225deg) translate(-1px,-1px)}
+.rv-module[data-calm] .calm-sn>span:first-child::after{order:8}
+@media(prefers-reduced-motion:reduce){.rv-module[data-calm] .calm-sn,.rv-module[data-calm] .calm-sn *{transition:none!important}}
 .rv-module[data-calm] .calm-sn.open>span:first-child::after{content:"Tap to hide"}
 </style>
 <script id="calm-script">(function(){
@@ -10690,7 +10697,7 @@ var ON=/^m1(\.|$)/i, CH=/^(must know|book|old trans|old transes)$/i;
 function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.querySelector('.rv-sec[id]');var id=s?s.id.split('-')[0]:'';
  if(!ON.test(id)){if(m.hasAttribute('data-calm'))m.removeAttribute('data-calm');return}
  if(m.getAttribute('data-calm')!==id)m.setAttribute('data-calm',id);
- m.querySelectorAll('.rv-card[style*="--rat-bg"]:not(.calm-sn)').forEach(function(c){c.classList.add('calm-sn');c.addEventListener('click',function(){c.classList.toggle('open')})});
+ m.querySelectorAll('.rv-card[style*="--rat-bg"]:not(.calm-sn)').forEach(function(c){c.classList.add('calm-sn');c.addEventListener('click',function(){var o=c.classList.toggle('open');c.style.maxHeight=o?c.scrollHeight+'px':''})});
  m.querySelectorAll('.rv-sec').forEach(function(sec){var seen={};sec.querySelectorAll('span').forEach(function(sp){if(sp.children.length)return;var t=sp.textContent.trim();if(!CH.test(t))return;var chip=sp.closest('[data-dc-tpl]')||sp;if(chip.closest('.calm-sn'))return;var k=t.toLowerCase();if(seen[k])chip.classList.add('calm-rep');else seen[k]=1})})}
 var q=0;new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script>
