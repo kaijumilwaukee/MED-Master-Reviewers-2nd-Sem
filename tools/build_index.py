@@ -168,6 +168,20 @@ h1 .big{font-size:clamp(3.6rem,10vw,6rem)!important}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:var(--paper);border:1px solid var(--cl);font:650 .82rem var(--disp);font-stretch:92%;color:var(--soft)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .mterms{display:none}
+.shead .band{position:relative}.shead .tubes{position:absolute;right:20px;top:20px}
+.shead .sub2{color:rgba(255,255,255,.82);font-size:.85rem;margin-top:8px}
+.mlist2{background:var(--paper);border:1px solid var(--cl);border-radius:18px;overflow:hidden}
+.mgrp{font:700 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:14px 18px 4px}
+.mr{display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--cl);transition:background .12s}
+.mlist2>.mr:first-child,.mgrp+.mr{border-top:0}
+@media(hover:hover){.mr:hover{background:var(--lt)}}
+.mr .tg{min-width:46px;font:700 .82rem var(--mono);color:var(--dk)}
+.mr.sub .tg{padding-left:12px}
+.mr .tt{font-weight:650;font-size:.98rem;letter-spacing:-.01em}
+.mr .chev{margin-left:auto;color:var(--dk);font-size:1.3rem;opacity:.6}
+.mr.last{background:var(--lt)}.mr.last .tg{color:#fff;background:var(--solid);border-radius:9px;padding:6px 8px;min-width:auto}
+.badge{white-space:nowrap;display:inline-block;font:700 .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dk);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:99px;padding:2px 7px;margin-left:10px;vertical-align:2px}
+
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:16px}.mterms{display:flex;margin:0 0 18px}}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="scrim" onclick="document.body.classList.remove('nav')"></div>
@@ -200,11 +214,16 @@ function home(r){var n=0,live=[],soon=[];DATA.forEach(function(s){var k=mods(s,r
   h+='</div>'+(L.length>3?'<a class="more" href="#'+r.term+'/'+s.code+'">+'+(L.length-3)+' more →</a>':'')+'</div>'});
  h+='</div>';if(soon.length)h+='<div class="soon"><div class="note">Coming soon</div><div class="chips">'+soon.map(function(s){return '<a class="chip" style="--c:'+s.color+'" href="#'+r.term+'/'+s.code+'"><i></i>'+esc(s.short)+' · '+esc(s.name)+'</a>'}).join("")+'</div></div>';
  document.getElementById("view").innerHTML=h+'</div>';document.getElementById("crumb").innerHTML='<b>'+cap(r.term)+'</b> · all subjects'}
-function subject(r,s){var L=mods(s,r.term);
- var h='<div class="wrap" style="--c:'+s.color+'"><div class="shead"><div class="band">'+book(s,L.length)+'<div class="bt"><span class="code">'+esc(s.code)+' · '+cap(r.term)+'</span><h1>'+esc(s.name)+'</h1><span class="pill">'+(L.length?L.length+' module'+(L.length==1?"":"s"):"No modules yet")+'</span></div></div></div>';
- if(!L.length)h+='<div class="blank">Nothing here yet. New modules appear automatically once they are pushed.</div>';
- L.forEach(function(m,i){h+='<a class="mod" href="#" onclick="openMod(DATA['+DATA.indexOf(s)+'],\''+r.term+'\',\''+m.id+'\');return false"><span class="num">'+esc(m.tag)+'</span><div><div class="mt">'+esc(m.title)+'</div><div class="ms">Study view · Quiz · Matching · Cram sheet</div></div><span class="chev">›</span></a>'});
- document.getElementById("view").innerHTML=h+'</div>';document.getElementById("crumb").innerHTML='<b>'+esc(s.short)+'</b> · '+cap(r.term)}
+function subject(r,s){var L=mods(s,r.term),si=DATA.indexOf(s),lo=lastOpen(),lm=(lo&&lo.s==s&&lo.t==r.term)?lo.m.id:null;
+ var h='<div class="wrap" style="--c:'+s.color+'"><div class="shead"><div class="band">'+book(s,L.length)+'<div class="bt"><span class="code">'+esc(s.code)+' · '+cap(r.term)+'</span><h1>'+esc(s.name)+'</h1><span class="pill">'+(L.length?L.length+' module'+(L.length==1?"":"s"):"No modules yet")+'</span>'+(L.length?'<div class="sub2">Each module has a study view, quiz, matching and cram sheet.</div>':'')+'</div><span class="tubes">'+P.map(function(t){return '<i class="tube'+(s.periods[t]?" on":"")+'" title="'+cap(t)+'"></i>'}).join("")+'</span></div></div>';
+ if(!L.length)return document.getElementById("view").innerHTML=h+'<div class="blank">Nothing here yet. New modules appear automatically once they are pushed.</div></div>',crumb(s,r);
+ var cnt={};L.forEach(function(m){var g=(m.tag.match(/^[A-Z]*\d+/)||[m.tag])[0];cnt[g]=(cnt[g]||0)+1});
+ h+='<div class="mlist2">';var prev=null;
+ L.forEach(function(m){var g=(m.tag.match(/^[A-Z]*\d+/)||[m.tag])[0],grouped=cnt[g]>1&&m.tag!=g;
+  if(grouped&&prev!=g)h+='<div class="mgrp">'+esc(g)+'</div>';prev=g;
+  h+='<a class="mr'+(grouped?" sub":"")+(m.id==lm?" last":"")+'" href="#" onclick="openMod(DATA['+si+'],\''+r.term+'\',\''+m.id+'\');return false"><span class="tg">'+esc(m.tag)+'</span><span class="tt">'+esc(m.title)+(m.id==lm?'<span class="badge">Last opened</span>':'')+'</span><span class="chev">›</span></a>'});
+ document.getElementById("view").innerHTML=h+'</div></div>';crumb(s,r)}
+function crumb(s,r){document.getElementById("crumb").innerHTML='<b>'+esc(s.short)+'</b> · '+cap(r.term)}
 function search(q){q=q.toLowerCase();var r=route(),h='<div class="wrap res"><div class="note">Results for “'+esc(q)+'”</div>',n=0;
  DATA.forEach(function(s,si){P.forEach(function(t){mods(s,t).forEach(function(m){if((s.short+" "+s.name+" "+m.tag+" "+m.title).toLowerCase().indexOf(q)<0)return;n++;
   h+='<a class="mod" style="--c:'+s.color+'" href="#" onclick="openMod(DATA['+si+'],\''+t+'\',\''+m.id+'\');return false"><span class="num">'+esc(m.tag)+'</span><div><div class="rs">'+esc(s.short)+' · '+cap(t)+'</div><div class="mt">'+esc(m.title)+'</div></div><span class="chev">›</span></a>'})})});
