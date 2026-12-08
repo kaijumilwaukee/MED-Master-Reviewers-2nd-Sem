@@ -4701,7 +4701,7 @@ S.push({id:"m1-s9", title:"IX. Lymphoid Neoplasms: CLL/SLL and Hodgkin Lymphoma"
  {t:"prose", text:"**EBV** is found in RS cells in about `40%` (`10-70%`) of cases and plays a role in pathogenesis. Doc: these tumor cells are intelligent and can **evade immune surveillance**; cytokines and chemokines need to be balanced, e.g., a cytokine such as **IL-10** inhibits the production of other chemokines that attract immune cells. Binding of **PD-L1** (ligand) to **PD-1** (receptor) promotes evasion of immune surveillance and apoptosis; **PD-L1 inhibitors** prevent this binding."},
  F(87,"Reed-Sternberg cell signal crosstalk.","RS cell in the center with arrows to the cells it recruits or suppresses: IL-5 and eotaxin for eosinophils, IL-13, M-CSF for macrophages, IL-10 and PD-L1 suppressing Th1 and cytotoxic T cells, galectin-1 and chemokines for an enhanced Treg response, CD30, CD40 and TNF-α loops."),
  {t:"head", text:"Morphologies of RS cells", lvl:2},
- {t:"table", caption:"Table No. 22 · Morphologic variants of Reed-Sternberg cells (book {BK}).", head:["Variant","Description","Seen in"], rows:[
+ {t:"table", caption:"Table No. 22 · Morphologic variants of Reed-Sternberg cells (from the book).", head:["Variant","Description","Seen in"], rows:[
   ["**Classical RS cell**","Bilobed with an ==owl's eye== appearance","Mixed cellularity"],
   ["**Mononuclear**","Single nucleus with a large inclusion-like nucleolus","Mixed cellularity, lymphocyte-rich"],
   ["**Lacunar cells**","More delicate, folded or multilobate nuclei; abundant pale cytoplasm often disrupted during cutting, so the nucleus sits in an empty space (**lacuna**)","Nodular sclerosis"],
@@ -4711,11 +4711,12 @@ S.push({id:"m1-s9", title:"IX. Lymphoid Neoplasms: CLL/SLL and Hodgkin Lymphoma"
  R([f(88,"Classical RS cells.","Bilobed nucleus with an owl's eye appearance."), f(89,"Mononuclear RS cells.","Single nucleus with a large nucleolus."), f(90,"Lacunar-type RS cells.","Spaces (lacunae) surround the RS cells.")]),
  R([f(91,"Pleomorphic RS cells.","Bizarre, irregular RS cells."), f(92,"Lymphocytic and histiocytic RS cells (popcorn cells).","Seen in non-classical Hodgkin lymphoma.")]),
  {t:"head", text:"Hodgkin's disease subtypes: classic variants (CD30+, CD15+)", lvl:2},
- {t:"table", caption:"Table No. 23 · Classic HL subtypes (book {BK}). EBV positivity climbs from nodular sclerosis to lymphocyte depletion.", head:["Subtype","Description","RS cells and IHC"], rows:[
+ {t:"table", caption:"Table No. 23 · Hodgkin lymphoma subtypes: the four classic variants (from the book) plus the non-classic NLPHL for contrast. EBV positivity climbs from nodular sclerosis to lymphocyte depletion.", head:["Subtype","Description","RS cells and IHC"], rows:[
   ["**Nodular sclerosis**","==Most common type== {HL}; features lacunar RS cells and collagen bands that divide involved nodes into circumscribed nodules; M = F; propensity to involve lower cervical, supraclavicular and mediastinal nodes","Lacunar variant {MK}; PAX5+, CD15+, CD30+, ==EBV-=="],
   ["**Mixed cellularity**","Nodes diffusely effaced by a heterogeneous infiltrate (T cells, eosinophils, plasma cells, benign macrophages); classic RS cells; M > F; older age and systemic symptoms (night sweats, weight loss)","Classic variant; CD15+, CD30+, EBV+ (`70%`)"],
   ["**Lymphocyte-rich**","Reactive lymphocytes make the vast majority","Mononuclear and classic; CD15+, CD30+, EBV+ (`40%`)"],
-  ["**Lymphocyte depletion**","==Least common, worst prognosis==; paucity of lymphocytes and relative abundance of RS cells; predominantly in older adults, HIV-positive individuals and lower-income countries","Reticular variant; CD15+, CD30+, EBV+ (`90%`) {HL}"]
+  ["**Lymphocyte depletion**","==Least common, worst prognosis==; paucity of lymphocytes and relative abundance of RS cells; predominantly in older adults, HIV-positive individuals and lower-income countries","Reticular variant; CD15+, CD30+, EBV+ (`90%`) {HL}"],
+  ["**Nodular lymphocyte predominant** (non-classic)","Distinct from the classic variants; nodular pattern from expanded B-cell follicles; young males with cervical or axillary lymphadenopathy; ==excellent prognosis==","**L&H (popcorn) cells**; CD20+, CD45+, BCL6+; ==CD15- and CD30-==; EBV-"]
  ]},
  {"paper":"gold", "bookLabel":"TABLE 13.8", "bookTitle":"Subtypes of Hodgkin Lymphoma", "widths":[18, 44, 38], "minW":640, t:"table", caption:"", fromFig:"Figure No. 93", head:["Subtype", "Morphology and immunophenotype", "Typical clinical features"], rows:[
   ["Nodular sclerosis", "Frequent lacunar cells and occasional diagnostic RS cells; background infiltrate composed of T lymphocytes, eosinophils, macrophages, and plasma cells; fibrous bands dividing cellular areas into nodules. RS cells `CD15+`, `CD30+`; usually EBV–", "Most common subtype; usually stage I or II disease; frequent mediastinal involvement; equal occurrence in males and females, most patients young adults"],
@@ -19968,6 +19969,8 @@ class Component extends DCLogic {
       if(m) src = m[1];
       if(!src || /^(figure|figrow|figtext)$/.test(b.t)) return;
       src = String(src).replace(/^Fig(?:ure)?\.?\s*No\.?\s*/i, "Figure No. ");
+      /* MR-PATCH chip only when figure exists */
+      try { if(!window.__FIGLBL){ var FL = {}; (SUBJECT.modules || []).forEach(function(md){ (md.sections || []).forEach(function(sc){ (sc.blocks || []).forEach(function(bk){ if(bk && bk.label && /^fig/.test(bk.t)) FL[bk.label] = 1; (bk && bk.figs || []).forEach(function(fg){ if(fg && fg.label) FL[fg.label] = 1; }); if(bk && bk.fig && bk.fig.label) FL[bk.fig.label] = 1; }); }); }); window.__FIGLBL = FL; } if(!window.__FIGLBL[src]) return; } catch(e){}
       var verb = (b.t === "table" || b.t === "columns" || b.t === "entity" || b.t === "test") ? "Tabulated from" : (b.t === "list" || b.t === "key" || b.t === "prose") ? "Summarized from" : "Drawn from";
       o.hasFromFig = true; o.fromFigText = verb + " " + src;
       o.onFromFig = function(e){
