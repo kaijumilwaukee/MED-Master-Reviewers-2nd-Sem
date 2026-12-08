@@ -17405,7 +17405,14 @@ html[data-export] .rv-sec{content-visibility:visible!important}
 [data-fill-row]>*{flex:1 1 160px;min-width:min(100%,160px);box-sizing:border-box}
 [data-fill-row="170"]>*{flex-basis:170px}
 html[data-theme="dark"] mark{background:#6B5A16;color:#FFF7DC;}
+/* MR-PATCH dark css: rail, case chart tags, chips on light cards */
+html[data-theme="dark"] .rv-rail button[data-rail-item="on"] strong,html[data-theme="dark"] .rv-rail button[data-rail-item="on"] span{color:var(--ac-dk)!important}
+html[data-theme="dark"] [data-case-chart] div[style*="padding: 10px 4px"]{filter:brightness(1.75)}
+html[data-theme="dark"] [style*="--qbg"] span[style*="f-mono"]{background:rgba(0,0,0,.07)!important;color:#2E2E33!important}
+html[data-theme="dark"] span[style*="width: 52px; height: 38px"]{color:var(--ac-dk)!important}
 /* MR-PATCH paper css */
+.rv-table td[style*="--pp-bg"] mark{background:#FFE08A!important;color:var(--pp-tx)!important}
+.rv-table td[style*="--pp-bg"] span[style*="f-mono"],.rv-table th[style*="--pp-bg"] span[style*="f-mono"]{background:color-mix(in srgb, var(--pp-tx) 9%, transparent)!important;color:var(--pp-tx)!important}
 .rv-module .rv-table th[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table th[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important;border-bottom:2px solid var(--pp-ln)!important}
 .rv-module .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"],.rv-module .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important}
 .rv-table>div[style*="--pp-hd"]>div:first-child{font-size:0.95rem!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1!important;color:var(--pp-hlab)!important;font-weight:800!important}
@@ -18709,6 +18716,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                       <sc-if value="{{ b.noChart }}"><span style="font-family:var(--f-mono);font-size:0.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-dk)"><sc-for list="{{ b.labelParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></span></sc-if>
                       <sc-if value="{{ b.hasLead }}"><div style="color:var(--ink);font-size:0.95rem;line-height:1.6;text-wrap:pretty"><sc-for list="{{ b.leadParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></sc-if>
                       <sc-if value="{{ b.hasQuestion }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:0.9rem">?</span><div style="color:var(--ink);font-weight:600;font-size:1.15rem;line-height:1.35;letter-spacing:-.01em;text-wrap:pretty"><sc-for list="{{ b.questionParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div></sc-if>
+                      <sc-if value="{{ b.hasQFig }}">{{ b.qFigEl }}</sc-if>
                       <sc-if value="{{ b.hasOpts }}">
                         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
                           <sc-for list="{{ b.opts }}" as="o" hint-placeholder-count="0">
@@ -18726,6 +18734,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                             <span style="{{ b.verdictStyle }}">{{ b.verdict }}</span>
                             <span style="color:var(--ink);font-weight:600">{{ b.answer }}</span>
                           </div>
+                          <sc-if value="{{ b.hasAFig }}">{{ b.aFigEl }}</sc-if>
                           <div style="color:var(--ink);text-wrap:pretty" data-rationale=""><sc-for list="{{ b.rationaleParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div>
                         </div>
                         </div></div>
@@ -19866,6 +19875,7 @@ function ensureData(){
   buildFromManifest();
   if(window.__dcApplyPatches) window.__dcApplyPatches();
   SUBJECTS = window.SUBJECTS || [];
+  try { attachCaseFigs(SUBJECTS); } catch(e){}
   if(!SUBJECT || SUBJECT === EMPTY_SUBJECT) SUBJECT = SUBJECTS[0] || EMPTY_SUBJECT;
   return SUBJECTS;
 }
@@ -20098,7 +20108,7 @@ var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
   OT: {label:"OLD TRANS", fg:"var(--ac-dk)", bg:"var(--ac-10)", bd:"var(--ac-30)"},
-  BK: {label:"BOOK",      fg:"var(--teal)", bg:"#E7F2F1", bd:"#B9DAD7"},
+  BK: {label:"BOOK",      fg:"var(--teal)", bg:"color-mix(in srgb, var(--teal) 14%, var(--card))", bd:"color-mix(in srgb, var(--teal) 42%, var(--card))"}, /* MR-PATCH dark readability */
   HL: {label:"HIGH YIELD",fg:"var(--err-fg)", bg:"var(--err-bg)", bd:"var(--err-line)"}
 };
 var TAG_BASE = "font-family:var(--f-sans);font-size:0.66rem;font-weight:600;letter-spacing:.07em;padding:1px 5px;border-radius:4px;vertical-align:.12em;white-space:nowrap;margin-left:3px;";
@@ -20362,6 +20372,65 @@ function tableSpans(rows){
     });
   });
   return sp;
+}
+/* MR-PATCH case figs: a case block that names a figure carries it.
+   Auto: "Figure No. N" in the prompt puts that figure under the question;
+   in the answer or rationale, inside the revealed answer. Explicit:
+   fig:"m1-f129" or ["slot",...], figAt:"q"|"a". The figure leaves its
+   figure/figrow block so it is never shown twice (or before the question). */
+function attachCaseFigs(list){
+  var RX = /Fig(?:ure)?s?\.?\s*(?:No\.?\s*)?(\d+[a-z]?)/gi;
+  var refs = function(t){ var out = [], m; RX.lastIndex = 0; while((m = RX.exec(String(t || "")))) out.push("Figure No. " + m[1]); return out; };
+  (list || []).forEach(function(sj){ (sj.modules || []).forEach(function(md){
+    if(!md || md.__cf) return; md.__cf = 1;
+    var byLabel = {}, bySlot = {}, take = {};
+    (md.sections || []).forEach(function(sc){ (sc.blocks || []).forEach(function(b){
+      if(!b) return;
+      if(b.t === "figure" && b.slot){ var e = {slot:b.slot, label:b.label || "", caption:b.caption || ""}; if(b.label) byLabel[b.label] = e; bySlot[b.slot] = e; }
+      (b.figs || []).forEach(function(f){ if(f && f.slot){ var e = {slot:f.slot, label:f.label || "", caption:f.caption || ""}; if(f.label) byLabel[f.label] = e; bySlot[f.slot] = e; } });
+    }); });
+    (md.sections || []).forEach(function(sc){ (sc.blocks || []).forEach(function(b){
+      if(!b || b.t !== "case" || b.caseFigs) return;
+      var at = b.figAt, got = [];
+      if(b.fig){ (Array.isArray(b.fig) ? b.fig : [b.fig]).forEach(function(k){ var e = bySlot[k] || byLabel[k] || {slot:k, label:"", caption:""}; got.push(e); }); at = at || "q"; }
+      else {
+        var q = refs(b.prompt).filter(function(l){ return byLabel[l]; });
+        var a = refs(String(b.answer || "") + " " + String(b.rationale || "")).filter(function(l){ return byLabel[l]; });
+        if(q.length){ got = q.map(function(l){ return byLabel[l]; }); at = at || "q"; }
+        else if(a.length){ got = a.map(function(l){ return byLabel[l]; }); at = at || "a"; }
+      }
+      if(!got.length) return;
+      b.caseFigs = got; b.caseFigAt = at === "a" ? "a" : "q";
+      got.forEach(function(e){ take[e.slot] = 1; });
+    }); });
+    (md.sections || []).forEach(function(sc){
+      sc.blocks = (sc.blocks || []).map(function(b){
+        if(!b) return b;
+        if(b.t === "figure" && take[b.slot]) return null;
+        if(b.figs && b.figs.some(function(f){ return f && take[f.slot]; })){
+          var left = b.figs.filter(function(f){ return !(f && take[f.slot]); });
+          if(!left.length) return null;
+          if(left.length === 1 && b.t === "figrow") return Object.assign({t:"figure"}, left[0]);
+          var nb = Object.assign({}, b, {figs:left}); if(left.length < 3 && /^(1-2|2-1)$/.test(nb.layout || "")) delete nb.layout; return nb;
+        }
+        return b;
+      }).filter(Boolean);
+    });
+  }); });
+}
+function caseFigEl(b, side){
+  if(!b.caseFigs || b.caseFigAt !== side) return null;
+  var h = React.createElement, F = b.caseFigs;
+  return h("div", {"data-case-fig":side, style:{display:"grid", gridTemplateColumns:F.length > 1 ? "repeat(auto-fit, minmax(min(100%, 220px), 1fr))" : "1fr", gap:10, margin:side === "q" ? "4px 0 6px" : "10px 0 2px"}}, F.map(function(e, i){
+    var src = figureAssetSrc(e.slot);
+    return h("figure", {key:i, style:{margin:0, display:"flex", flexDirection:"column", gap:6}},
+      src ? h("img", {src:src, alt:e.label || "Figure", loading:"lazy", onClick:function(ev){ var im = ev.currentTarget; var z = im.getAttribute("data-z") === "1"; im.setAttribute("data-z", z ? "0" : "1"); im.style.maxHeight = z ? "62vh" : "none"; im.style.objectFit = "contain"; },
+        style:{display:"block", width:"100%", maxHeight:"62vh", objectFit:"contain", borderRadius:12, background:"color-mix(in srgb, var(--ink) 4%, var(--card))", border:"1px solid var(--card-line)", cursor:"zoom-in"}})
+          : h("div", {style:{padding:"18px", borderRadius:12, border:"1px dashed var(--card-line)", color:"var(--muted)", fontSize:"0.8rem"}}, "Figure not in this file: " + e.slot),
+      e.label || (side === "a" && e.caption) ? h("figcaption", {style:{fontSize:"0.74rem", color:"var(--muted)", lineHeight:1.4}},
+        h("span", {style:{fontFamily:"var(--f-mono)", fontWeight:700, letterSpacing:".06em", textTransform:"uppercase", color:"var(--ac-dk)"}}, e.label || ""),
+        side === "a" && e.caption ? " · " + String(e.caption).replace(/\*\*|==|~~|`|%%|!!|\{(?:MK|OT|BK|HL)\}/g, "") : "") : null);
+  }));
 }
 function figureAssetSrc(slot){
   if(!FIGURE_ASSETS[slot]) return "";
@@ -21204,7 +21273,7 @@ class Component extends DCLogic {
     o.nameParts = rich(b.name || "");
     o.describesParts = rich(b.describes || "");
     o.subtitleParts = rich(b.subtitle || "");
-    o.promptParts = rich(b.prompt || "");
+    o.promptParts = rich(b.prompt || ""); o.hasQFig = !!(b.caseFigs && b.caseFigAt === "q"); o.qFigEl = caseFigEl(b, "q"); o.hasAFig = !!(b.caseFigs && b.caseFigAt === "a"); o.aFigEl = caseFigEl(b, "a");
     o.hasFindings = !!(b.findings && b.findings.length);
     o.findings = (b.findings || []).map(function(r){ return {k: r[0], vParts: rich(r[1])}; });
     if(b.t === "prose") o.parts = rich(b.text);
@@ -21651,7 +21720,7 @@ class Component extends DCLogic {
           o.hasTblTitle = true; o.hasTblLabel = true;
           o.tblLabel = PAPER.hup ? String(b.bookLabel).toUpperCase() : b.bookLabel;
           o.tblTitle = PAPER.hup ? String(b.bookTitle || o.tblTitle || "").toUpperCase() : (b.bookTitle || o.tblTitle || "");
-          o.tblHeadStyle = "--pp-hd:1;--pp-hlab:" + PAPER.hlab + ";--pp-htt:" + PAPER.htt + ";display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 16px 9px;font-family:var(--f-sans);background:" + (PAPER.hbg === "transparent" ? "var(--card)" : PAPER.hbg);
+          o.tblHeadStyle = "--pp-hd:1;--pp-hlab:" + PAPER.hlab + ";--pp-htt:" + PAPER.htt + ";display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 16px 9px;font-family:var(--f-sans);background:" + (PAPER.hbg === "transparent" ? PAPER.b : PAPER.hbg);
         }
         var PPV = function(bg, tx){ return "--pp-bg:" + bg + ";--pp-tx:" + tx + ";--pp-ln:" + PAPER.ln + ";--ink:" + tx + ";--ac-dk:" + tx + ";--muted:" + tx + ";--comp:" + tx + ";--comp-tx:" + tx + ";background:" + bg + ";color:" + tx; };
         o.head = o.head.map(function(h){ return Object.assign({}, h, {thStyle: h.thStyle + ";" + PPV(PAPER.h, PAPER.ht) + ";border-bottom:2px solid " + PAPER.ln + ";text-transform:none;letter-spacing:0;font-size:0.86rem;font-weight:700;white-space:normal;vertical-align:bottom"}); });
