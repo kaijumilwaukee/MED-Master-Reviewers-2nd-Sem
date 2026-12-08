@@ -17312,7 +17312,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
 
 </script>
 
-</head>
+<style data-mr-qsec>@media (max-width:760px){[data-q-secnav]{display:none!important}}</style></head>
 <body>
 <x-dc>
 <helmet>
@@ -19002,6 +19002,14 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
         </sc-if>
         </sc-if>
       </div>
+      <sc-if value="{{ hasQSecs }}">
+      <div data-q-secnav="" style="display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 0.5px color-mix(in srgb, var(--ink) 9%, transparent),0 8px 24px -16px rgba(0,0,0,.22);max-height:46vh;overflow-y:auto">
+        <span style="font-size:0.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 4px 2px">Sections</span>
+        <sc-for list="{{ qSecList }}" as="qs" hint-placeholder-count="0">
+          <button onClick="{{ qs.onClick }}" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;width:100%;padding:7px 8px;border:0;border-radius:10px;cursor:pointer;background:transparent;font-family:var(--f-sans);font-size:0.76rem;color:var(--ink)" style-hover="background:var(--ac-06)"><span style="font-family:var(--f-mono);font-size:0.66rem;font-weight:700;color:var(--ac-dk);min-width:26px">{{ qs.num }}</span><span style="font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ qs.title }}</span><span style="{{ qs.valStyle }}">{{ qs.val }}</span></button>
+        </sc-for>
+      </div>
+      </sc-if>
       <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px">
         <sc-if value="{{ notExam }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ toggleReport }}" title="Accuracy by quiz type, level and section" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;line-height:1;white-space:nowrap;box-sizing:border-box;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:var(--f-sans);font-size:0.74rem;font-weight:600;grid-column:1/-1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 0.5px color-mix(in srgb, var(--ink) 14%, transparent)" style-active="transform:scale(.97)">{{ reportBtnLabel }}</button>
@@ -19160,16 +19168,18 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
     <sc-for list="{{ quizCards }}" as="c" hint-placeholder-count="1">
       <div style="{{ qNav.animStyle }}">
       <sc-if value="{{ c.hasSecHead }}">
-        <div data-q-sechead="" style="display:flex;align-items:baseline;gap:10px;margin:10px 2px 12px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-family:var(--f-sans)">
-          <span style="font-family:var(--f-mono);font-size:0.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap">Section</span>
-          <span style="min-width:0;font-size:clamp(1rem,1.7vw,1.16rem);font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink);text-wrap:pretty">{{ c.secHead }}</span>
+        <div data-q-sechead="" id="{{ c.secAnchor }}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:18px 0 14px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:inset 4px 0 0 var(--ac-solid),0 0 0 0.5px color-mix(in srgb, var(--ink) 9%, transparent);font-family:var(--f-sans)">
+          <span style="grid-row:span 3;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 8px;box-sizing:border-box;border-radius:13px;background:var(--ac-solid);color:#fff;font-family:var(--f-mono);font-size:0.95rem;font-weight:700">{{ c.secNum }}</span>
+          <span style="font-size:0.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-dk)">Section {{ c.secNum }}</span>
+          <span style="min-width:0;font-size:clamp(1.02rem,1.7vw,1.2rem);font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink);text-wrap:pretty">{{ c.secTitle }}</span>
+          <span style="display:flex;flex-direction:column;gap:6px;font-size:0.74rem;color:var(--muted)">{{ c.secMeta }}<span style="display:block;height:4px;border-radius:4px;background:color-mix(in srgb, var(--ink) 8%, transparent);overflow:hidden"><span style="{{ c.secBarStyle }};display:block"></span></span></span>
         </div>
       </sc-if>
       <div data-q-pair="" style="display:grid;gap:14px;align-items:start">
       <div data-q-col="" style="display:flex;flex-direction:column;min-width:0">
       <div style="{{ c.cardStyle }}">
         <div data-q-index="{{ c.qid }}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;margin-bottom:7px">
-          <div style="display:flex;align-items:center;gap:9px;font-family:var(--f-sans);font-size:0.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap"><span style="flex:0 0 auto;color:var(--muted);font-family:var(--f-sans);font-size:0.82rem;font-weight:600;letter-spacing:0">{{ c.numOnly }}</span>{{ c.numTotal }}<sc-if value="{{ c.hasLvl }}"><span title="{{ c.lvlTitle }}" style="{{ c.lvlStyle }}">{{ c.lvlLabel }}</span></sc-if><sc-if value="{{ c.hasSrc }}"><span title="Source section" style="font-family:var(--f-mono);font-size:0.66rem;font-weight:600;letter-spacing:.02em;text-transform:none;padding:2px 7px;border-radius:16px;background:var(--ac-10);color:var(--ac-dk)">{{ c.src }}</span></sc-if></div>
+          <div style="display:flex;align-items:center;gap:9px;font-family:var(--f-sans);font-size:0.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap"><span style="flex:0 0 auto;color:var(--ink);font-family:var(--f-sans);font-size:0.86rem;font-weight:700;letter-spacing:0">{{ c.numOnly }}</span>{{ c.numTotal }}<span style="font-family:var(--f-sans);font-size:0.62rem;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--muted)">{{ c.secPosLabel }}</span><sc-if value="{{ c.hasLvl }}"><span title="{{ c.lvlTitle }}" style="{{ c.lvlStyle }}">{{ c.lvlLabel }}</span></sc-if><sc-if value="{{ c.hasSrc }}"><span title="Source section" style="font-family:var(--f-mono);font-size:0.66rem;font-weight:600;letter-spacing:.02em;text-transform:none;padding:2px 7px;border-radius:16px;background:var(--ac-10);color:var(--ac-dk)">{{ c.src }}</span></sc-if></div>
           <sc-if value="{{ c.hasAttempts }}"><span style="font-family:var(--f-sans);font-size:0.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-fg);background:var(--gold-bg);border:1px solid var(--gold-line);padding:3px 8px;border-radius:999px;white-space:nowrap">{{ c.attemptLabel }}</span></sc-if>
           <sc-if value="{{ c.showRetry }}"><button onClick="{{ c.onRetry }}" style="font-family:var(--f-sans);font-size:0.66rem;font-weight:600;padding:4px 10px;border-radius:10px;cursor:pointer;border:1px solid color-mix(in srgb, var(--ac) 22%, var(--line));background:var(--surface);color:var(--ac-dk)" style-hover="background:var(--ac-10)">Try again</button></sc-if>
         </div>
@@ -19200,9 +19210,27 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
             <button onClick="{{ c.onToggleRat }}" style="font-family:var(--f-sans);font-size:0.74rem;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;border:0;box-shadow:inset 0 0 0 0.5px var(--ac-30);background:var(--ac-06);color:var(--ac-dk);text-align:left" style-hover="background:var(--ac-10)">{{ c.ratBtnLabel }}</button>
           </sc-if>
           <sc-if value="{{ c.showRationale }}">
-            <div style="background:var(--rat-bg);border:0;border-radius:10px;padding:11px 14px;animation:card-in .4s cubic-bezier(.22,1.04,.3,1) both;font-family:var(--f-sans);font-size:0.82rem;line-height:1.6;color:var(--rat-fg)">
-              <span style="display:block;margin-bottom:4px;font-size:0.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rat-lb)">Rationale</span>
-              {{ c.r }}
+            <div data-rat2="" style="display:flex;flex-direction:column;gap:12px;background:var(--rat-bg);border:0;border-radius:14px;padding:14px 16px 16px;animation:card-in .4s cubic-bezier(.22,1.04,.3,1) both;font-family:var(--f-sans);font-size:0.86rem;line-height:1.6;color:var(--rat-fg)">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+                <span style="font-size:0.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rat-lb)">Rationale</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;background:color-mix(in srgb, var(--surface) 70%, var(--rat-bg));font-size:0.78rem;font-weight:600;color:var(--rat-fg)"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--case-fg);color:#fff;font-family:var(--f-mono);font-size:0.72rem;font-weight:700">{{ c.ratAnsLetter }}</span>{{ c.ratAnsText }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:0.7rem;font-weight:700;letter-spacing:.04em;color:var(--rat-lb)">Why {{ c.ratAnsLetter }} is correct</span>
+                <div style="text-wrap:pretty">{{ c.r }}</div>
+              </div>
+              <sc-if value="{{ c.hasWhy }}">
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <span style="font-size:0.7rem;font-weight:700;letter-spacing:.04em;color:var(--rat-lb)">Why the other choices are wrong</span>
+                  <sc-for list="{{ c.whyRows }}" as="wr" hint-placeholder-count="0">
+                    <div style="{{ wr.rowStyle }}">
+                      <span style="{{ wr.badgeStyle }}">{{ wr.letter }}</span>
+                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;line-height:1.4;color:var(--rat-fg)">{{ wr.text }}<sc-if value="{{ wr.pick }}"><span style="font-size:0.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--err-fg);color:#fff">Your pick</span></sc-if></span>
+                      <span style="font-size:0.82rem;line-height:1.55;color:var(--rat-fg);opacity:.92;text-wrap:pretty">{{ wr.why }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
           <sc-if value="{{ c.hasErrTags }}">
@@ -22659,6 +22687,20 @@ class Component extends DCLogic {
         hasErrTags: done && !ok,
         errTags: (done && !ok) ? ERR_TYPES.map(function(t){ var on = errSt[aKey] === t[0]; return {label: t[1], on: on ? "true" : "false", style: (on ? CHIP_ON : CHIP) + ";min-height:44px", onClick: function(){ self.setErr(aKey, on ? null : t[0]); }}; }) : [],
         showRationale: done,
+        /* MR-PATCH rationale v2 */
+        ratAnsLetter: "ABCDEFGH".charAt(it.a), ratAnsText: (it.opts || [])[it.a] || "",
+        ratPickedWrong: done && !ok,
+        whyRows: (function(){
+          var W = it.w || (((window.QUIZ_WHY || {})[SUBJECT.code + "|" + (self.state.mod || "") + "|" + bank.key]) || [])[i] || null;
+          if(!W) return [];
+          return (it.opts || []).map(function(o, j){
+            if(j === it.a) return null;
+            var pick = done && j === chosen;
+            return {letter: "ABCDEFGH".charAt(j), text: o, why: RICHEL(W[j] || ""), pick: pick,
+              rowStyle: "display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 11px;align-items:start;padding:10px 12px;border-radius:11px;background:color-mix(in srgb, var(--surface) 62%, var(--rat-bg));" + (pick ? "box-shadow:inset 3px 0 0 var(--err-fg),0 0 0 1px color-mix(in srgb, var(--err-fg) 35%, transparent)" : "box-shadow:0 0 0 0.5px color-mix(in srgb, var(--rat-lb) 22%, transparent)"),
+              badgeStyle: "grid-row:span 2;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-family:var(--f-mono);font-size:0.74rem;font-weight:700;" + (pick ? "background:var(--err-fg);color:#fff" : "background:color-mix(in srgb, var(--rat-lb) 16%, transparent);color:var(--rat-lb)")};
+          }).filter(Boolean);
+        })(),
         notAnswered: !done && !isExam,
         showRatBtn: false,
         ratBtnLabel: (self.state.ratOpen || {})[bank.key + ":" + i] ? "Hide rationale" : "Show rationale",
@@ -23132,10 +23174,29 @@ class Component extends DCLogic {
         var lastSec = null;
         cards = ws.map(function(w){
           var key = w.s ? w.s.id : "__other";
-          w.c.hasSecHead = key !== lastSec; lastSec = key;
+          w.c.hasSecHead = key !== lastSec; lastSec = key; w.c.__sk = key; /* MR-PATCH quiz sections v2 */
           w.c.secHead = w.s ? w.s.title : "Other questions";
           return w.c;
         });
+        (function(){
+          var N = cards.length, SC = {}, ORD = [], inSec = {};
+          cards.forEach(function(c){ var e = SC[c.__sk]; if(!e){ e = SC[c.__sk] = {n:0, done:0, ok:0, title:c.secHead}; ORD.push(c.__sk); } e.n++; if(c.showResult){ e.done++; if(c.resultOk) e.ok++; } });
+          cards.forEach(function(c, k){
+            var e = SC[c.__sk], rm = /^([IVXLC]+)\.\s*/.exec(c.secHead || "");
+            inSec[c.__sk] = (inSec[c.__sk] || 0) + 1;
+            c.hasWhy = (c.whyRows || []).length > 0;
+            c.numOnly = String(k + 1); c.numTotal = "of " + N; c.num = (k + 1) + " of " + N;
+            c.secPosLabel = "Q" + inSec[c.__sk] + " of " + e.n + " in section";
+            c.secNum = rm ? rm[1] : "\u00b7"; c.secTitle = rm ? c.secHead.slice(rm[0].length) : c.secHead;
+            c.secAnchor = "qsec-" + c.__sk;
+            c.secMeta = e.n + (e.n === 1 ? " question" : " questions") + " \u00b7 " + e.done + " answered" + (e.done ? " \u00b7 " + Math.round(e.ok / e.done * 100) + "% correct" : "");
+            c.secBarStyle = "height:100%;border-radius:4px;background:var(--ac-solid);transition:width .4s;width:" + Math.round(e.done / e.n * 100) + "%";
+          });
+          var start = 0;
+          self.__qSecs = ORD.map(function(k){ var e = SC[k], rm = /^([IVXLC]+)\.\s*/.exec(e.title || ""), first = start; start += e.n;
+            return {key:k, num: rm ? rm[1] : "\u00b7", title: rm ? e.title.slice(rm[0].length) : e.title, val: e.done + "/" + e.n, first: first,
+              valStyle: "font-family:var(--f-mono);font-size:0.66rem;color:" + (e.done === e.n ? "var(--case-fg)" : "var(--muted)")}; });
+        })();
         self.__allCards = cards;
         var shown = ((self.state.qShowBy || {})[qSig]) || 20;
         self.__qShown = shown; self.__qSigNow = qSig;
@@ -23143,6 +23204,12 @@ class Component extends DCLogic {
         return cards.slice(0, shown);
       })(),
       quizStickyAttr: quizScroll ? "1" : "0",
+      hasQSecs: quizScroll && !isMatchMode && (self.__qSecs || []).length > 1,
+      qSecList: (quizScroll && !isMatchMode ? (self.__qSecs || []) : []).map(function(s){ return Object.assign({}, s, {onClick: function(){
+        var need = s.first + 30, sig = self.__qSigNow;
+        var jump = function(){ var el = document.getElementById("qsec-" + s.key); if(!el) return; var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h")) || 60; window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - hh - 16, behavior: "smooth"}); };
+        if((self.__qShown || 20) < need){ self.setState(function(st){ var m = Object.assign({}, st.qShowBy || {}); m[sig] = need; return {qShowBy: m}; }, function(){ setTimeout(jump, 60); }); } else jump();
+      }}); }),
       isMatch: isMatchMode, notMatch: !isMatchMode, mx: mx || {},
       ex: ex, hasReport: !!rep, rep: rep || {groups: [], errRows: []}, notExam: !isExam,
       modeTabs: [["learn", "Learning", "Rationale opens after each answer"], ["exam", "Exam", "Sittings of 20; key hidden until you submit"]].map(function(t){ var on = (self.state.quizMode || "learn") === t[0]; return {label: t[1], hint: t[2], style: "display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 10px;border:0;border-radius:9px;cursor:pointer;font-family:var(--f-sans);font-size:0.8rem;font-weight:600;transition:background .22s cubic-bezier(.32,.72,0,1),color .22s ease,box-shadow .22s ease;" + (on ? "background:var(--ac-solid);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)" : "background:transparent;color:var(--muted)"), onClick: function(){ self.setState({quizMode: t[0], showReport: false}); }}; }),
