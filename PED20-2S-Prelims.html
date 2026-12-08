@@ -13499,9 +13499,10 @@ class Component extends DCLogic {
 
 </script>
 <script data-hub-link>
-(function(){var a=document.createElement('a');a.href='index.html#prelims/PED20';a.textContent='\u2190 All subjects';
-a.setAttribute('style','position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;font:600 13px system-ui,-apple-system,sans-serif;padding:9px 14px;border-radius:999px;background:rgba(27,26,30,.88);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)');
-function add(){document.body.appendChild(a)}document.body?add():document.addEventListener('DOMContentLoaded',add)})();
+(function(){var a=document.createElement('a');a.href='index.html#prelims/PED20';a.textContent='← All subjects';a.id='rv-all-subjects';
+a.setAttribute('style','flex:0 0 auto;display:inline-flex;align-items:center;font:600 13px system-ui,-apple-system,sans-serif;padding:9px 13px;border-radius:999px;background:rgba(27,26,30,.88);color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.12);white-space:nowrap');
+function place(){if(!document.body)return;var s=[].find.call(document.querySelectorAll('span.sc-interp'),function(e){return /^(Prelims|Midterms|Finals) ·/.test(e.textContent.trim())});var w=s&&s.closest('button');w=w&&w.parentElement;if(!w||!w.parentElement)return;if(a.nextSibling!==w)w.parentElement.insertBefore(a,w)}
+function go(){place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true})}document.body?go():document.addEventListener('DOMContentLoaded',go)})();
 </script><!-- CALM-LAYER v1 (scoped by data-calm on .rv-module) -->
 <style id="calm-layer">
 .rv-module[data-calm] .rv-sec{margin-bottom:84px!important}
