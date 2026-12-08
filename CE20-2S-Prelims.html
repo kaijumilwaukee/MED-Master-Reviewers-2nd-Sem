@@ -6060,6 +6060,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                 <sc-if value="{{ b.isCompare }}">
                   <div style="display:flex;flex-direction:column;gap:10px">
                     <div class="rv-card" style="background:var(--card);border:1px solid var(--card-line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);font-family:var(--f-sans)">
+                      <div data-cmp-title="" style="display:flex;flex-direction:column;gap:3px;padding:13px 16px 11px;border-bottom:1px solid var(--card-line);box-shadow:inset 4px 0 0 var(--ac-solid)"><span style="font-size:0.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-dk)">{{ b.cmpKicker }}</span><span style="font-size:clamp(1rem,1.6vw,1.12rem);font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink);text-wrap:pretty">{{ b.cmpTitle }}</span></div>
                       <div style="padding:10px 12px 8px;background:color-mix(in srgb, var(--ink) 3%, var(--card))">
                         <div style="{{ b.cmpGridStyle }}">
                           <sc-for list="{{ b.cmpHeads }}" as="h" hint-placeholder-count="2">
@@ -9313,6 +9314,7 @@ class Component extends DCLogic {
       o.cmpCellGrid = "display:grid;gap:" + (cNarrow ? "6px" : "6px 46px") + ";grid-template-columns:" + (cNarrow ? "minmax(0,1fr)" : "repeat(" + nC + ",minmax(0,1fr))");
       o.cmpVsStyle = "display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--card);color:var(--ink);border:1px solid var(--card-line);font-family:var(--f-mono);font-size:0.66rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase";
       var heads = H.slice(1).map(function(h){ return plainOf(h); });
+      /* MR-PATCH compare title */ o.cmpTitle = plainOf(b.title || "") || heads.join(" vs "); o.cmpKicker = "Comparison \u00b7 " + heads.length + " items";
       var cmpKindOf = function(t, raw){ var x = t.toLowerCase();
         if(!/^\s*~~[^~]+~~\s*$/.test(String(raw || "")) && /(itis|osis|emia|pathy|palsy|praxia|injury|stenosis|syndrome|fever|disease|immunity|immunodeficiency|bubo(es)?|failure|infarct)/.test(x)) return "condition";
         if(/^\s*~~[^~]+~~\s*$/.test(String(raw || "")) || /(^|\s)[A-Z]\.\s?[a-z]{3,}|\bspp\.?(\s|$)/.test(t) || /babesia|plasmodium|toxoplasma|leishmania|trypanosom|giardia|entamoeba|cryptospor|schistosom|ascaris|taenia|rickettsia|chlamydia|borrelia|leptospira|legionella|listeria|neisseria|haemophilus|pseudomonas|klebsiella|yersinia|brucella|aspergillus|cryptococc|histoplasma|herpes|hiv\b|hpv\b|ebv\b|cmv\b|hepatitis [a-e] virus/.test(x)) return "agent";
