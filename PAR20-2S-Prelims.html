@@ -11483,7 +11483,51 @@ function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.q
  m.querySelectorAll('.rv-sec').forEach(function(sec){var seen={};sec.querySelectorAll('span').forEach(function(sp){if(sp.children.length)return;var t=sp.textContent.trim();if(!CH.test(t))return;var chip=sp.closest('[data-dc-tpl]')||sp;if(chip.closest('.calm-sn'))return;var k=t.toLowerCase();if(seen[k])chip.classList.add('calm-rep');else seen[k]=1})})}
 var q=0;new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script>
-</body>
+<script data-mr-contrast-guard>/* MR-PATCH contrast guard v2 (Dec 2026): white text on a light or saturated fill
+   (flow nodes, scale segments, gradient pills) gets a soft dark text-shadow so it
+   reads in both light and dark mode. Runs after each render, batched. */
+(function(){
+  var P = function(c){ var m = /color\(srgb ([^)]+)\)/.exec(c); if(m){ var q = m[1].split(/[ \/]+/).map(Number); return [q[0]*255, q[1]*255, q[2]*255, q.length > 3 ? q[3] : 1]; } m = /rgba?\(([^)]+)\)/.exec(c); if(!m) return null; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  var L = function(c){ var f = function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  var CR = function(a, b){ var x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  var busy = false, queued = false;
+  var run = function(){
+    busy = false;
+    var els = document.querySelectorAll('[style*="background"]'), n = 0;
+    for(var i = 0; i < els.length && n < 4000; i++){
+      var e = els[i]; if(e.hasAttribute('data-cg')) continue; e.setAttribute('data-cg', '1');
+      if(!e.textContent || e.textContent.trim().length < 1) continue; n++;
+      var cs = getComputedStyle(e), fg = P(cs.color); if(!fg || L(fg) < 0.6) continue;
+      var bgs = [], b = P(cs.backgroundColor); if(b && b[3] > 0.6) bgs.push(b);
+      var g = cs.backgroundImage && cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) ? cs.backgroundImage.match(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g) : null;
+      if(g) g.forEach(function(s){ var c = P(s); if(c && c[3] > 0.6) bgs.push(c); });
+      if(!bgs.length) continue;
+      var worst = Math.min.apply(null, bgs.map(function(c){ return CR(fg, c); }));
+      if(worst < 4.5) e.style.textShadow = worst < 3 ? '0 1px 2px rgba(0,0,0,.6), 0 0 1px rgba(0,0,0,.5)' : '0 1px 2px rgba(0,0,0,.45)';
+    }
+    var tx = document.querySelectorAll('[style*="color"]:not([data-cg2])'), m2 = 0;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    for(var j = 0; j < tx.length && m2 < 6000; j++){
+      var t = tx[j]; t.setAttribute('data-cg2', '1');
+      if(!t.textContent || t.textContent.trim().length < 2 || t.style.textShadow) continue; m2++;
+      var c2 = getComputedStyle(t), f2 = P(c2.color); if(!f2) continue;
+      var bg2 = null;
+      for(var a = t; a && a !== document.documentElement; a = a.parentElement){ var ca = getComputedStyle(a); if(ca.backgroundImage && ca.backgroundImage !== 'none' && !/url\(/.test(ca.backgroundImage)){ bg2 = null; break; } var bb = P(ca.backgroundColor); if(bb && bb[3] > 0.9){ bg2 = bb; break; } }
+      if(!bg2) continue;
+      var r2 = CR(f2, bg2), big = parseFloat(c2.fontSize) >= 18.5 || (parseFloat(c2.fontSize) >= 14 && +c2.fontWeight >= 600);
+      if(r2 >= (big ? 3 : 4.5)) continue;
+      var bgDark = L(bg2) < 0.2, k = 0.15, nc = f2;
+      while(CR(nc, bg2) < (big ? 3.2 : 4.6) && k <= 0.9){ nc = f2.map(function(v, ix){ return ix < 3 ? (bgDark ? v + (255 - v) * k : v * (1 - k)) : v; }); k += 0.15; }
+      t.style.setProperty('color', 'rgb(' + Math.round(nc[0]) + ',' + Math.round(nc[1]) + ',' + Math.round(nc[2]) + ')', 'important');
+      t.setAttribute('data-cg-fixed', c2.color);
+    }
+  };
+  var kick = function(){ if(busy) return; busy = true; (window.requestIdleCallback || function(f){ return setTimeout(f, 120); })(run); };
+  var reset = function(){ document.querySelectorAll('[data-cg-fixed]').forEach(function(e){ e.style.removeProperty('color'); e.removeAttribute('data-cg-fixed'); }); document.querySelectorAll('[data-cg],[data-cg2]').forEach(function(e){ e.removeAttribute('data-cg'); e.removeAttribute('data-cg2'); }); kick(); };
+  var start = function(){ kick(); new MutationObserver(kick).observe(document.body, {childList: true, subtree: true}); new MutationObserver(reset).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script></body>
 </html>
 
 <!-- MR-PATCH raw tables -->
