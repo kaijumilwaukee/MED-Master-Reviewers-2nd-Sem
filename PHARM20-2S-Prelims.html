@@ -3766,7 +3766,7 @@ window.ACRONYMS = {
       var B = s.blocks || [];
       for(var i = 0; i < B.length; i++){
         var b = B[i];
-        if(!b || b.t !== "table" || b.noFolders || !b.head || !b.rows) continue;
+        if(!b || b.t !== "table" || b.noFolders || b.paper || b.widths || !b.head || !b.rows) continue;
         var h = b.head, R = b.rows, nc = h.length;
         if(R.length < 3 || R.length > 6 || nc < 3 || nc > 5) continue;
         if(!String(h[0] || "").trim() || /^(feature|parameter|characteristic|aspect|criteri|attribute|property|item|dimension|finding|variable)/i.test(String(h[0]).replace(/[*~]/g, "").trim())) continue;
@@ -9986,7 +9986,7 @@ function zoneStyle(c){
   return z ? "background:color-mix(in srgb, " + z + " 22%, transparent);box-shadow:inset 5px 0 0 " + z : "";
 }
 function isCmpTable(b){
-  if(!b || b.t !== "table") return false;
+  if(!b || b.t !== "table" || b.paper || b.widths) return false;
   var H = b.head || [], RW = b.rows || [];
   if(H.length < 3 || H.length > 4 || RW.length < 2 || RW.length > 10) return false;
   if(!/^(feature|item|)$/i.test(plainOf(H[0]))) return false;
