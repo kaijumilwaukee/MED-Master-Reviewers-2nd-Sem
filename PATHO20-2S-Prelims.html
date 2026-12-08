@@ -21216,6 +21216,7 @@ class Component extends DCLogic {
       src = String(src).replace(/^Fig(?:ure)?\.?\s*No\.?\s*/i, "Figure No. ");
       /* MR-PATCH chip only when figure exists */
       try { if(!window.__FIGLBL){ var FL = {}; (SUBJECT.modules || []).forEach(function(md){ (md.sections || []).forEach(function(sc){ (sc.blocks || []).forEach(function(bk){ if(bk && bk.label && /^fig/.test(bk.t)) FL[bk.label] = 1; (bk && bk.figs || []).forEach(function(fg){ if(fg && fg.label) FL[fg.label] = 1; }); if(bk && bk.fig && bk.fig.label) FL[bk.fig.label] = 1; }); }); }); window.__FIGLBL = FL; } if(!window.__FIGLBL[src]) return; } catch(e){}
+      if(b.t === "table" || b.t === "columns" || b.t === "entity" || b.t === "test") return; /* MR-PATCH no tabulated chip */
       var verb = (b.t === "table" || b.t === "columns" || b.t === "entity" || b.t === "test") ? "Tabulated from" : (b.t === "list" || b.t === "key" || b.t === "prose") ? "Summarized from" : "Drawn from";
       o.hasFromFig = true; o.fromFigText = verb + " " + src;
       o.onFromFig = function(e){
