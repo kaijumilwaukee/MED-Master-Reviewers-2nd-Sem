@@ -23408,48 +23408,187 @@ function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.q
  m.querySelectorAll('.rv-sec').forEach(function(sec){var seen={};sec.querySelectorAll('span').forEach(function(sp){if(sp.children.length)return;var t=sp.textContent.trim();if(!CH.test(t))return;var chip=sp.closest('[data-dc-tpl]')||sp;if(chip.closest('.calm-sn'))return;var k=t.toLowerCase();if(seen[k])chip.classList.add('calm-rep');else seen[k]=1})})}
 var q=0;new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script>
-<script data-mr-contrast-guard>/* MR-PATCH contrast guard v2 (Dec 2026): white text on a light or saturated fill
-   (flow nodes, scale segments, gradient pills) gets a soft dark text-shadow so it
-   reads in both light and dark mode. Runs after each render, batched. */
+
+<style data-mr-theme-fix-css>/* MR-PATCH theme fix v3: the top bar is near-opaque so its tab labels read over bright content scrolled under it */
+div.no-print[style*="position: sticky"][style*="backdrop-filter"]{background:color-mix(in srgb, var(--surface) 95%, transparent)!important}
+</style>
+<script data-mr-theme-fix>/* MR-PATCH theme fix v3 (Dec 2026). Replaces the v2 contrast guard, which read
+   the background from the parent chain and so greyed out white text on the hero
+   card and filled buttons in light mode. This version reads what is actually
+   painted under each piece of text (elementsFromPoint, so layered cards and
+   pills are seen correctly), only touches text that is on screen, and undoes
+   everything when the device switches between light and dark. Rules:
+   1. Light text on a solid coloured fill: the fill is deepened until it reads.
+   2. Coloured text on a tint: the text is darkened (light mode) or lightened
+      (dark mode) until it reads.
+   3. Dark mode: small pale pills (MUST KNOW, chips, badges) on a dark card become
+      dark tinted pills in the same hue.
+   Text on pictures or gradients, outlined numbers and big faded watermark
+   numbers are left alone. */
 (function(){
-  var P = function(c){ var m = /color\(srgb ([^)]+)\)/.exec(c); if(m){ var q = m[1].split(/[ \/]+/).map(Number); return [q[0]*255, q[1]*255, q[2]*255, q.length > 3 ? q[3] : 1]; } m = /rgba?\(([^)]+)\)/.exec(c); if(!m) return null; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  var cvs = document.createElement('canvas'); cvs.width = cvs.height = 1; var cx = cvs.getContext('2d', {willReadFrequently: true}), memo = {};
+  var P = function(c){
+    if(!c) return null; if(c === 'transparent' || c === 'rgba(0, 0, 0, 0)') return [0,0,0,0];
+    var m = /^rgba?\(([^)]+)\)$/.exec(c); if(m){ var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    if(c in memo) return memo[c];
+    var r = null; try { cx.clearRect(0,0,1,1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.globalAlpha = 1; cx.fillRect(0,0,1,1); var d = cx.getImageData(0,0,1,1).data; r = [d[0], d[1], d[2], d[3] / 255]; } catch(e){ r = null; }
+    memo[c] = r; return r;
+  };
   var L = function(c){ var f = function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   var CR = function(a, b){ var x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-  var busy = false, queued = false;
-  var run = function(){
-    busy = false;
-    var els = document.querySelectorAll('[style*="background"]'), n = 0;
-    for(var i = 0; i < els.length && n < 4000; i++){
-      var e = els[i]; if(e.hasAttribute('data-cg')) continue; e.setAttribute('data-cg', '1');
-      if(!e.textContent || e.textContent.trim().length < 1) continue; n++;
-      var cs = getComputedStyle(e), fg = P(cs.color); if(!fg || L(fg) < 0.6) continue;
-      var bgs = [], b = P(cs.backgroundColor); if(b && b[3] > 0.6) bgs.push(b);
-      var g = cs.backgroundImage && cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) ? cs.backgroundImage.match(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g) : null;
-      if(g) g.forEach(function(s){ var c = P(s); if(c && c[3] > 0.6) bgs.push(c); });
-      if(!bgs.length) continue;
-      var worst = Math.min.apply(null, bgs.map(function(c){ return CR(fg, c); }));
-      if(worst < 4.5) e.style.textShadow = worst < 3 ? '0 1px 2px rgba(0,0,0,.6), 0 0 1px rgba(0,0,0,.5)' : '0 1px 2px rgba(0,0,0,.45)';
-    }
-    var tx = document.querySelectorAll('[style*="color"]:not([data-cg2])'), m2 = 0;
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    for(var j = 0; j < tx.length && m2 < 6000; j++){
-      var t = tx[j]; t.setAttribute('data-cg2', '1');
-      if(!t.textContent || t.textContent.trim().length < 2 || t.style.textShadow) continue; m2++;
-      var c2 = getComputedStyle(t), f2 = P(c2.color); if(!f2) continue;
-      var bg2 = null;
-      for(var a = t; a && a !== document.documentElement; a = a.parentElement){ var ca = getComputedStyle(a); if(ca.backgroundImage && ca.backgroundImage !== 'none' && !/url\(/.test(ca.backgroundImage)){ bg2 = null; break; } var bb = P(ca.backgroundColor); if(bb && bb[3] > 0.9){ bg2 = bb; break; } }
-      if(!bg2) continue;
-      var r2 = CR(f2, bg2), big = parseFloat(c2.fontSize) >= 18.5 || (parseFloat(c2.fontSize) >= 14 && +c2.fontWeight >= 600);
-      if(r2 >= (big ? 3 : 4.5)) continue;
-      var bgDark = L(bg2) < 0.2, k = 0.15, nc = f2;
-      while(CR(nc, bg2) < (big ? 3.2 : 4.6) && k <= 0.9){ nc = f2.map(function(v, ix){ return ix < 3 ? (bgDark ? v + (255 - v) * k : v * (1 - k)) : v; }); k += 0.15; }
-      t.style.setProperty('color', 'rgb(' + Math.round(nc[0]) + ',' + Math.round(nc[1]) + ',' + Math.round(nc[2]) + ')', 'important');
-      t.setAttribute('data-cg-fixed', c2.color);
-    }
+  var over = function(top, under){ var a = top[3]; return [top[0]*a + under[0]*(1-a), top[1]*a + under[1]*(1-a), top[2]*a + under[2]*(1-a), 1]; };
+  var mix = function(a, b, t){ return [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t, 1]; };
+  var css = function(c){ return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; };
+  var touched = new Set(), seen = new WeakSet(), mo = null;
+  var set = function(el, prop, val){
+    if(!el.__mrOrig){ el.__mrOrig = {}; el.__mrSet = {}; }
+    if(!(prop in el.__mrOrig)){ el.__mrOrig[prop] = [el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]; touched.add(el); }
+    el.style.setProperty(prop, val, 'important'); el.__mrSet[prop] = el.style.getPropertyValue(prop);
   };
-  var kick = function(){ if(busy) return; busy = true; (window.requestIdleCallback || function(f){ return setTimeout(f, 120); })(run); };
-  var reset = function(){ document.querySelectorAll('[data-cg-fixed]').forEach(function(e){ e.style.removeProperty('color'); e.removeAttribute('data-cg-fixed'); }); document.querySelectorAll('[data-cg],[data-cg2]').forEach(function(e){ e.removeAttribute('data-cg'); e.removeAttribute('data-cg2'); }); kick(); };
-  var start = function(){ kick(); new MutationObserver(kick).observe(document.body, {childList: true, subtree: true}); new MutationObserver(reset).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); };
+  /* put back what we changed on el; props the page itself has since rewritten are left as the page set them */
+  var restore = function(el){
+    var o = el.__mrOrig, m = el.__mrSet; if(o) for(var k in o){ if(el.style.getPropertyValue(k) === m[k] && el.style.getPropertyPriority(k) === 'important'){ if(o[k][0]) el.style.setProperty(k, o[k][0], o[k][1]); else el.style.removeProperty(k); } }
+    el.__mrOrig = null; el.__mrSet = null; touched.delete(el);
+  };
+  var pageBg = function(){ var b = P(getComputedStyle(document.body).backgroundColor); if(!b || b[3] < .5) b = P(getComputedStyle(document.documentElement).backgroundColor); return b && b[3] > .5 ? b : (document.documentElement.getAttribute('data-theme') === 'dark' ? [18,18,20,1] : [250,250,252,1]); };
+  /* what is painted at (x, y) under element e: returns {c, el} or {img:true} */
+  var backdrop = function(e, x, y, skipEl){
+    var st = document.elementsFromPoint(x, y), layers = [], owner = null;
+    for(var i = 0; i < st.length; i++){
+      var s = st[i]; if(s !== e && e.contains(s)) continue; if(skipEl && (s === skipEl || skipEl.contains(s))) continue;
+      if(s === document.documentElement) break;
+      if(s.getAnimations && s.getAnimations().some(function(a){ return a.playState === 'running' && !(a.effect && a.effect.getComputedTiming && !isFinite(a.effect.getComputedTiming().endTime)); })) return {busy: true};
+      var cs = getComputedStyle(s);
+      if(cs.backgroundImage && cs.backgroundImage !== 'none'){
+        var bi = cs.backgroundImage; if(/url\(/.test(bi) || !/gradient/.test(bi)) return {img: true};
+        var cols = (bi.match(/(?:rgba?|oklch|oklab|lab|lch|hsla?|color)\([^()]*\)/g) || []).map(P).filter(Boolean);
+        if(!cols.length) return {img: true};
+        var under = backdrop(s, x, y, s);
+        if(under && (under.img || under.busy)) return {img: true};
+        var ubs = under ? (under.grad ? under.stops : [under.c]) : [pageBg()], cb = P(cs.backgroundColor), all = [];
+        ubs.forEach(function(ub){ if(cb && cb[3] > .02) ub = over(cb, ub); cols.forEach(function(c){ all.push(over(c, ub)); }); });
+        if(!layers.length) return {grad: true, el: s, stops: all, cs: bi};
+        /* translucent chip(s) on top of a gradient: composite them over every stop */
+        var top = all.map(function(c){ for(var j = layers.length - 1; j >= 0; j--) c = over(layers[j], c); return c; });
+        return {grad: true, el: owner, stops: top, base: all, chip: true};
+      }
+      if(s.tagName === 'IMG' || s.tagName === 'VIDEO' || s.tagName === 'CANVAS' || s.tagName === 'image') return {img: true};
+      if(s instanceof SVGElement && s.tagName !== 'svg'){ var fl = P(cs.fill); if(fl && fl[3] > .05 && !/^(text|tspan|g)$/.test(s.tagName)){ layers.push(fl); if(!owner) owner = s; if(fl[3] > .9) break; } continue; }
+      var b = P(cs.backgroundColor); if(!b) return {img: true};
+      if(b && b[3] > .02){ layers.push(b); if(!owner) owner = s; if(b[3] > .9) break;
+        if(cs.position === 'fixed' || cs.position === 'sticky'){ layers.push(pageBg()); break; } }
+    }
+    var base = pageBg(); for(var j = layers.length - 1; j >= 0; j--) base = over(layers[j], base);
+    return {c: base, el: owner, solid: layers.length === 1 && layers[0][3] > .9};
+  };
+  var fixText = function(e){
+    if(!e.isConnected) return;
+    var tn = null; for(var k = e.firstChild; k; k = k.nextSibling) if(k.nodeType === 3 && k.nodeValue.trim()){ tn = k; break; }
+    if(!tn) return;
+    var cs = getComputedStyle(e); if(cs.visibility !== 'visible' || +cs.opacity < .3) return;
+    if(parseFloat(cs.webkitTextStrokeWidth) > 0) return;
+    var svg = e instanceof SVGElement, fg0 = P(svg ? cs.fill : cs.color); if(!fg0 || fg0[3] < .35) return;
+    var r = document.createRange(); r.selectNodeContents(tn); var q = r.getClientRects()[0]; if(!q || q.width < 2) return;
+    var vw = innerWidth, vh = innerHeight; if(q.bottom < 0 || q.top > vh || q.right < 0 || q.left > vw) return false;
+    var x = Math.min(vw - 1, Math.max(0, q.left + Math.min(q.width / 2, 6))), y = Math.min(vh - 1, Math.max(0, q.top + q.height / 2));
+    var bd = backdrop(e, x, y); if(bd.busy){ setTimeout(function(){ queue.add(e); sched(); }, 350); return true; } if(bd.img) return true;
+    var host = bd.el || e, wait = 0; [host, e].forEach(function(h){ if(h.getAnimations) h.getAnimations().forEach(function(a){ if(a.playState === 'running'){ var t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null; var left = t && isFinite(t.endTime) ? t.endTime - (a.currentTime || 0) : 400; wait = Math.max(wait, Math.min(1500, left + 40)); } }); });
+    if(!wait && host.matches && host.matches(':hover')) wait = 600;
+    if(wait){ setTimeout(function(){ queue.add(e); sched(); }, wait); return true; }
+    if(bd.grad){
+      var fsg = parseFloat(cs.fontSize), fwg = +cs.fontWeight || 400, needg = (fsg >= 24 || (fsg >= 18.6 && fwg >= 700)) ? 3.1 : 4.6;
+      var opg = 1, fadeG = null; for(var og = e; og && og !== bd.el && og !== document.body; og = og.parentElement){ var oog = +getComputedStyle(og).opacity; if(oog < 1){ opg *= oog; if(!fadeG) fadeG = og; } }
+      if(fadeG){ if(fadeG.textContent.trim().length < 140){ set(fadeG, 'opacity', '1'); opg = 1; } }
+      fg0 = [fg0[0], fg0[1], fg0[2], fg0[3] * opg];
+      var worst = bd.stops[0]; bd.stops.forEach(function(c){ if(CR(over(fg0, c), c) < CR(over(fg0, worst), worst)) worst = c; });
+      var fgg = over(fg0, worst); if(CR(fgg, worst) >= needg) return true;
+      var upg = L(fgg) > L(worst), tw = upg ? [255,255,255,1] : [0,0,0,1], nfg = fgg, tg = .08;
+      while(CR(nfg, worst) < needg && tg <= 1){ nfg = mix(fgg, tw, tg); tg += .08; }
+      set(e, svg ? 'fill' : 'color', css(nfg));
+      if(opg < .99) nfg = over([nfg[0], nfg[1], nfg[2], opg], worst);
+      if(CR(nfg, worst) < needg && upg){
+        if(bd.chip){ var bw = bd.base[0]; bd.base.forEach(function(c){ if(L(c) > L(bw)) bw = c; }); var kc = .1; while(CR(nfg, mix(bw, [0,0,0,1], kc)) < needg && kc < .7) kc += .05; set(bd.el, 'background-color', 'rgba(0,0,0,' + kc.toFixed(2) + ')'); }
+        else { var kk = .05; while(CR(nfg, mix(worst, [0,0,0,1], kk)) < needg && kk < .6) kk += .05;
+        set(bd.el, 'background-image', 'linear-gradient(rgba(0,0,0,' + kk.toFixed(2) + '),rgba(0,0,0,' + kk.toFixed(2) + ')), ' + bd.cs); } }
+      return true;
+    }
+    if(!bd.c) return true;
+    var fs = parseFloat(cs.fontSize), fw = +cs.fontWeight || 400;
+    if(fs >= 56 && CR(over(fg0, bd.c), bd.c) < 2) return true; /* faded watermark numbers */
+    var opa = 1, fadeEl = null; for(var oe = e; oe && oe !== bd.el && oe !== document.body; oe = oe.parentElement){ var oo = +getComputedStyle(oe).opacity; if(oo < 1){ opa *= oo; if(!fadeEl) fadeEl = oe; } }
+    var need = (fs >= 24 || (fs >= 18.6 && fw >= 700)) ? 3.1 : 4.6, bg = bd.c, fg = over([fg0[0], fg0[1], fg0[2], fg0[3] * opa], bg);
+    if(opa < .99 && CR(fg, bg) < need && fadeEl){ if(fadeEl.textContent.trim().length < 140){ set(fadeEl, 'opacity', '1'); fg = over(fg0, bg); } }
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var own = bd.el, ob = own ? own.getBoundingClientRect() : null, small = ob && ob.width < 520 && ob.height < 90;
+    /* 3. dark mode: pale pill on a dark surface becomes a dark tinted pill */
+    if(dark && own && small && L(bg) > .45 && own.tagName !== 'svg' && !(own instanceof SVGElement) && !/^(TD|TH|TR|TABLE|IMG|FIGURE)$/.test(own.tagName) && !own.closest('[style*="--pp-bg"],table,figure') && parseFloat(getComputedStyle(own).borderTopLeftRadius) > 0){
+      var und = backdrop(own, x, y, own);
+      if(!und.img && und.c && L(und.c) < .12){
+        var tint = L(fg) < .3 ? fg : mix(bg, [0,0,0,1], .45);
+        var nb = mix(und.c, tint, .26); set(own, 'background-color', css(nb)); set(own, 'border-color', css(mix(und.c, tint, .5)));
+        var nf = fg, t = .1; while(CR(nf, nb) < need && t <= 1){ nf = mix(fg, [255,255,255,1], t); t += .1; }
+        if(L(fg) < .3){ nf = mix(tint, [255,255,255,1], .55); t = .6; while(CR(nf, nb) < need && t <= 1){ nf = mix(tint, [255,255,255,1], t); t += .08; } }
+        set(e, svg ? 'fill' : 'color', css(nf)); return true;
+      }
+    }
+    if(CR(fg, bg) >= need) return true;
+    /* 1/2. move the text colour further from the background in the direction it already
+       sits (light text gets lighter, dark text darker; it never crosses to grey) */
+    var up = L(fg) > L(bg), toward = up ? [255,255,255,1] : [0,0,0,1], nf2 = fg, t4 = .08;
+    while(CR(nf2, bg) < need && t4 <= 1){ nf2 = mix(fg, toward, t4); t4 += .08; }
+    if(CR(nf2, bg) >= need){ set(e, svg ? 'fill' : 'color', css(nf2)); return true; }
+    /* still short even at pure white: deepen the solid fill behind it */
+    if(up && own && !bd.solid && small && !(own instanceof SVGElement)){
+      var und2 = backdrop(own, x, y, own);
+      if(!und2.img && !und2.busy && und2.c){ set(e, svg ? 'fill' : 'color', css(nf2)); var kt = .1; while(CR(nf2, mix(und2.c, [0,0,0,1], kt)) < need && kt < .7) kt += .05; set(own, 'background-color', 'rgba(0,0,0,' + kt.toFixed(2) + ')'); return true; }
+    }
+    if(up && own && bd.solid && own !== document.body && own !== document.documentElement){
+      set(e, svg ? 'fill' : 'color', css(nf2));
+      var nb2 = bg, t2 = .05; while(CR(nf2, nb2) < need && t2 <= .6){ nb2 = mix(bg, [0,0,0,1], t2); t2 += .05; }
+      set(own, own instanceof SVGElement ? 'fill' : 'background-color', css(nb2)); return true;
+    }
+    return true;
+  };
+  var io = null, queue = new Set(), timer = 0;
+  var vTimer = 0;
+  /* a second look once the page has been quiet for a moment: undo every change and
+     redo it against what is painted now (an overlay or fade that was on screen at
+     the first look may be gone) */
+  var verify = function(){
+    vTimer = 0; var roots = Array.from(touched); roots.forEach(restore);
+    roots.forEach(function(r){ if(!r.isConnected) return; var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())){ var p = n.parentElement; if(!p || !n.nodeValue.trim()) continue; if(fixText(p) === false){ seen.delete(p); if(io) io.observe(p); } } });
+    if(mo) mo.takeRecords();
+  };
+  var flush = function(){ timer = 0; var arr = Array.from(queue); queue.clear(); for(var i = 0; i < arr.length; i++){ var e = arr[i]; var res = fixText(e); if(res === false){ seen.delete(e); if(io) io.observe(e); } } if(mo) mo.takeRecords(); if(vTimer) clearTimeout(vTimer); vTimer = setTimeout(verify, 1200); };
+  var sched = function(){ if(!timer) timer = setTimeout(flush, 60); };
+  var mkIO = function(){ io = new IntersectionObserver(function(ents){ ents.forEach(function(en){ if(en.isIntersecting){ queue.add(en.target); io.unobserve(en.target); } }); sched(); }); };
+  var scan = function(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while((n = w.nextNode())){ var p = n.parentElement; if(!p || seen.has(p) || !n.nodeValue.trim()) continue; if(/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(p.tagName)) continue; seen.add(p); io.observe(p); }
+  };
+  var rescan = function(root){ var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())){ var p = n.parentElement; if(p) seen.delete(p); } scan(root); };
+  var reset = function(){
+    Array.from(touched).forEach(restore); if(mo) mo.takeRecords();
+    seen = new WeakSet(); queue.clear(); if(io) io.disconnect(); mkIO(); scan(document.body);
+  };
+  window.__mrThemeFix = {fix: fixText, backdrop: backdrop, P: P};
+  var start = function(){
+    mkIO(); scan(document.body);
+    mo = new MutationObserver(function(ms){
+      var roots = new Set();
+      ms.forEach(function(m){
+        if(m.type === 'childList'){ m.addedNodes.forEach(function(nd){ if(nd.nodeType === 1) roots.add(nd); else if(nd.parentElement) roots.add(nd.parentElement); }); }
+        else if(m.type === 'characterData'){ if(m.target.parentElement) roots.add(m.target.parentElement); }
+        else roots.add(m.target);
+      });
+      var extra = new Set();
+      roots.forEach(function(r){ if(!r.isConnected) return; touched.forEach(function(el){ if(r.contains(el) || el.contains(r)){ restore(el); if(el.contains(r)) extra.add(el); } }); });
+      mo.takeRecords();
+      roots.forEach(function(r){ if(r.isConnected) rescan(r); }); extra.forEach(function(r){ if(r.isConnected) rescan(r); });
+    });
+    mo.observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'class', 'open']});
+    new MutationObserver(function(){ setTimeout(reset, 30); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script></body>
