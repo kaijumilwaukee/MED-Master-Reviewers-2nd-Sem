@@ -15448,8 +15448,8 @@ html[data-export] .rv-sec{content-visibility:visible!important}
 [data-fill-row]>*{flex:1 1 160px;min-width:min(100%,160px);box-sizing:border-box}
 [data-fill-row="170"]>*{flex-basis:170px}
 html[data-theme="dark"] mark{background:#6B5A16;color:#FFF7DC;}
-[data-case-cols] > [data-case-right]{border-left:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))}
-@media (max-width:760px){[data-case-cols] > [data-case-right]{border-left:0}}
+[data-case-cols][data-loaded="true"] > [data-case-right]{border-left:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))}
+@media (max-width:760px){[data-case-cols][data-loaded="true"] > [data-case-right]{border-left:0}}
 /* MR-PATCH case chart dark */
 html[data-theme="dark"] [data-case-chart]{background:color-mix(in srgb, #E9B65C 7%, var(--card)) !important;border-color:color-mix(in srgb, #E9B65C 28%, var(--card)) !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}
 html[data-theme="dark"] [data-case-chart] > div:first-child{border-bottom-color:color-mix(in srgb, #E9B65C 45%, var(--card)) !important}
@@ -16722,7 +16722,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                           <div style="display:flex;flex-direction:column;gap:2px;padding:7px 14px;border-right:1px solid color-mix(in srgb, var(--ink) 22%, var(--card));min-width:0"><span style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">{{ pf.k }}</span><span style="font-size:0.9rem;font-weight:600;color:var(--ink);overflow-wrap:anywhere">{{ pf.v }}</span></div>
                         </sc-for>
                       </div></sc-if>
-                      <div data-case-cols="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start"><div data-case-left="" style="min-width:0"><sc-if value="{{ b.hasStory }}">
+                      <div data-case-cols="" data-loaded="{{ b.caseLoaded }}" style="{{ b.caseInnerStyle }}"><div data-case-left="" style="min-width:0"><sc-if value="{{ b.hasStory }}">
                         <div style="padding:8px 14px 10px;border-bottom:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))"><div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Chief complaint / HPI</div><div style="color:var(--ink);font-size:0.9rem;line-height:26px;text-wrap:pretty"><sc-for list="{{ b.storyParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div>
                       </sc-if>
                       <sc-if value="{{ b.hasVitals }}">
@@ -19507,7 +19507,7 @@ class Component extends DCLogic {
       o.vignetteParts = rich(qm ? qm[1] : "");
       o.questionParts = rich(qText);
       o.verdict = "Answer"; o.verdictStyle = "padding:4px 11px;border-radius:999px;color:#fff;font-size:0.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#0F8A5F"; o.ratBoxStyle = "flex:1 0 auto;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb, #0F8A5F 8%, var(--card))";
-      o.caseChartStyle = "display:flex;flex-direction:column;align-self:stretch;margin:14px;border:1.5px solid color-mix(in srgb, var(--ink) 30%, var(--card));border-radius:6px;background:color-mix(in srgb, #FFF8E7 55%, var(--card));box-shadow:0 6px 14px rgba(0,0,0,.06);overflow:hidden;margin-bottom:12px";
+      o.caseChartStyle = "display:flex;flex-direction:column;align-self:stretch;margin:14px;border:1.5px solid color-mix(in srgb, var(--ink) 30%, var(--card));border-radius:6px;background:color-mix(in srgb, #FFF8E7 55%, var(--card));box-shadow:0 6px 14px rgba(0,0,0,.06);overflow:hidden";
       var ptx = String(b.prompt || "").replace(/\*\*/g, ""), am = ptx.match(/^\s*([A-Z][\w.]*(?:\s[A-Z][\w.]*){0,2}),\s*(\d{1,3})\s*\/\s*([MF])\b/), am2 = ptx.match(/(\d{1,3})-year-old\s+(man|woman|male|female|boy|girl)/i), am3 = ptx.match(/^\s*((?:Mr\.|Mrs\.|Ms\.)\s*)?([A-Z][a-zA-Z.]*(?:\s[A-Z][a-zA-Z.]*)?),\s*(?:a\s+)?(\d{1,3})\b/);
       var SX = function(s){ s = (s || "").toLowerCase(); return /^(m|man|male|boy)$/.test(s) ? "M" : /^(f|woman|female|girl)$/.test(s) ? "F" : "\u2014"; };
       var ag = ptx.match(/\b(\d{1,3})[- ](year|month|week|day)s?[- ]old\b/i), agU = ag ? {year:"y", month:"mo", week:"wk", day:"d"}[ag[2].toLowerCase()] : "";
@@ -19551,8 +19551,10 @@ class Component extends DCLogic {
       if(!cOpts){ var rvd = !!(self.state.revealed || {})[key]; o.hidden = !rvd; o.shown = rvd; }
       if(o.isReport){ o.hidden = false; o.shown = false; }
       o.hasBody = !o.isReport || o.hasQuestion || o.noChart;
-      o.caseCols = "minmax(0,1fr)"; /* MR-PATCH case stacked */
-      o.caseBodyStyle = "display:flex;flex-direction:column;gap:14px;min-width:0;" + (o.hasChart ? "margin:0 14px 14px;padding:16px 18px;border-radius:12px;background:var(--ac-06);border:1px solid color-mix(in srgb, var(--ac) 28%, transparent)" : "padding:14px 18px");
+      o.caseLoaded = !!(o.hasChart && o.hasBody && (String(b.prompt || "").length > 450 || (b.findings || []).length >= 3)); /* MR-PATCH case stacked: only heavy cases */
+      o.caseCols = o.caseLoaded ? "minmax(0,1fr)" : (o.hasChart && o.hasBody ? "repeat(auto-fit,minmax(min(100%,280px),1fr))" : "minmax(0,1fr)");
+      o.caseInnerStyle = o.caseLoaded ? "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start" : "display:block";
+      o.caseBodyStyle = "display:flex;flex-direction:column;gap:14px;min-width:0;" + (o.caseLoaded ? "margin:0 14px 14px;padding:16px 18px;border-radius:12px;background:var(--ac-06);border:1px solid color-mix(in srgb, var(--ac) 28%, transparent)" : "padding:14px 18px");
       o.caseHeadStyle = "display:flex;align-items:center;gap:10px;padding:11px 16px;color:#fff;background:linear-gradient(140deg, color-mix(in srgb, " + SUBJECT.accent + " 72%, #000), color-mix(in srgb, " + SUBJECT.accent + " 88%, #1a0010))";
       o.caseLabel = b.label || "Case";
       o.findings = (b.findings || []).map(function(r){
