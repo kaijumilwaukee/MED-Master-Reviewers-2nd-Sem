@@ -19551,7 +19551,7 @@ class Component extends DCLogic {
       if(!cOpts){ var rvd = !!(self.state.revealed || {})[key]; o.hidden = !rvd; o.shown = rvd; }
       if(o.isReport){ o.hidden = false; o.shown = false; }
       o.hasBody = !o.isReport || o.hasQuestion || o.noChart;
-      o.caseLoaded = !!(o.hasChart && o.hasBody && (String(b.prompt || "").length > 450 || (b.findings || []).length >= 3)); /* MR-PATCH case stacked: only heavy cases */
+      o.caseLoaded = !!(o.hasChart && o.hasBody && (b.findings || []).length >= 4); /* MR-PATCH case stacked: only heavy cases */
       o.caseCols = o.caseLoaded ? "minmax(0,1fr)" : (o.hasChart && o.hasBody ? "repeat(auto-fit,minmax(min(100%,280px),1fr))" : "minmax(0,1fr)");
       o.caseInnerStyle = o.caseLoaded ? "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start" : "display:block";
       o.caseBodyStyle = "display:flex;flex-direction:column;gap:14px;min-width:0;" + (o.caseLoaded ? "margin:0 14px 14px;padding:16px 18px;border-radius:12px;background:var(--ac-06);border:1px solid color-mix(in srgb, var(--ac) 28%, transparent)" : "padding:14px 18px");
