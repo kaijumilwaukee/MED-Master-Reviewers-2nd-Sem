@@ -4311,85 +4311,1741 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "Descriptive vs analytical → variation in prognosis vs its causes or predictors"
   ],
   quiz: [
-    {key:"exam", label:"Recall and Understanding", items:[
-      {q:"Who established the Yale Poliomyelitis Study Unit in 1931?", lvl:1, opts:["Alvan R. Feinstein","John R. Paul","David Sackett","Robert Fletcher"], a:1, r:"**John R. Paul**, with James D. Trask, advancing the concept of clinical epidemiology. Feinstein wrote the textbooks; Sackett founded the first department. (Sec. I)"},
-      {q:"Which book by Feinstein was completed just before his death?", lvl:1, opts:["Clinical Judgement","Clinical Epidemiology","Principles of Medical Statistics","Effectiveness and Efficiency"], a:2, r:"Principles of Medical Statistics (2002). Clinical Judgement (1967) and Clinical Epidemiology (1985) came earlier; Effectiveness and Efficiency is Cochrane's. (Sec. I)"},
-      {q:"Cochrane advocated which study design to make medicine more effective and efficient?", lvl:1, opts:["Case series","Cross-sectional prevalence surveys","Expert consensus","Randomized controlled trials"], a:3, r:"**Randomized Control Trials**, the gold standard methodology for determining efficacy of an intervention. (Sec. I)"},
-      {q:"The term for the new method of reading the literature introduced in CMAJ in 1981:", lvl:1, opts:["Critical appraisal","Meta-analysis","Scientific medicine","Clinical judgement"], a:0, r:"The 1981 CMAJ series by Sackett and colleagues introduced **critical appraisal**. Scientific medicine was Guyatt's residency strategy. (Sec. I)"},
-      {q:"Who introduced evidence-based medicine in 1991?", lvl:1, opts:["David Sackett","Archibald Cochrane","Gordon Guyatt","John Paul"], a:2, r:"**Gordon Henry Guyatt** at McMaster (Michael G. DeGroote School of Medicine). (Sec. I)"},
-      {q:"Where was the first Department of Clinical Epidemiology founded?", lvl:1, opts:["Yale University","McMaster University","Harvard University","University of Oxford"], a:1, r:"Sackett founded it at **McMaster University** in Canada in 1967. Oxford hosted his later EBM centre. (Sec. I)"},
-      {q:"Which founder edited the Annals of Internal Medicine?", lvl:1, opts:["Robert Fletcher","Alvan R. Feinstein","Gordon Guyatt","David Sackett"], a:0, r:"**Fletcher**, also on the International Advisory Board of Lancet and author of the course book. (Sec. I)"},
-      {q:"What did Cochrane's advocacy of RCTs eventually lead to?", lvl:1, opts:["The Yale Study Unit","The CMAJ article series","The scientific medicine program","The Cochrane Library database"], a:3, r:"The Cochrane Library Database of Systematic Review, plus the UK Cochrane Centre and the Cochrane Collaboration. (Sec. I)"},
-      {q:"When was the UP Manila Clinical Epidemiology Unit established?", lvl:1, opts:["1992","1984","1967","2014"], a:1, r:"`1984`. The MS program opened in 1992; AUF's unit came in 2014. (Sec. II)"},
-      {q:"Why are some medical schools unable to offer Clinical Epidemiology?", lvl:1, opts:["It is not required by CHED","It has no textbook yet","They lack faculty","It is offered only in Manila"], a:2, r:"Even though **CHED** requires the course, some schools lack faculty. (Sec. II)"},
-      {q:"Clinical epidemiology is best defined as:", lvl:1, opts:["Study of disease spread across whole populations at large","Epidemiologic principles applied to clinical medicine","Statistical analysis of hospital records","Laboratory study of disease mechanisms"], a:1, r:"The application of epidemiologic principles and methods to the practice of clinical medicine. Population spread is public health epidemiology. (Sec. III)"},
-      {q:"Which field is NOT listed as incorporated into clinical epidemiology?", lvl:1, opts:["Biostatistics","Health Economics","Health Social Science","Molecular Genetics"], a:3, r:"The trans lists Biostatistics, Health Social Science and Health Economics. (Sec. III)"},
-      {q:"How does public health epidemiology differ from clinical epidemiology?", lvl:2, opts:["It targets the whole population","It studies only infections","It needs no statistics","It is done at the bedside for one patient"], a:0, r:"Public health epidemiology studies how diseases distribute across **whole populations**; clinical epidemiology serves **individual patients**. (Sec. III)"},
-      {q:"What does analytical clinical epidemiology investigate?", lvl:2, opts:["Variation in clinical prognosis","Causes or predictors of variation","Normal ranges of clinical measurements","Costs of health services"], a:1, r:"Descriptive work examines variation in prognosis; **analytical** work investigates its causes or predictors. (Sec. IV)"},
-      {q:"Evidence-based decision-making grounds clinical choices in:", lvl:2, opts:["Biological theory alone","Senior clinicians' opinion","Systematic evidence and appraisal","Patient demand alone"], a:2, r:"Systematic evidence and critical appraisal rather than biological theory alone. (Sec. IV)"},
-      {q:"In the pillars, precision refers to:", lvl:1, opts:["Accuracy","Agreement between observers","Confounding","Repeatability"], a:3, r:"**Precision** is repeatability; **validity** is accuracy. (Sec. V)"},
-      {q:"Itching and dyspnea fall under which of the 5 D's?", lvl:1, opts:["Discomfort","Disease","Disability","Dissatisfaction"], a:0, r:"**Discomfort**: symptoms like pain, nausea, dyspnea, itching. Disease is the set of symptoms, signs and lab anomalies. (Sec. V)"},
-      {q:"Impaired ability to go about usual activities is:", lvl:1, opts:["Discomfort","Disability","Disease","Death"], a:1, r:"**Disability**. (Sec. V)"},
-      {q:"Bias is best described as:", lvl:2, opts:["Random error from small samples","Systematic deviation from the truth","Disagreement between independent observers","Loss of patients to follow-up"], a:1, r:"**Bias** is a systematic deviation from the true value, arising at any stage from conception to publication. (Sec. VI)"},
-      {q:"Internal validity depends mainly on:", lvl:2, opts:["How similar subjects are to others","How large the population is","How well the study was conducted","How quickly results are published"], a:2, r:"**Internal validity** is determined by how well the study was conducted: design, data collection, analysis. Similarity to others is external validity. (Sec. VI)"},
-      {q:"Which issue asks \"Is the patient sick or well?\"", lvl:1, opts:["Frequency","Risk","Diagnosis","Abnormality"], a:3, r:"**Abnormality**. Diagnosis asks how accurate the tests are. (Sec. VII)"},
-      {q:"\"What are the consequences of having a disease?\" is the question of:", lvl:1, opts:["Prognosis","Cause","Treatment","Prevention"], a:0, r:"**Prognosis**. Cause asks about origins. (Sec. VII)"},
-      {q:"Under the new paradigm, knowledge of disease mechanisms is:", lvl:2, opts:["Unnecessary for practice","Sufficient on its own","Necessary but insufficient","Replaced entirely by statistics"], a:2, r:"Understanding basic mechanisms is **necessary but insufficient** as a guide for clinical practice. (Sec. VIII)"},
-      {q:"Which belongs to the OLD paradigm?", lvl:2, opts:["Rules of evidence","Unsystematic observation","Critical appraisal","Using the literature to guide practice"], a:1, r:"**Unsystematic observation**, with pathophysiologic principles, common sense and content expertise. (Sec. VIII)"},
-      {q:"Which is NOT one of the three components of EBM?", lvl:1, opts:["Best evidence","Clinical expertise","Patient values","Hospital policy"], a:3, r:"The three components are patient values and preferences, best evidence, clinical expertise. (Sec. IX)"},
-      {q:"De-intensification means:", lvl:2, opts:["Stopping care when harms outweigh benefits","Adding drugs to reach targets","Referring every patient to a specialist early","Screening more often than usual"], a:0, r:"**De-intensification**: discontinuing low-value tests or tapering unnecessary medications when harms outweigh benefits. (Sec. IX)"}
-    ]},
-    {key:"cases", label:"Case-based", items:[
-      {q:"A drug lowers mortality but often causes severe adverse effects. The physician weighs whether to continue it for her patient. Which discipline supplies the evidence for this choice?", lvl:3, opts:["Public health epidemiology","Clinical epidemiology","Basic pathophysiology","Health administration"], a:1, r:"The decision is for an **individual patient** using group evidence on effectiveness and harm, which is **clinical epidemiology**. (Sec. III)"},
-      {q:"A patient from Palawan has fever. The physician considers malaria before ordering tests. Which concept explains using where the patient comes from?", lvl:3, opts:["Individual care from group data","External validity","Old paradigm pathophysiologic reasoning","De-intensification"], a:0, r:"Outcomes in **similar patient groups** inform the estimate for this individual. (Sec. IV)"},
-      {q:"A trial was well designed and analysed, but enrolled only young athletes. A clinician wants to apply it to elderly patients. What is the concern?", lvl:3, opts:["Internal validity","Bias in the statistical analysis","External validity","Precision"], a:2, r:"The study may be **internally valid**, but participants are not similar to where the results will be applied: **external validity**. (Sec. VI)"},
-      {q:"Investigators measured outcomes with a scale that always read high. Results departed consistently from the truth. This is:", lvl:3, opts:["Random variation","Bias","Poor generalizability","Low prevalence"], a:1, r:"A consistent departure from the true value is **bias**, an error in data collection. (Sec. VI)"},
-      {q:"A study's design, data collection and analysis were all flawed. Even for its own patients the results are wrong. Which is lacking?", lvl:3, opts:["Internal validity","External validity of results","Precision only","Agreement only"], a:0, r:"Results not correct for the **sample studied** mean poor **internal validity**. (Sec. VI)"},
-      {q:"A researcher asks whether a new blood test correctly identifies patients with the disease. Which concern is this?", lvl:3, opts:["Prognosis","Frequency","Cause","Diagnosis"], a:3, r:"**Diagnosis**: how accurate are the tests. (Sec. VII)"},
-      {q:"A team studies whether smoking is associated with increased stroke. Which concern?", lvl:3, opts:["Risk","Abnormality","Treatment","Prognosis"], a:0, r:"**Risk**: what factors are associated with increased risk. (Sec. VII)"},
-      {q:"Two patients survive a stroke. One cannot walk to the market, the other is upset with how her care went. Which two D's?", lvl:3, opts:["Disease and discomfort","Disability and dissatisfaction","Death and disease","Discomfort and disability together"], a:1, r:"Impaired usual activities is **disability**; emotional reaction to disease and its care is **dissatisfaction**. (Sec. V)"},
-      {q:"A senior resident treats based only on how a drug \"should\" work physiologically, ignoring trial results. Which paradigm is this?", lvl:3, opts:["New paradigm","Evidence-based practice","Old paradigm","Critical appraisal"], a:2, r:"Relying on **pathophysiologic principles** without evidence is the **old paradigm**. (Sec. VIII)"},
-      {q:"A clinician picks the best-supported drug but the patient refuses daily pills. The physician then chooses a weekly option the patient accepts. Which EBM component changed the plan?", lvl:3, opts:["Best evidence","Clinical expertise of the physician","Health economics","Patient values and preferences"], a:3, r:"Adjusting to what the patient accepts applies **patient values and preferences**. (Sec. IX)"},
-      {q:"An elderly man takes nine drugs, several now unnecessary and causing falls. The physician tapers them. Which everyday decision is this?", lvl:3, opts:["Stopping or scaling back care","Preventive screening","Shared decision-making and referral","Watchful waiting"], a:0, r:"Tapering unnecessary drugs when harms outweigh benefits is **de-intensification**. (Sec. IX)"},
-      {q:"A physician reads a new RCT, judges its methods sound, and decides how it applies to her patient. Which skill is she using first?", lvl:3, opts:["Effective literature searching skills","Critical appraisal","Diagnostic expertise","Health economics"], a:1, r:"Judging the soundness of a study is **critical appraisal**, the term from the 1981 CMAJ series. (Sec. IX)"},
-      {q:"A policy board maps dengue cases across provinces to plan a vaccine program. Which statement fits?", lvl:4, opts:["Clinical epidemiology for one individual patient","Critical appraisal of one trial","Public health epidemiology for populations","Prognosis of one patient"], a:2, r:"Distribution across populations to guide **policy and prevention** is public health epidemiology, not bedside clinical epidemiology. (Sec. III)"},
-      {q:"A trial of a hypertension drug: correct randomization and analysis, patients similar to yours, but you ignore your patient's preference against side effects. What is missing?", lvl:4, opts:["Internal validity","External validity","Best available evidence","One EBM component"], a:3, r:"The evidence is internally and externally valid, but **patient values and preferences** are left out, so only two of the three components are used. (Sec. VI, IX)"},
-      {q:"A student must link a study of screening to the right tool and pitfall. Which pair fits the treatment and prevention pillar?", lvl:4, opts:["Randomized trials and lead-time bias","Bayes' theorem and specificity","Incidence and prevalence","Precision and agreement"], a:0, r:"Treatment and prevention uses **randomized trials**, survival analysis, and watches for **lead-time** or length-biased sampling. (Sec. V)"},
-      {q:"A clinician compares her approach with Sackett's 1981 work and Guyatt's 1991 work. Which order of ideas is correct?", lvl:4, opts:["EBM, then critical appraisal","Scientific medicine, then RCTs","Critical appraisal, then EBM","EBM, then clinical epidemiology"], a:2, r:"**Critical appraisal** (1981, CMAJ) came before Guyatt introduced **EBM** (1991). (Sec. I)"}
-    ]},
-    {key:"prof", label:"Professor-style (Unit Test pattern)", items:[
-      {q:"A clinician must decide for one patient using results from groups of similar patients. No population policy is involved. Which field most directly supports this?", lvl:3, opts:["Public health epidemiology","Clinical epidemiology","Health economics","Biostatistics"], a:1, r:"Pattern: cause-directed drug. Ruling out a population aim leaves **clinical epidemiology**. (Sec. III)"},
-      {q:"Results differ systematically from the truth. Sampling was random and the sample large. What is the best explanation?", lvl:3, opts:["Chance","Small sample","Bias","Low prevalence"], a:2, r:"Pattern: adverse effect to culprit. A systematic departure with chance excluded points to **bias**. (Sec. VI)"},
-      {q:"Two founders both worked at McMaster. Which one introduced EBM?", lvl:3, opts:["Guyatt","Sackett","Fletcher","Feinstein"], a:0, r:"Pattern: same class, one discriminator. Both McMaster; **Guyatt** introduced EBM in 1991, Sackett founded the department. (Sec. I)"},
-      {q:"Two founders were internists. Which also wrote the book for our course?", lvl:3, opts:["John Paul","Gordon Guyatt","David Sackett","Robert Fletcher"], a:3, r:"Pattern: same class, one discriminator. **Fletcher** is the course-book author. (Sec. I)"},
-      {q:"Which founder held a Diploma in Public Health and served in prisoner-of-war camps?", lvl:3, opts:["Feinstein","Cochrane","Paul","Sackett"], a:1, r:"Pattern: same class, one discriminator. **Cochrane**, Greece 1941. (Sec. I)"},
-      {q:"A study is internally valid, but its findings fail when applied to your clinic. Which change most directly fixes this?", lvl:3, opts:["Use a study with similar participants","Enlarge the sample size of the same study","Re-analyse the same data","Repeat the measurements"], a:0, r:"Pattern: interaction to consequence. External validity needs participants **similar** to where results are applied. (Sec. VI)"},
-      {q:"A study had perfect generalizability claims but faulty data collection. What is most directly compromised?", lvl:3, opts:["External validity","Precision","Internal validity","Prevalence"], a:2, r:"Pattern: interaction to consequence. Faulty collection breaks **internal validity**, and without it external validity is moot. (Sec. VI)"},
-      {q:"A patient on many drugs develops falls; the drugs no longer give benefit. What is the best next step?", lvl:3, opts:["Add a drug for falls","Taper the unnecessary drugs","Refer for more preventive screening","Repeat all tests"], a:1, r:"Pattern: safety and dose adjustment. **De-intensification** when harms outweigh benefits. (Sec. IX)"},
-      {q:"The best-supported therapy is chosen, yet the patient will not take it. What component most directly fixes the poor response?", lvl:3, opts:["Stronger evidence from additional trials","Higher dose","A second trial","Patient values and preferences"], a:3, r:"Pattern: barrier to response. The missing element is **patient values and preferences**. (Sec. IX)"},
-      {q:"A patient asks why the doctor checks studies instead of just trusting experience. Best answer?", lvl:3, opts:["Experience is useless now","Studies replace physical exam","Mechanism alone is insufficient","Guidelines are always correct"], a:2, r:"Pattern: counseling question. Under the new paradigm, mechanism and experience are **necessary but insufficient**. (Sec. VIII)"},
-      {q:"A physician proposes a treatment without any information on its effect. Which statement is correct?", lvl:3, opts:["No choice can be justified without evidence","Clinical instinct alone always suffices here","Mechanism alone suffices","Any drug of the class will do"], a:0, r:"Pattern: not enough data. Cochrane's point: much of medicine lacked sufficient evidence to justify its use. (Sec. I)"},
-      {q:"Which pillar would use Bayes' theorem to update a probability after a positive test?", lvl:3, opts:["Prognosis and outcomes","Treatment and prevention","Validity and precision","Diagnosis and testing"], a:3, r:"Pattern: less common indication. **Diagnosis and testing** uses sensitivity, specificity and Bayes' theorem. (Sec. V)"},
-      {q:"An investigator wants to know if early detection of a cancer improves the disease. Which concern?", lvl:3, opts:["Prevention","Treatment","Prognosis","Frequency"], a:0, r:"Pattern: cause-directed drug. **Prevention**: does early detection improve the disease. (Sec. VII)"},
-      {q:"An investigator asks how often a disease occurs in a clinic population. Which concern?", lvl:3, opts:["Risk","Frequency","Cause","Abnormality"], a:1, r:"Pattern: cause-directed drug. **Frequency**. (Sec. VII)"},
-      {q:"A study asks about the origins of a disease. Which concern?", lvl:3, opts:["Treatment","Prognosis","Cause","Risk"], a:2, r:"Pattern: cause-directed drug. **Cause**: what are the origins. Risk is about associated factors. (Sec. VII)"},
-      {q:"A drug changes the course of disease in a trial. Which concern does the trial answer?", lvl:3, opts:["Diagnosis","Prevention","Abnormality","Treatment"], a:3, r:"Pattern: cause-directed drug. **Treatment**. (Sec. VII)"},
-      {q:"A patient with untimely death after a missed diagnosis represents which outcome?", lvl:3, opts:["Death","Disease","Disability","Discomfort"], a:0, r:"Pattern: symptom to serious adverse effect. **Death**, a bad outcome if untimely. (Sec. V)"},
-      {q:"A patient has abnormal labs and physical signs but no complaints. Which D fits best?", lvl:3, opts:["Discomfort","Disease","Dissatisfaction","Disability"], a:1, r:"Pattern: symptom to serious adverse effect. **Disease**: set of symptoms, signs, lab anomalies. (Sec. V)"},
-      {q:"Repeated measurements on the same patient agree closely but are all off target. Which is good and which is poor?", lvl:4, opts:["Validity good, precision poor","Both good","Precision good, validity poor","Both poor"], a:2, r:"Pattern: same class, one discriminator. Repeatability is **precision**; accuracy is **validity**. (Sec. V)"},
-      {q:"A screening program seems to prolong survival only because disease is found earlier. Which pitfall?", lvl:4, opts:["Confounding","Lead-time bias","Low specificity","Poor precision"], a:1, r:"Pattern: interaction to consequence. **Lead-time** is listed under treatment and prevention. (Sec. V)"},
-      {q:"Which skill lets a physician apply evidence to the individual?", lvl:3, opts:["Effective literature searching skills","Health economics","In-depth physiologic understanding","Watchful waiting"], a:2, r:"Pattern: counseling question. **In-depth physiologic understanding** allows application of evidence to the individual. (Sec. IX)"},
-      {q:"Which skill is needed to understand the patient's context fully?", lvl:3, opts:["Sensitivity and communication","Critical appraisal of published trials","Diagnostic expertise","Searching skills"], a:0, r:"Pattern: counseling question. **Sensitivity and communication skills**. (Sec. IX)"},
-      {q:"A screening recommendation would lead to over diagnosis in a low-risk young patient. Which everyday decision is involved?", lvl:3, opts:["Vaccination","Referral","Watchful waiting","Preventive screening"], a:3, r:"Pattern: safety and dose adjustment. **Preventive screening** fits age, risk and preference while avoiding over diagnosis. (Sec. IX)"},
-      {q:"A BP target is set lower than usual, but pill burden and side effects rise sharply. What is the best adjustment?", lvl:4, opts:["Individualize the target","Add another drug","Ignore side effects and pill burden","Stop all treatment"], a:0, r:"Pattern: safety and dose adjustment. Chronic disease targets are **individualized**, balancing benefit against side effects and pill burden. (Sec. IX)"},
-      {q:"A patient cannot afford the guideline drug. Which decision addresses this?", lvl:3, opts:["Preventive screening","Shared decision-making","Watchful waiting","Vaccination"], a:1, r:"Pattern: barrier to response. **Shared decision-making** translates evidence into options a patient can afford and follow. (Sec. IX)"},
-      {q:"Which statement about clinical experience in the new paradigm is correct?", lvl:3, opts:["It is no longer needed","It replaces evidence","It is crucial and necessary","It applies only to surgeons now"], a:2, r:"Pattern: counseling question. Clinical experience and instinct remain crucial and a necessary part of becoming a competent physician. (Sec. VIII)"},
-      {q:"A dean asks which year CE20 was first offered at AUF.", lvl:3, opts:["SY 2014-2015","SY 1992-1993","SY 1984-1985","SY 2022-2023"], a:0, r:"Pattern: less common indication. **SY 2014-2015**. (Sec. II)"},
-      {q:"Where did all clinical epidemiologists in the Philippines come from?", lvl:3, opts:["UST","AUF","UP Manila","Cebu Institute of Medicine"], a:2, r:"Pattern: less common indication. **UP Manila**, whose professors trained at McMaster. (Sec. II)"},
-      {q:"Evidence is strong and the patient agrees, but the physician lacks diagnostic expertise. What is the likely consequence?", lvl:4, opts:["EBM still fully applied","Only patient values and preferences missing","Outcome unaffected","Clinical expertise component missing"], a:3, r:"Pattern: not enough data. All three components must be used **concurrently**; clinical expertise is missing. (Sec. IX)"},
-      {q:"Which description best defines EBM?", lvl:3, opts:["Treating by pathophysiology","Reviewing, appraising and using research","Following senior clinicians' opinion only","Counting hospital admissions"], a:1, r:"Pattern: counseling question. EBM is systematically reviewing, appraising, and using clinical research findings. (Sec. IX)"}
-    ]}
-  ],
+ {
+  "key": "exam",
+  "label": "Recall and Understanding",
+  "items": [
+   {
+    "q": "Who established the Yale Poliomyelitis Study Unit in 1931?",
+    "lvl": 1,
+    "opts": [
+     "Alvan R. Feinstein",
+     "John R. Paul",
+     "David Sackett",
+     "Robert Fletcher"
+    ],
+    "a": 1,
+    "r": "**John R. Paul**, with James D. Trask, advancing the concept of clinical epidemiology. Feinstein wrote the textbooks; Sackett founded the first department. (Sec. I)",
+    "w": [
+     "Feinstein came later and wrote Clinical Judgement.",
+     "",
+     "Sackett founded McMaster's department in 1967.",
+     "Fletcher is the course-book author."
+    ]
+   },
+   {
+    "q": "Which book by Feinstein was completed just before his death?",
+    "lvl": 1,
+    "opts": [
+     "Clinical Judgement",
+     "Clinical Epidemiology",
+     "Principles of Medical Statistics",
+     "Effectiveness and Efficiency"
+    ],
+    "a": 2,
+    "r": "Principles of Medical Statistics (2002). Clinical Judgement (1967) and Clinical Epidemiology (1985) came earlier; Effectiveness and Efficiency is Cochrane's. (Sec. I)",
+    "w": [
+     "Clinical Judgement was 1967.",
+     "Clinical Epidemiology is the Fletcher book title.",
+     "",
+     "Effectiveness and Efficiency was Cochrane's book."
+    ]
+   },
+   {
+    "q": "Cochrane advocated which study design to make medicine more effective and efficient?",
+    "lvl": 1,
+    "opts": [
+     "Case series",
+     "Cross-sectional prevalence surveys",
+     "Expert consensus",
+     "Randomized controlled trials"
+    ],
+    "a": 3,
+    "r": "**Randomized Control Trials**, the gold standard methodology for determining efficacy of an intervention. (Sec. I)",
+    "w": [
+     "Case series are weak evidence.",
+     "Cross-sectional surveys do not test effectiveness.",
+     "Expert consensus is not the design he advocated.",
+     ""
+    ]
+   },
+   {
+    "q": "The term for the new method of reading the literature introduced in CMAJ in 1981:",
+    "lvl": 1,
+    "opts": [
+     "Critical appraisal",
+     "Meta-analysis",
+     "Scientific medicine",
+     "Clinical judgement"
+    ],
+    "a": 0,
+    "r": "The 1981 CMAJ series by Sackett and colleagues introduced **critical appraisal**. Scientific medicine was Guyatt's residency strategy. (Sec. I)",
+    "w": [
+     "",
+     "Meta-analysis is a later method.",
+     "Scientific medicine is an older term.",
+     "Clinical judgement is Feinstein's term."
+    ]
+   },
+   {
+    "q": "Who introduced evidence-based medicine in 1991?",
+    "lvl": 1,
+    "opts": [
+     "David Sackett",
+     "Archibald Cochrane",
+     "Gordon Guyatt",
+     "John Paul"
+    ],
+    "a": 2,
+    "r": "**Gordon Henry Guyatt** at McMaster (Michael G. DeGroote School of Medicine). (Sec. I)",
+    "w": [
+     "Sackett introduced critical appraisal and the first department.",
+     "Cochrane advocated RCTs.",
+     "",
+     "John Paul founded the Yale unit."
+    ]
+   },
+   {
+    "q": "Where was the first Department of Clinical Epidemiology founded?",
+    "lvl": 1,
+    "opts": [
+     "Yale University",
+     "McMaster University",
+     "Harvard University",
+     "University of Oxford"
+    ],
+    "a": 1,
+    "r": "Sackett founded it at **McMaster University** in Canada in 1967. Oxford hosted his later EBM centre. (Sec. I)",
+    "w": [
+     "Yale had Paul's polio unit.",
+     "",
+     "Harvard is not the site.",
+     "Oxford is a later EBM center."
+    ]
+   },
+   {
+    "q": "Which founder edited the Annals of Internal Medicine?",
+    "lvl": 1,
+    "opts": [
+     "Robert Fletcher",
+     "Alvan R. Feinstein",
+     "Gordon Guyatt",
+     "David Sackett"
+    ],
+    "a": 0,
+    "r": "**Fletcher**, also on the International Advisory Board of Lancet and author of the course book. (Sec. I)",
+    "w": [
+     "",
+     "Feinstein did not edit Annals.",
+     "Guyatt introduced EBM.",
+     "Sackett founded McMaster's department."
+    ]
+   },
+   {
+    "q": "What did Cochrane's advocacy of RCTs eventually lead to?",
+    "lvl": 1,
+    "opts": [
+     "The Yale Study Unit",
+     "The CMAJ article series",
+     "The scientific medicine program",
+     "The Cochrane Library database"
+    ],
+    "a": 3,
+    "r": "The Cochrane Library Database of Systematic Review, plus the UK Cochrane Centre and the Cochrane Collaboration. (Sec. I)",
+    "w": [
+     "The Yale unit came from Paul.",
+     "The CMAJ series came from Sackett.",
+     "Scientific medicine is not Cochrane's legacy.",
+     ""
+    ]
+   },
+   {
+    "q": "When was the UP Manila Clinical Epidemiology Unit established?",
+    "lvl": 1,
+    "opts": [
+     "1992",
+     "1984",
+     "1967",
+     "2014"
+    ],
+    "a": 1,
+    "r": "`1984`. The MS program opened in 1992; AUF's unit came in 2014. (Sec. II)",
+    "w": [
+     "1992 is when the MS program opened.",
+     "",
+     "1967 is McMaster.",
+     "2014 is AUF."
+    ]
+   },
+   {
+    "q": "Why are some medical schools unable to offer Clinical Epidemiology?",
+    "lvl": 1,
+    "opts": [
+     "It is not required by CHED",
+     "It has no textbook yet",
+     "They lack faculty",
+     "It is offered only in Manila"
+    ],
+    "a": 2,
+    "r": "Even though **CHED** requires the course, some schools lack faculty. (Sec. II)",
+    "w": [
+     "CHED does require it.",
+     "Textbooks exist.",
+     "",
+     "It is not only offered in Manila."
+    ]
+   },
+   {
+    "q": "Clinical epidemiology is best defined as:",
+    "lvl": 1,
+    "opts": [
+     "Study of disease spread across whole populations at large",
+     "Epidemiologic principles applied to clinical medicine",
+     "Statistical analysis of hospital records",
+     "Laboratory study of disease mechanisms"
+    ],
+    "a": 1,
+    "r": "The application of epidemiologic principles and methods to the practice of clinical medicine. Population spread is public health epidemiology. (Sec. III)",
+    "w": [
+     "Whole-population spread is public health epidemiology.",
+     "",
+     "Hospital record statistics is too narrow.",
+     "Lab mechanisms are basic science."
+    ]
+   },
+   {
+    "q": "Which field is NOT listed as incorporated into clinical epidemiology?",
+    "lvl": 1,
+    "opts": [
+     "Biostatistics",
+     "Health Economics",
+     "Health Social Science",
+     "Molecular Genetics"
+    ],
+    "a": 3,
+    "r": "The trans lists Biostatistics, Health Social Science and Health Economics. (Sec. III)",
+    "w": [
+     "Biostatistics is listed.",
+     "Health Economics is listed.",
+     "Health Social Science is listed.",
+     ""
+    ]
+   },
+   {
+    "q": "How does public health epidemiology differ from clinical epidemiology?",
+    "lvl": 2,
+    "opts": [
+     "It targets the whole population",
+     "It studies only infections",
+     "It needs no statistics",
+     "It is done at the bedside for one patient"
+    ],
+    "a": 0,
+    "r": "Public health epidemiology studies how diseases distribute across **whole populations**; clinical epidemiology serves **individual patients**. (Sec. III)",
+    "w": [
+     "",
+     "It is not limited to infections.",
+     "It uses statistics.",
+     "Bedside care for one patient is clinical epidemiology."
+    ]
+   },
+   {
+    "q": "What does analytical clinical epidemiology investigate?",
+    "lvl": 2,
+    "opts": [
+     "Variation in clinical prognosis",
+     "Causes or predictors of variation",
+     "Normal ranges of clinical measurements",
+     "Costs of health services"
+    ],
+    "a": 1,
+    "r": "Descriptive work examines variation in prognosis; **analytical** work investigates its causes or predictors. (Sec. IV)",
+    "w": [
+     "Variation in prognosis is descriptive work.",
+     "",
+     "Normal ranges are descriptive.",
+     "Costs are health economics."
+    ]
+   },
+   {
+    "q": "Evidence-based decision-making grounds clinical choices in:",
+    "lvl": 2,
+    "opts": [
+     "Biological theory alone",
+     "Senior clinicians' opinion",
+     "Systematic evidence and appraisal",
+     "Patient demand alone"
+    ],
+    "a": 2,
+    "r": "Systematic evidence and critical appraisal rather than biological theory alone. (Sec. IV)",
+    "w": [
+     "Biological theory alone is the old paradigm.",
+     "Senior opinion is the old paradigm.",
+     "",
+     "Patient demand alone is not evidence."
+    ]
+   },
+   {
+    "q": "In the pillars, precision refers to:",
+    "lvl": 1,
+    "opts": [
+     "Accuracy",
+     "Agreement between observers",
+     "Confounding",
+     "Repeatability"
+    ],
+    "a": 3,
+    "r": "**Precision** is repeatability; **validity** is accuracy. (Sec. V)",
+    "w": [
+     "Accuracy is validity.",
+     "Inter-observer agreement is reliability, not the definition given.",
+     "Confounding is a bias.",
+     ""
+    ]
+   },
+   {
+    "q": "Itching and dyspnea fall under which of the 5 D's?",
+    "lvl": 1,
+    "opts": [
+     "Discomfort",
+     "Disease",
+     "Disability",
+     "Dissatisfaction"
+    ],
+    "a": 0,
+    "r": "**Discomfort**: symptoms like pain, nausea, dyspnea, itching. Disease is the set of symptoms, signs and lab anomalies. (Sec. V)",
+    "w": [
+     "",
+     "Disease is abnormal signs and labs.",
+     "Disability is impaired activity.",
+     "Dissatisfaction is emotional reaction to care."
+    ]
+   },
+   {
+    "q": "Impaired ability to go about usual activities is:",
+    "lvl": 1,
+    "opts": [
+     "Discomfort",
+     "Disability",
+     "Disease",
+     "Death"
+    ],
+    "a": 1,
+    "r": "**Disability**. (Sec. V)",
+    "w": [
+     "Discomfort is symptoms.",
+     "",
+     "Disease is abnormal findings.",
+     "Death is a separate D."
+    ]
+   },
+   {
+    "q": "Bias is best described as:",
+    "lvl": 2,
+    "opts": [
+     "Random error from small samples",
+     "Systematic deviation from the truth",
+     "Disagreement between independent observers",
+     "Loss of patients to follow-up"
+    ],
+    "a": 1,
+    "r": "**Bias** is a systematic deviation from the true value, arising at any stage from conception to publication. (Sec. VI)",
+    "w": [
+     "Random error is chance.",
+     "",
+     "Observer disagreement is precision or reliability.",
+     "Loss to follow-up is one source of bias, not its definition."
+    ]
+   },
+   {
+    "q": "Internal validity depends mainly on:",
+    "lvl": 2,
+    "opts": [
+     "How similar subjects are to others",
+     "How large the population is",
+     "How well the study was conducted",
+     "How quickly results are published"
+    ],
+    "a": 2,
+    "r": "**Internal validity** is determined by how well the study was conducted: design, data collection, analysis. Similarity to others is external validity. (Sec. VI)",
+    "w": [
+     "Similarity to others is external validity.",
+     "Population size is not the determinant.",
+     "",
+     "Publication speed is irrelevant."
+    ]
+   },
+   {
+    "q": "Which issue asks \"Is the patient sick or well?\"",
+    "lvl": 1,
+    "opts": [
+     "Frequency",
+     "Risk",
+     "Diagnosis",
+     "Abnormality"
+    ],
+    "a": 3,
+    "r": "**Abnormality**. Diagnosis asks how accurate the tests are. (Sec. VII)",
+    "w": [
+     "Frequency asks how often.",
+     "Risk asks about associated factors.",
+     "Diagnosis asks about test accuracy.",
+     ""
+    ]
+   },
+   {
+    "q": "\"What are the consequences of having a disease?\" is the question of:",
+    "lvl": 1,
+    "opts": [
+     "Prognosis",
+     "Cause",
+     "Treatment",
+     "Prevention"
+    ],
+    "a": 0,
+    "r": "**Prognosis**. Cause asks about origins. (Sec. VII)",
+    "w": [
+     "",
+     "Cause asks about origins.",
+     "Treatment asks about changing the course.",
+     "Prevention asks about early detection."
+    ]
+   },
+   {
+    "q": "Under the new paradigm, knowledge of disease mechanisms is:",
+    "lvl": 2,
+    "opts": [
+     "Unnecessary for practice",
+     "Sufficient on its own",
+     "Necessary but insufficient",
+     "Replaced entirely by statistics"
+    ],
+    "a": 2,
+    "r": "Understanding basic mechanisms is **necessary but insufficient** as a guide for clinical practice. (Sec. VIII)",
+    "w": [
+     "It is not unnecessary.",
+     "It is not sufficient alone.",
+     "",
+     "Statistics do not replace it."
+    ]
+   },
+   {
+    "q": "Which belongs to the OLD paradigm?",
+    "lvl": 2,
+    "opts": [
+     "Rules of evidence",
+     "Unsystematic observation",
+     "Critical appraisal",
+     "Using the literature to guide practice"
+    ],
+    "a": 1,
+    "r": "**Unsystematic observation**, with pathophysiologic principles, common sense and content expertise. (Sec. VIII)",
+    "w": [
+     "Rules of evidence are the new paradigm.",
+     "",
+     "Critical appraisal is the new paradigm.",
+     "Literature-guided practice is the new paradigm."
+    ]
+   },
+   {
+    "q": "Which is NOT one of the three components of EBM?",
+    "lvl": 1,
+    "opts": [
+     "Best evidence",
+     "Clinical expertise",
+     "Patient values",
+     "Hospital policy"
+    ],
+    "a": 3,
+    "r": "The three components are patient values and preferences, best evidence, clinical expertise. (Sec. IX)",
+    "w": [
+     "Best evidence is a component.",
+     "Clinical expertise is a component.",
+     "Patient values are a component.",
+     ""
+    ]
+   },
+   {
+    "q": "De-intensification means:",
+    "lvl": 2,
+    "opts": [
+     "Stopping care when harms outweigh benefits",
+     "Adding drugs to reach targets",
+     "Referring every patient to a specialist early",
+     "Screening more often than usual"
+    ],
+    "a": 0,
+    "r": "**De-intensification**: discontinuing low-value tests or tapering unnecessary medications when harms outweigh benefits. (Sec. IX)",
+    "w": [
+     "",
+     "Adding drugs is intensification.",
+     "Early referral is not de-intensification.",
+     "More screening is intensification."
+    ]
+   }
+  ]
+ },
+ {
+  "key": "cases",
+  "label": "Case-based",
+  "items": [
+   {
+    "q": "A drug lowers mortality but often causes severe adverse effects. The physician weighs whether to continue it for her patient. Which discipline supplies the evidence for this choice?",
+    "lvl": 3,
+    "opts": [
+     "Public health epidemiology",
+     "Clinical epidemiology",
+     "Basic pathophysiology",
+     "Health administration"
+    ],
+    "a": 1,
+    "r": "The decision is for an **individual patient** using group evidence on effectiveness and harm, which is **clinical epidemiology**. (Sec. III)",
+    "w": [
+     "Public health epidemiology targets populations.",
+     "",
+     "Pathophysiology alone does not weigh outcomes.",
+     "Administration does not supply this evidence."
+    ]
+   },
+   {
+    "q": "A patient from Palawan has fever. The physician considers malaria before ordering tests. Which concept explains using where the patient comes from?",
+    "lvl": 3,
+    "opts": [
+     "Individual care from group data",
+     "External validity",
+     "Old paradigm pathophysiologic reasoning",
+     "De-intensification"
+    ],
+    "a": 0,
+    "r": "Outcomes in **similar patient groups** inform the estimate for this individual. (Sec. IV)",
+    "w": [
+     "",
+     "External validity concerns applying a study's results elsewhere.",
+     "Old paradigm reasoning relies on mechanism, not group data.",
+     "De-intensification is stopping care."
+    ]
+   },
+   {
+    "q": "A trial was well designed and analysed, but enrolled only young athletes. A clinician wants to apply it to elderly patients. What is the concern?",
+    "lvl": 3,
+    "opts": [
+     "Internal validity",
+     "Bias in the statistical analysis",
+     "External validity",
+     "Precision"
+    ],
+    "a": 2,
+    "r": "The study may be **internally valid**, but participants are not similar to where the results will be applied: **external validity**. (Sec. VI)",
+    "w": [
+     "Internal validity is fine here.",
+     "Analysis bias is not the issue.",
+     "",
+     "Precision is repeatability."
+    ]
+   },
+   {
+    "q": "Investigators measured outcomes with a scale that always read high. Results departed consistently from the truth. This is:",
+    "lvl": 3,
+    "opts": [
+     "Random variation",
+     "Bias",
+     "Poor generalizability",
+     "Low prevalence"
+    ],
+    "a": 1,
+    "r": "A consistent departure from the true value is **bias**, an error in data collection. (Sec. VI)",
+    "w": [
+     "Random variation scatters both ways.",
+     "",
+     "Generalizability is external validity.",
+     "Prevalence is unrelated."
+    ]
+   },
+   {
+    "q": "A study's design, data collection and analysis were all flawed. Even for its own patients the results are wrong. Which is lacking?",
+    "lvl": 3,
+    "opts": [
+     "Internal validity",
+     "External validity of results",
+     "Precision only",
+     "Agreement only"
+    ],
+    "a": 0,
+    "r": "Results not correct for the **sample studied** mean poor **internal validity**. (Sec. VI)",
+    "w": [
+     "",
+     "External validity applies to other groups.",
+     "Precision alone is not the issue.",
+     "Agreement alone is not the issue."
+    ]
+   },
+   {
+    "q": "A researcher asks whether a new blood test correctly identifies patients with the disease. Which concern is this?",
+    "lvl": 3,
+    "opts": [
+     "Prognosis",
+     "Frequency",
+     "Cause",
+     "Diagnosis"
+    ],
+    "a": 3,
+    "r": "**Diagnosis**: how accurate are the tests. (Sec. VII)",
+    "w": [
+     "Prognosis is consequences.",
+     "Frequency is how often.",
+     "Cause is origins.",
+     ""
+    ]
+   },
+   {
+    "q": "A team studies whether smoking is associated with increased stroke. Which concern?",
+    "lvl": 3,
+    "opts": [
+     "Risk",
+     "Abnormality",
+     "Treatment",
+     "Prognosis"
+    ],
+    "a": 0,
+    "r": "**Risk**: what factors are associated with increased risk. (Sec. VII)",
+    "w": [
+     "",
+     "Abnormality is sick or well.",
+     "Treatment is changing the course.",
+     "Prognosis is consequences."
+    ]
+   },
+   {
+    "q": "Two patients survive a stroke. One cannot walk to the market, the other is upset with how her care went. Which two D's?",
+    "lvl": 3,
+    "opts": [
+     "Disease and discomfort",
+     "Disability and dissatisfaction",
+     "Death and disease",
+     "Discomfort and disability together"
+    ],
+    "a": 1,
+    "r": "Impaired usual activities is **disability**; emotional reaction to disease and its care is **dissatisfaction**. (Sec. V)",
+    "w": [
+     "Disease and discomfort do not fit.",
+     "",
+     "Death and disease do not fit.",
+     "Discomfort is symptoms, not upset with care."
+    ]
+   },
+   {
+    "q": "A senior resident treats based only on how a drug \"should\" work physiologically, ignoring trial results. Which paradigm is this?",
+    "lvl": 3,
+    "opts": [
+     "New paradigm",
+     "Evidence-based practice",
+     "Old paradigm",
+     "Critical appraisal"
+    ],
+    "a": 2,
+    "r": "Relying on **pathophysiologic principles** without evidence is the **old paradigm**. (Sec. VIII)",
+    "w": [
+     "The new paradigm uses evidence.",
+     "Evidence-based practice uses trials.",
+     "",
+     "Critical appraisal uses trials."
+    ]
+   },
+   {
+    "q": "A clinician picks the best-supported drug but the patient refuses daily pills. The physician then chooses a weekly option the patient accepts. Which EBM component changed the plan?",
+    "lvl": 3,
+    "opts": [
+     "Best evidence",
+     "Clinical expertise of the physician",
+     "Health economics",
+     "Patient values and preferences"
+    ],
+    "a": 3,
+    "r": "Adjusting to what the patient accepts applies **patient values and preferences**. (Sec. IX)",
+    "w": [
+     "The evidence did not change.",
+     "Expertise did not change the plan.",
+     "Cost was not the issue.",
+     ""
+    ]
+   },
+   {
+    "q": "An elderly man takes nine drugs, several now unnecessary and causing falls. The physician tapers them. Which everyday decision is this?",
+    "lvl": 3,
+    "opts": [
+     "Stopping or scaling back care",
+     "Preventive screening",
+     "Shared decision-making and referral",
+     "Watchful waiting"
+    ],
+    "a": 0,
+    "r": "Tapering unnecessary drugs when harms outweigh benefits is **de-intensification**. (Sec. IX)",
+    "w": [
+     "",
+     "Screening adds care.",
+     "Referral is not tapering.",
+     "Watchful waiting is not tapering."
+    ]
+   },
+   {
+    "q": "A physician reads a new RCT, judges its methods sound, and decides how it applies to her patient. Which skill is she using first?",
+    "lvl": 3,
+    "opts": [
+     "Effective literature searching skills",
+     "Critical appraisal",
+     "Diagnostic expertise",
+     "Health economics"
+    ],
+    "a": 1,
+    "r": "Judging the soundness of a study is **critical appraisal**, the term from the 1981 CMAJ series. (Sec. IX)",
+    "w": [
+     "Searching comes before reading.",
+     "",
+     "Diagnostic expertise is a different skill.",
+     "Health economics is a different field."
+    ]
+   },
+   {
+    "q": "A policy board maps dengue cases across provinces to plan a vaccine program. Which statement fits?",
+    "lvl": 4,
+    "opts": [
+     "Clinical epidemiology for one individual patient",
+     "Critical appraisal of one trial",
+     "Public health epidemiology for populations",
+     "Prognosis of one patient"
+    ],
+    "a": 2,
+    "r": "Distribution across populations to guide **policy and prevention** is public health epidemiology, not bedside clinical epidemiology. (Sec. III)",
+    "w": [
+     "One patient is clinical epidemiology.",
+     "Critical appraisal is one trial.",
+     "",
+     "Prognosis is one patient."
+    ]
+   },
+   {
+    "q": "A trial of a hypertension drug: correct randomization and analysis, patients similar to yours, but you ignore your patient's preference against side effects. What is missing?",
+    "lvl": 4,
+    "opts": [
+     "Internal validity",
+     "External validity",
+     "Best available evidence",
+     "One EBM component"
+    ],
+    "a": 3,
+    "r": "The evidence is internally and externally valid, but **patient values and preferences** are left out, so only two of the three components are used. (Sec. VI, IX)",
+    "w": [
+     "Internal validity is fine.",
+     "External validity is fine.",
+     "The evidence is fine.",
+     ""
+    ]
+   },
+   {
+    "q": "A student must link a study of screening to the right tool and pitfall. Which pair fits the treatment and prevention pillar?",
+    "lvl": 4,
+    "opts": [
+     "Randomized trials and lead-time bias",
+     "Bayes' theorem and specificity",
+     "Incidence and prevalence",
+     "Precision and agreement"
+    ],
+    "a": 0,
+    "r": "Treatment and prevention uses **randomized trials**, survival analysis, and watches for **lead-time** or length-biased sampling. (Sec. V)",
+    "w": [
+     "",
+     "Bayes and specificity belong to diagnosis.",
+     "Incidence and prevalence belong to frequency.",
+     "Precision and agreement belong to validity."
+    ]
+   },
+   {
+    "q": "A clinician compares her approach with Sackett's 1981 work and Guyatt's 1991 work. Which order of ideas is correct?",
+    "lvl": 4,
+    "opts": [
+     "EBM, then critical appraisal",
+     "Scientific medicine, then RCTs",
+     "Critical appraisal, then EBM",
+     "EBM, then clinical epidemiology"
+    ],
+    "a": 2,
+    "r": "**Critical appraisal** (1981, CMAJ) came before Guyatt introduced **EBM** (1991). (Sec. I)",
+    "w": [
+     "EBM came after critical appraisal.",
+     "Scientific medicine and RCTs are not this order.",
+     "",
+     "EBM came after clinical epidemiology, not before."
+    ]
+   }
+  ]
+ },
+ {
+  "key": "prof",
+  "label": "Professor-style (Unit Test pattern)",
+  "items": [
+   {
+    "q": "A clinician must decide for one patient using results from groups of similar patients. No population policy is involved. Which field most directly supports this?",
+    "lvl": 3,
+    "opts": [
+     "Public health epidemiology",
+     "Clinical epidemiology",
+     "Health economics",
+     "Biostatistics"
+    ],
+    "a": 1,
+    "r": "Pattern: cause-directed drug. Ruling out a population aim leaves **clinical epidemiology**. (Sec. III)",
+    "w": [
+     "Public health epidemiology targets populations.",
+     "",
+     "Health economics weighs costs.",
+     "Biostatistics is a tool, not the field."
+    ]
+   },
+   {
+    "q": "Results differ systematically from the truth. Sampling was random and the sample large. What is the best explanation?",
+    "lvl": 3,
+    "opts": [
+     "Chance",
+     "Small sample",
+     "Bias",
+     "Low prevalence"
+    ],
+    "a": 2,
+    "r": "Pattern: adverse effect to culprit. A systematic departure with chance excluded points to **bias**. (Sec. VI)",
+    "w": [
+     "Chance is excluded by random large sampling.",
+     "The sample is large.",
+     "",
+     "Prevalence does not cause systematic error."
+    ]
+   },
+   {
+    "q": "Two founders both worked at McMaster. Which one introduced EBM?",
+    "lvl": 3,
+    "opts": [
+     "Guyatt",
+     "Sackett",
+     "Fletcher",
+     "Feinstein"
+    ],
+    "a": 0,
+    "r": "Pattern: same class, one discriminator. Both McMaster; **Guyatt** introduced EBM in 1991, Sackett founded the department. (Sec. I)",
+    "w": [
+     "",
+     "Sackett introduced critical appraisal.",
+     "Fletcher was at another institution.",
+     "Feinstein was at Yale."
+    ]
+   },
+   {
+    "q": "Two founders were internists. Which also wrote the book for our course?",
+    "lvl": 3,
+    "opts": [
+     "John Paul",
+     "Gordon Guyatt",
+     "David Sackett",
+     "Robert Fletcher"
+    ],
+    "a": 3,
+    "r": "Pattern: same class, one discriminator. **Fletcher** is the course-book author. (Sec. I)",
+    "w": [
+     "John Paul was not an author of our book.",
+     "Guyatt did not write our book.",
+     "Sackett did not write our book.",
+     ""
+    ]
+   },
+   {
+    "q": "Which founder held a Diploma in Public Health and served in prisoner-of-war camps?",
+    "lvl": 3,
+    "opts": [
+     "Feinstein",
+     "Cochrane",
+     "Paul",
+     "Sackett"
+    ],
+    "a": 1,
+    "r": "Pattern: same class, one discriminator. **Cochrane**, Greece 1941. (Sec. I)",
+    "w": [
+     "Feinstein did not serve in POW camps.",
+     "",
+     "Paul did not.",
+     "Sackett did not."
+    ]
+   },
+   {
+    "q": "A study is internally valid, but its findings fail when applied to your clinic. Which change most directly fixes this?",
+    "lvl": 3,
+    "opts": [
+     "Use a study with similar participants",
+     "Enlarge the sample size of the same study",
+     "Re-analyse the same data",
+     "Repeat the measurements"
+    ],
+    "a": 0,
+    "r": "Pattern: interaction to consequence. External validity needs participants **similar** to where results are applied. (Sec. VI)",
+    "w": [
+     "",
+     "Enlarging the sample does not fix generalizability.",
+     "Re-analysis does not change participants.",
+     "Repeating measurements does not change participants."
+    ]
+   },
+   {
+    "q": "A study had perfect generalizability claims but faulty data collection. What is most directly compromised?",
+    "lvl": 3,
+    "opts": [
+     "External validity",
+     "Precision",
+     "Internal validity",
+     "Prevalence"
+    ],
+    "a": 2,
+    "r": "Pattern: interaction to consequence. Faulty collection breaks **internal validity**, and without it external validity is moot. (Sec. VI)",
+    "w": [
+     "External validity is about generalizing.",
+     "Precision is repeatability.",
+     "",
+     "Prevalence is unrelated."
+    ]
+   },
+   {
+    "q": "A patient on many drugs develops falls; the drugs no longer give benefit. What is the best next step?",
+    "lvl": 3,
+    "opts": [
+     "Add a drug for falls",
+     "Taper the unnecessary drugs",
+     "Refer for more preventive screening",
+     "Repeat all tests"
+    ],
+    "a": 1,
+    "r": "Pattern: safety and dose adjustment. **De-intensification** when harms outweigh benefits. (Sec. IX)",
+    "w": [
+     "Adding a drug worsens polypharmacy.",
+     "",
+     "More screening is unrelated.",
+     "Repeating tests does not help."
+    ]
+   },
+   {
+    "q": "The best-supported therapy is chosen, yet the patient will not take it. What component most directly fixes the poor response?",
+    "lvl": 3,
+    "opts": [
+     "Stronger evidence from additional trials",
+     "Higher dose",
+     "A second trial",
+     "Patient values and preferences"
+    ],
+    "a": 3,
+    "r": "Pattern: barrier to response. The missing element is **patient values and preferences**. (Sec. IX)",
+    "w": [
+     "More trials will not change acceptance.",
+     "Higher dose does not fix refusal.",
+     "A second trial does not fix refusal.",
+     ""
+    ]
+   },
+   {
+    "q": "A patient asks why the doctor checks studies instead of just trusting experience. Best answer?",
+    "lvl": 3,
+    "opts": [
+     "Experience is useless now",
+     "Studies replace physical exam",
+     "Mechanism alone is insufficient",
+     "Guidelines are always correct"
+    ],
+    "a": 2,
+    "r": "Pattern: counseling question. Under the new paradigm, mechanism and experience are **necessary but insufficient**. (Sec. VIII)",
+    "w": [
+     "Experience is still needed.",
+     "Studies do not replace examination.",
+     "",
+     "Guidelines are not always correct."
+    ]
+   },
+   {
+    "q": "A physician proposes a treatment without any information on its effect. Which statement is correct?",
+    "lvl": 3,
+    "opts": [
+     "No choice can be justified without evidence",
+     "Clinical instinct alone always suffices here",
+     "Mechanism alone suffices",
+     "Any drug of the class will do"
+    ],
+    "a": 0,
+    "r": "Pattern: not enough data. Cochrane's point: much of medicine lacked sufficient evidence to justify its use. (Sec. I)",
+    "w": [
+     "",
+     "Instinct alone is not enough.",
+     "Mechanism alone is not enough.",
+     "Class effects are not assumed."
+    ]
+   },
+   {
+    "q": "Which pillar would use Bayes' theorem to update a probability after a positive test?",
+    "lvl": 3,
+    "opts": [
+     "Prognosis and outcomes",
+     "Treatment and prevention",
+     "Validity and precision",
+     "Diagnosis and testing"
+    ],
+    "a": 3,
+    "r": "Pattern: less common indication. **Diagnosis and testing** uses sensitivity, specificity and Bayes' theorem. (Sec. V)",
+    "w": [
+     "Prognosis uses survival analysis.",
+     "Treatment uses trials.",
+     "Validity concerns study accuracy.",
+     ""
+    ]
+   },
+   {
+    "q": "An investigator wants to know if early detection of a cancer improves the disease. Which concern?",
+    "lvl": 3,
+    "opts": [
+     "Prevention",
+     "Treatment",
+     "Prognosis",
+     "Frequency"
+    ],
+    "a": 0,
+    "r": "Pattern: cause-directed drug. **Prevention**: does early detection improve the disease. (Sec. VII)",
+    "w": [
+     "",
+     "Treatment changes the course.",
+     "Prognosis is consequences.",
+     "Frequency is how often."
+    ]
+   },
+   {
+    "q": "An investigator asks how often a disease occurs in a clinic population. Which concern?",
+    "lvl": 3,
+    "opts": [
+     "Risk",
+     "Frequency",
+     "Cause",
+     "Abnormality"
+    ],
+    "a": 1,
+    "r": "Pattern: cause-directed drug. **Frequency**. (Sec. VII)",
+    "w": [
+     "Risk is associated factors.",
+     "",
+     "Cause is origins.",
+     "Abnormality is sick or well."
+    ]
+   },
+   {
+    "q": "A study asks about the origins of a disease. Which concern?",
+    "lvl": 3,
+    "opts": [
+     "Treatment",
+     "Prognosis",
+     "Cause",
+     "Risk"
+    ],
+    "a": 2,
+    "r": "Pattern: cause-directed drug. **Cause**: what are the origins. Risk is about associated factors. (Sec. VII)",
+    "w": [
+     "Treatment is changing the course.",
+     "Prognosis is consequences.",
+     "",
+     "Risk is associated factors."
+    ]
+   },
+   {
+    "q": "A drug changes the course of disease in a trial. Which concern does the trial answer?",
+    "lvl": 3,
+    "opts": [
+     "Diagnosis",
+     "Prevention",
+     "Abnormality",
+     "Treatment"
+    ],
+    "a": 3,
+    "r": "Pattern: cause-directed drug. **Treatment**. (Sec. VII)",
+    "w": [
+     "Diagnosis is test accuracy.",
+     "Prevention is early detection.",
+     "Abnormality is sick or well.",
+     ""
+    ]
+   },
+   {
+    "q": "A patient with untimely death after a missed diagnosis represents which outcome?",
+    "lvl": 3,
+    "opts": [
+     "Death",
+     "Disease",
+     "Disability",
+     "Discomfort"
+    ],
+    "a": 0,
+    "r": "Pattern: symptom to serious adverse effect. **Death**, a bad outcome if untimely. (Sec. V)",
+    "w": [
+     "",
+     "Disease is findings.",
+     "Disability is impaired activity.",
+     "Discomfort is symptoms."
+    ]
+   },
+   {
+    "q": "A patient has abnormal labs and physical signs but no complaints. Which D fits best?",
+    "lvl": 3,
+    "opts": [
+     "Discomfort",
+     "Disease",
+     "Dissatisfaction",
+     "Disability"
+    ],
+    "a": 1,
+    "r": "Pattern: symptom to serious adverse effect. **Disease**: set of symptoms, signs, lab anomalies. (Sec. V)",
+    "w": [
+     "Discomfort is symptoms.",
+     "",
+     "Dissatisfaction is with care.",
+     "Disability is impaired activity."
+    ]
+   },
+   {
+    "q": "Repeated measurements on the same patient agree closely but are all off target. Which is good and which is poor?",
+    "lvl": 4,
+    "opts": [
+     "Validity good, precision poor",
+     "Both good",
+     "Precision good, validity poor",
+     "Both poor"
+    ],
+    "a": 2,
+    "r": "Pattern: same class, one discriminator. Repeatability is **precision**; accuracy is **validity**. (Sec. V)",
+    "w": [
+     "Validity is poor (off target).",
+     "Validity is poor.",
+     "",
+     "Precision is good."
+    ]
+   },
+   {
+    "q": "A screening program seems to prolong survival only because disease is found earlier. Which pitfall?",
+    "lvl": 4,
+    "opts": [
+     "Confounding",
+     "Lead-time bias",
+     "Low specificity",
+     "Poor precision"
+    ],
+    "a": 1,
+    "r": "Pattern: interaction to consequence. **Lead-time** is listed under treatment and prevention. (Sec. V)",
+    "w": [
+     "Confounding is a third-variable problem.",
+     "",
+     "Low specificity is a diagnostic issue.",
+     "Precision is repeatability."
+    ]
+   },
+   {
+    "q": "Which skill lets a physician apply evidence to the individual?",
+    "lvl": 3,
+    "opts": [
+     "Effective literature searching skills",
+     "Health economics",
+     "In-depth physiologic understanding",
+     "Watchful waiting"
+    ],
+    "a": 2,
+    "r": "Pattern: counseling question. **In-depth physiologic understanding** allows application of evidence to the individual. (Sec. IX)",
+    "w": [
+     "Searching finds evidence.",
+     "Health economics is costs.",
+     "",
+     "Watchful waiting is a decision type."
+    ]
+   },
+   {
+    "q": "Which skill is needed to understand the patient's context fully?",
+    "lvl": 3,
+    "opts": [
+     "Sensitivity and communication",
+     "Critical appraisal of published trials",
+     "Diagnostic expertise",
+     "Searching skills"
+    ],
+    "a": 0,
+    "r": "Pattern: counseling question. **Sensitivity and communication skills**. (Sec. IX)",
+    "w": [
+     "",
+     "Critical appraisal judges trials.",
+     "Diagnostic expertise is a different skill.",
+     "Searching finds evidence."
+    ]
+   },
+   {
+    "q": "A screening recommendation would lead to over diagnosis in a low-risk young patient. Which everyday decision is involved?",
+    "lvl": 3,
+    "opts": [
+     "Vaccination",
+     "Referral",
+     "Watchful waiting",
+     "Preventive screening"
+    ],
+    "a": 3,
+    "r": "Pattern: safety and dose adjustment. **Preventive screening** fits age, risk and preference while avoiding over diagnosis. (Sec. IX)",
+    "w": [
+     "Vaccination is a different decision.",
+     "Referral is a different decision.",
+     "Watchful waiting is a different decision.",
+     ""
+    ]
+   },
+   {
+    "q": "A BP target is set lower than usual, but pill burden and side effects rise sharply. What is the best adjustment?",
+    "lvl": 4,
+    "opts": [
+     "Individualize the target",
+     "Add another drug",
+     "Ignore side effects and pill burden",
+     "Stop all treatment"
+    ],
+    "a": 0,
+    "r": "Pattern: safety and dose adjustment. Chronic disease targets are **individualized**, balancing benefit against side effects and pill burden. (Sec. IX)",
+    "w": [
+     "",
+     "Adding a drug worsens burden.",
+     "Ignoring side effects is unsafe.",
+     "Stopping all treatment is excessive."
+    ]
+   },
+   {
+    "q": "A patient cannot afford the guideline drug. Which decision addresses this?",
+    "lvl": 3,
+    "opts": [
+     "Preventive screening",
+     "Shared decision-making",
+     "Watchful waiting",
+     "Vaccination"
+    ],
+    "a": 1,
+    "r": "Pattern: barrier to response. **Shared decision-making** translates evidence into options a patient can afford and follow. (Sec. IX)",
+    "w": [
+     "Screening is unrelated.",
+     "",
+     "Watchful waiting does not address cost.",
+     "Vaccination is unrelated."
+    ]
+   },
+   {
+    "q": "Which statement about clinical experience in the new paradigm is correct?",
+    "lvl": 3,
+    "opts": [
+     "It is no longer needed",
+     "It replaces evidence",
+     "It is crucial and necessary",
+     "It applies only to surgeons now"
+    ],
+    "a": 2,
+    "r": "Pattern: counseling question. Clinical experience and instinct remain crucial and a necessary part of becoming a competent physician. (Sec. VIII)",
+    "w": [
+     "It is still needed.",
+     "It does not replace evidence.",
+     "",
+     "It applies to all physicians."
+    ]
+   },
+   {
+    "q": "A dean asks which year CE20 was first offered at AUF.",
+    "lvl": 3,
+    "opts": [
+     "SY 2014-2015",
+     "SY 1992-1993",
+     "SY 1984-1985",
+     "SY 2022-2023"
+    ],
+    "a": 0,
+    "r": "Pattern: less common indication. **SY 2014-2015**. (Sec. II)",
+    "w": [
+     "",
+     "1992 is UP's MS program.",
+     "1984 is UP Manila's unit.",
+     "2022 is too late."
+    ]
+   },
+   {
+    "q": "Where did all clinical epidemiologists in the Philippines come from?",
+    "lvl": 3,
+    "opts": [
+     "UST",
+     "AUF",
+     "UP Manila",
+     "Cebu Institute of Medicine"
+    ],
+    "a": 2,
+    "r": "Pattern: less common indication. **UP Manila**, whose professors trained at McMaster. (Sec. II)",
+    "w": [
+     "UST is not the source.",
+     "AUF is a recent unit.",
+     "",
+     "CIM is not the source."
+    ]
+   },
+   {
+    "q": "Evidence is strong and the patient agrees, but the physician lacks diagnostic expertise. What is the likely consequence?",
+    "lvl": 4,
+    "opts": [
+     "EBM still fully applied",
+     "Only patient values and preferences missing",
+     "Outcome unaffected",
+     "Clinical expertise component missing"
+    ],
+    "a": 3,
+    "r": "Pattern: not enough data. All three components must be used **concurrently**; clinical expertise is missing. (Sec. IX)",
+    "w": [
+     "EBM is not fully applied without expertise.",
+     "Patient values are present.",
+     "Outcome is affected.",
+     ""
+    ]
+   },
+   {
+    "q": "Which description best defines EBM?",
+    "lvl": 3,
+    "opts": [
+     "Treating by pathophysiology",
+     "Reviewing, appraising and using research",
+     "Following senior clinicians' opinion only",
+     "Counting hospital admissions"
+    ],
+    "a": 1,
+    "r": "Pattern: counseling question. EBM is systematically reviewing, appraising, and using clinical research findings. (Sec. IX)",
+    "w": [
+     "Pathophysiology alone is the old paradigm.",
+     "",
+     "Senior opinion alone is the old paradigm.",
+     "Counting admissions is not EBM."
+    ]
+   }
+  ]
+ },
+ {
+  "key": "pattern",
+  "label": "Exam Pattern (Dr. Yumiaco)",
+  "items": [
+   {
+    "q": "Which is a necessary element of evidence-based medicine:",
+    "lvl": 1,
+    "opts": [
+     "Hospital accreditation",
+     "Effective critical appraisal skills",
+     "Access to expensive diagnostic tests",
+     "Approval of the senior consultant"
+    ],
+    "a": 1,
+    "r": "**Effective critical appraisal skills** are on the trans list of knowledge and skills needed for optimal evidence-based practice. **Exam pattern:** past Dr. Yumiaco stem (older batch prelims), incomplete-sentence style; recall the whole eight-item skills list, not one line. (Sec. IX)",
+    "w": [
+     "Not on the knowledge and skills list.",
+     "",
+     "Cost of tests is not an EBM element.",
+     "EBM rejects decisions based on seniority alone."
+    ]
+   },
+   {
+    "q": "The primary aim of clinical epidemiology:",
+    "lvl": 1,
+    "opts": [
+     "To describe how disease spreads in whole populations",
+     "To study disease mechanisms in the laboratory",
+     "To set national health policy",
+     "To aid in clinical decision making"
+    ],
+    "a": 3,
+    "r": "The trans states the aim of clinical epidemiology is to **aid in decision making** for individual patients. **Exam pattern:** past Dr. Yumiaco stem; the population options are public health epidemiology, the classic neighbor distractor. (Sec. III)",
+    "w": [
+     "Whole populations are public health epidemiology.",
+     "Laboratory mechanisms are basic science.",
+     "Policy is the aim of public health epidemiology.",
+     ""
+    ]
+   },
+   {
+    "q": "The three main elements of evidence-based medicine:",
+    "lvl": 1,
+    "opts": [
+     "Best evidence, hospital policy and cost",
+     "Clinical expertise, best evidence, and patient values and preferences",
+     "Clinical expertise, pathophysiology and guidelines",
+     "Patient values, insurance coverage and best evidence"
+    ],
+    "a": 1,
+    "r": "EBM rests on **best evidence, clinical expertise, and patient values and preferences**, used concurrently. **Exam pattern:** past Dr. Yumiaco stem; each wrong option keeps two real elements and swaps one, so check all three. (Sec. IX)",
+    "w": [
+     "Hospital policy and cost are not elements.",
+     "",
+     "Pathophysiology alone is the old paradigm.",
+     "Insurance coverage is not an element."
+    ]
+   },
+   {
+    "q": "What is external validity:",
+    "lvl": 1,
+    "opts": [
+     "The results are correct for the sample of patients studied",
+     "The measurement gives the same value when repeated",
+     "The result will hold true in other settings",
+     "The results depart systematically from the truth"
+    ],
+    "a": 2,
+    "r": "**External validity** is the degree to which results hold true for other settings. **Exam pattern:** past Dr. Yumiaco stem; the other options are the definitions of its neighbors (internal validity, precision, bias), so learn the four as one set. (Sec. VI)",
+    "w": [
+     "This is internal validity.",
+     "This is precision.",
+     "",
+     "This is bias."
+    ]
+   },
+   {
+    "q": "Element of evidence-based medicine that must be used concurrently with the evidence to successfully implement the concept:",
+    "lvl": 1,
+    "opts": [
+     "Hospital drug formulary",
+     "Patient preferences and values",
+     "Journal impact factor",
+     "Cost of the study"
+    ],
+    "a": 1,
+    "r": "The three elements are used **concurrently**; the past key was **patient preferences and values**. **Exam pattern:** past Dr. Yumiaco stem (older batch prelims). (Sec. IX)",
+    "w": [
+     "A formulary is not an EBM element.",
+     "",
+     "Impact factor is not an element.",
+     "Study cost is not an element."
+    ]
+   },
+   {
+    "q": "A new paradigm in medical practice which started in the 1990s:",
+    "lvl": 1,
+    "opts": [
+     "Unsystematic observation from clinical experience",
+     "Basic mechanisms and pathophysiology as a sufficient guide",
+     "Understanding the rules of evidence to correctly interpret the literature",
+     "Common sense and content expertise alone"
+    ],
+    "a": 2,
+    "r": "The new paradigm requires understanding **rules of evidence** to interpret the literature correctly. **Exam pattern:** past Dr. Yumiaco stem; three options are old-paradigm rows of the same table. (Sec. VIII)",
+    "w": [
+     "Old paradigm.",
+     "Old paradigm; mechanism is now necessary but insufficient.",
+     "",
+     "Old paradigm."
+    ]
+   },
+   {
+    "q": "The primary purpose of the clinician in requesting diagnostic tests:",
+    "lvl": 1,
+    "opts": [
+     "To complete the patient's chart",
+     "To make a clinical decision",
+     "To satisfy the patient's request",
+     "To gather data for publication"
+    ],
+    "a": 1,
+    "r": "Tests are requested **to make a clinical decision**, the same aim as clinical epidemiology itself. **Exam pattern:** past Dr. Yumiaco stem. (Sec. III)",
+    "w": [
+     "Charting is not the purpose.",
+     "",
+     "Patient demand alone does not justify a test.",
+     "Publication is not the clinical purpose."
+    ]
+   },
+   {
+    "q": "Which is NOT among the knowledge and skills necessary for optimal evidence-based practice?",
+    "lvl": 1,
+    "opts": [
+     "Effective searching skills",
+     "Diagnostic expertise",
+     "Memorizing the prices of branded drugs",
+     "Ability to elicit patient values and preferences"
+    ],
+    "a": 2,
+    "r": "The trans list has eight items (diagnostic expertise, background knowledge, searching, critical appraisal, benefits and risks, physiologic understanding, sensitivity and communication, eliciting values); drug prices is not one. **Exam pattern:** negative stem; mark each option T or F against the list. (Sec. IX)",
+    "w": [
+     "On the list, so it cannot be the NOT answer.",
+     "On the list.",
+     "",
+     "On the list."
+    ]
+   },
+   {
+    "q": "Which does NOT belong to the new paradigm?",
+    "lvl": 2,
+    "opts": [
+     "Clinical experience is crucial and necessary",
+     "Mechanism of disease is necessary but insufficient",
+     "Basic mechanisms and pathophysiology are enough to guide practice",
+     "The medical literature guides medical practice"
+    ],
+    "a": 2,
+    "r": "Mechanism being **enough** is the old paradigm; the new one calls it necessary but insufficient. **Exam pattern:** negative stem built from a neighbor row of the same table. (Sec. VIII)",
+    "w": [
+     "Belongs to the new paradigm.",
+     "Belongs to the new paradigm.",
+     "",
+     "Belongs to the new paradigm."
+    ]
+   },
+   {
+    "q": "Which is NOT one of the 5 D's of health outcomes?",
+    "lvl": 1,
+    "opts": [
+     "Discomfort",
+     "Diagnosis",
+     "Dissatisfaction",
+     "Disability"
+    ],
+    "a": 1,
+    "r": "The 5 D's are death, disease, discomfort, disability and dissatisfaction. **Diagnosis** is a concern of clinical epidemiology, not an outcome. **Exam pattern:** negative stem borrowing a word from the neighboring concerns table. (Sec. V)",
+    "w": [
+     "One of the 5 D's.",
+     "",
+     "One of the 5 D's.",
+     "One of the 5 D's."
+    ]
+   },
+   {
+    "q": "Health outcome (5 D's). A bad outcome if untimely:",
+    "lvl": 1,
+    "opts": [
+     "Death",
+     "Disease",
+     "Discomfort",
+     "Disability"
+    ],
+    "a": 0,
+    "r": "**Death** is a bad outcome if untimely. **Exam pattern:** series (one stem, one word swapped across all five D's); recall the whole table and place each row. (Sec. V)",
+    "w": [
+     "",
+     "Disease is symptoms, signs, lab anomalies.",
+     "Discomfort is symptoms like pain, nausea, dyspnea, itching.",
+     "Disability is impaired usual activities."
+    ]
+   },
+   {
+    "q": "Health outcome (5 D's). A set of symptoms, physical signs and laboratory anomalies:",
+    "lvl": 1,
+    "opts": [
+     "Death",
+     "Disease",
+     "Discomfort",
+     "Disability"
+    ],
+    "a": 1,
+    "r": "**Disease** is symptoms, signs, lab anomalies. **Exam pattern:** series (one stem, one word swapped across all five D's); recall the whole table and place each row. (Sec. V)",
+    "w": [
+     "Death is a bad outcome if untimely.",
+     "",
+     "Discomfort is symptoms like pain, nausea, dyspnea, itching.",
+     "Disability is impaired usual activities."
+    ]
+   },
+   {
+    "q": "Health outcome (5 D's). Pain, nausea, dyspnea and itching:",
+    "lvl": 1,
+    "opts": [
+     "Death",
+     "Disease",
+     "Discomfort",
+     "Disability"
+    ],
+    "a": 2,
+    "r": "**Discomfort** is symptoms like pain, nausea, dyspnea, itching. **Exam pattern:** series (one stem, one word swapped across all five D's); recall the whole table and place each row. (Sec. V)",
+    "w": [
+     "Death is a bad outcome if untimely.",
+     "Disease is symptoms, signs, lab anomalies.",
+     "",
+     "Disability is impaired usual activities."
+    ]
+   },
+   {
+    "q": "Health outcome (5 D's). Impaired ability to go about usual activities:",
+    "lvl": 1,
+    "opts": [
+     "Death",
+     "Disease",
+     "Discomfort",
+     "Disability"
+    ],
+    "a": 3,
+    "r": "**Disability** is impaired usual activities. **Exam pattern:** series (one stem, one word swapped across all five D's); recall the whole table and place each row. (Sec. V)",
+    "w": [
+     "Death is a bad outcome if untimely.",
+     "Disease is symptoms, signs, lab anomalies.",
+     "Discomfort is symptoms like pain, nausea, dyspnea, itching.",
+     ""
+    ]
+   },
+   {
+    "q": "Health outcome (5 D's). An emotional reaction to the disease and its care:",
+    "lvl": 1,
+    "opts": [
+     "Dissatisfaction",
+     "Death",
+     "Disease",
+     "Discomfort"
+    ],
+    "a": 0,
+    "r": "**Dissatisfaction** is emotional reaction to disease and care. **Exam pattern:** series (one stem, one word swapped across all five D's); recall the whole table and place each row. (Sec. V)",
+    "w": [
+     "",
+     "Death is a bad outcome if untimely.",
+     "Disease is symptoms, signs, lab anomalies.",
+     "Discomfort is symptoms like pain, nausea, dyspnea, itching."
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"How often does the disease occur?\"",
+    "lvl": 1,
+    "opts": [
+     "Frequency",
+     "Abnormality",
+     "Prognosis",
+     "Treatment"
+    ],
+    "a": 0,
+    "r": "**Frequency** asks \"How often does the disease occur?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "",
+     "Abnormality asks \"Is the patient sick or well?\"",
+     "Prognosis asks \"What are the consequences of having a disease?\"",
+     "Treatment asks \"How does the treatment change the course of disease?\""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"Is the patient sick or well?\"",
+    "lvl": 1,
+    "opts": [
+     "Prognosis",
+     "Abnormality",
+     "Treatment",
+     "Cause"
+    ],
+    "a": 1,
+    "r": "**Abnormality** asks \"Is the patient sick or well?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "Prognosis asks \"What are the consequences of having a disease?\"",
+     "",
+     "Treatment asks \"How does the treatment change the course of disease?\"",
+     "Cause asks \"What are the origins of the disease?\""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"What factors are associated with increased risk?\"",
+    "lvl": 1,
+    "opts": [
+     "Treatment",
+     "Cause",
+     "Risk",
+     "Abnormality"
+    ],
+    "a": 2,
+    "r": "**Risk** asks \"What factors are associated with increased risk?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "Treatment asks \"How does the treatment change the course of disease?\"",
+     "Cause asks \"What are the origins of the disease?\"",
+     "",
+     "Abnormality asks \"Is the patient sick or well?\""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"What are the consequences of having a disease?\"",
+    "lvl": 1,
+    "opts": [
+     "Cause",
+     "Abnormality",
+     "Diagnosis",
+     "Prognosis"
+    ],
+    "a": 3,
+    "r": "**Prognosis** asks \"What are the consequences of having a disease?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "Cause asks \"What are the origins of the disease?\"",
+     "Abnormality asks \"Is the patient sick or well?\"",
+     "Diagnosis asks \"How accurate are the tests?\"",
+     ""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"How accurate are the tests?\"",
+    "lvl": 1,
+    "opts": [
+     "Diagnosis",
+     "Abnormality",
+     "Prognosis",
+     "Prevention"
+    ],
+    "a": 0,
+    "r": "**Diagnosis** asks \"How accurate are the tests?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "",
+     "Abnormality asks \"Is the patient sick or well?\"",
+     "Prognosis asks \"What are the consequences of having a disease?\"",
+     "Prevention asks \"Does early detection improve the disease?\""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"How does the treatment change the course of disease?\"",
+    "lvl": 1,
+    "opts": [
+     "Prognosis",
+     "Treatment",
+     "Prevention",
+     "Frequency"
+    ],
+    "a": 1,
+    "r": "**Treatment** asks \"How does the treatment change the course of disease?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "Prognosis asks \"What are the consequences of having a disease?\"",
+     "",
+     "Prevention asks \"Does early detection improve the disease?\"",
+     "Frequency asks \"How often does the disease occur?\""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"Does early detection improve the disease?\"",
+    "lvl": 1,
+    "opts": [
+     "Treatment",
+     "Frequency",
+     "Prevention",
+     "Risk"
+    ],
+    "a": 2,
+    "r": "**Prevention** asks \"Does early detection improve the disease?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "Treatment asks \"How does the treatment change the course of disease?\"",
+     "Frequency asks \"How often does the disease occur?\"",
+     "",
+     "Risk asks \"What factors are associated with increased risk?\""
+    ]
+   },
+   {
+    "q": "Issue of clinical epidemiology that asks \"What are the origins of the disease?\"",
+    "lvl": 1,
+    "opts": [
+     "Frequency",
+     "Risk",
+     "Diagnosis",
+     "Cause"
+    ],
+    "a": 3,
+    "r": "**Cause** asks \"What are the origins of the disease?\" **Exam pattern:** series across the eight concerns; each wrong option is another row of the same table, so recall all eight questions. (Sec. VII)",
+    "w": [
+     "Frequency asks \"How often does the disease occur?\"",
+     "Risk asks \"What factors are associated with increased risk?\"",
+     "Diagnosis asks \"How accurate are the tests?\"",
+     ""
+    ]
+   }
+  ]
+ }
+],
   match: [
     {id:"m1.1-match1", title:"Founder and contribution", left:"Founder", right:"Contribution", pairs:[
       ["John R. Paul","Yale Poliomyelitis Study Unit, 1931"],
@@ -4452,11 +6108,6 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 
 if (window.__dcApplyPatches) window.__dcApplyPatches();
 
-</script>
-<script data-reviewer-why="ce20-m1.1">window.QUIZ_WHY = window.QUIZ_WHY || {};
-window.QUIZ_WHY["CE20|m1.1|cases"] = [["Public health epidemiology targets populations.", "", "Pathophysiology alone does not weigh outcomes.", "Administration does not supply this evidence."], ["", "External validity concerns applying a study's results elsewhere.", "Old paradigm reasoning relies on mechanism, not group data.", "De-intensification is stopping care."], ["Internal validity is fine here.", "Analysis bias is not the issue.", "", "Precision is repeatability."], ["Random variation scatters both ways.", "", "Generalizability is external validity.", "Prevalence is unrelated."], ["", "External validity applies to other groups.", "Precision alone is not the issue.", "Agreement alone is not the issue."], ["Prognosis is consequences.", "Frequency is how often.", "Cause is origins.", ""], ["", "Abnormality is sick or well.", "Treatment is changing the course.", "Prognosis is consequences."], ["Disease and discomfort do not fit.", "", "Death and disease do not fit.", "Discomfort is symptoms, not upset with care."], ["The new paradigm uses evidence.", "Evidence-based practice uses trials.", "", "Critical appraisal uses trials."], ["The evidence did not change.", "Expertise did not change the plan.", "Cost was not the issue.", ""], ["", "Screening adds care.", "Referral is not tapering.", "Watchful waiting is not tapering."], ["Searching comes before reading.", "", "Diagnostic expertise is a different skill.", "Health economics is a different field."], ["One patient is clinical epidemiology.", "Critical appraisal is one trial.", "", "Prognosis is one patient."], ["Internal validity is fine.", "External validity is fine.", "The evidence is fine.", ""], ["", "Bayes and specificity belong to diagnosis.", "Incidence and prevalence belong to frequency.", "Precision and agreement belong to validity."], ["EBM came after critical appraisal.", "Scientific medicine and RCTs are not this order.", "", "EBM came after clinical epidemiology, not before."]];
-window.QUIZ_WHY["CE20|m1.1|exam"] = [["Feinstein came later and wrote Clinical Judgement.", "", "Sackett founded McMaster's department in 1967.", "Fletcher is the course-book author."], ["Clinical Judgement was 1967.", "Clinical Epidemiology is the Fletcher book title.", "", "Effectiveness and Efficiency was Cochrane's book."], ["Case series are weak evidence.", "Cross-sectional surveys do not test effectiveness.", "Expert consensus is not the design he advocated.", ""], ["", "Meta-analysis is a later method.", "Scientific medicine is an older term.", "Clinical judgement is Feinstein's term."], ["Sackett introduced critical appraisal and the first department.", "Cochrane advocated RCTs.", "", "John Paul founded the Yale unit."], ["Yale had Paul's polio unit.", "", "Harvard is not the site.", "Oxford is a later EBM center."], ["", "Feinstein did not edit Annals.", "Guyatt introduced EBM.", "Sackett founded McMaster's department."], ["The Yale unit came from Paul.", "The CMAJ series came from Sackett.", "Scientific medicine is not Cochrane's legacy.", ""], ["1992 is when the MS program opened.", "", "1967 is McMaster.", "2014 is AUF."], ["CHED does require it.", "Textbooks exist.", "", "It is not only offered in Manila."], ["Whole-population spread is public health epidemiology.", "", "Hospital record statistics is too narrow.", "Lab mechanisms are basic science."], ["Biostatistics is listed.", "Health Economics is listed.", "Health Social Science is listed.", ""], ["", "It is not limited to infections.", "It uses statistics.", "Bedside care for one patient is clinical epidemiology."], ["Variation in prognosis is descriptive work.", "", "Normal ranges are descriptive.", "Costs are health economics."], ["Biological theory alone is the old paradigm.", "Senior opinion is the old paradigm.", "", "Patient demand alone is not evidence."], ["Accuracy is validity.", "Inter-observer agreement is reliability, not the definition given.", "Confounding is a bias.", ""], ["", "Disease is abnormal signs and labs.", "Disability is impaired activity.", "Dissatisfaction is emotional reaction to care."], ["Discomfort is symptoms.", "", "Disease is abnormal findings.", "Death is a separate D."], ["Random error is chance.", "", "Observer disagreement is precision or reliability.", "Loss to follow-up is one source of bias, not its definition."], ["Similarity to others is external validity.", "Population size is not the determinant.", "", "Publication speed is irrelevant."], ["Frequency asks how often.", "Risk asks about associated factors.", "Diagnosis asks about test accuracy.", ""], ["", "Cause asks about origins.", "Treatment asks about changing the course.", "Prevention asks about early detection."], ["It is not unnecessary.", "It is not sufficient alone.", "", "Statistics do not replace it."], ["Rules of evidence are the new paradigm.", "", "Critical appraisal is the new paradigm.", "Literature-guided practice is the new paradigm."], ["Best evidence is a component.", "Clinical expertise is a component.", "Patient values are a component.", ""], ["", "Adding drugs is intensification.", "Early referral is not de-intensification.", "More screening is intensification."]];
-window.QUIZ_WHY["CE20|m1.1|prof"] = [["Public health epidemiology targets populations.", "", "Health economics weighs costs.", "Biostatistics is a tool, not the field."], ["Chance is excluded by random large sampling.", "The sample is large.", "", "Prevalence does not cause systematic error."], ["", "Sackett introduced critical appraisal.", "Fletcher was at another institution.", "Feinstein was at Yale."], ["John Paul was not an author of our book.", "Guyatt did not write our book.", "Sackett did not write our book.", ""], ["Feinstein did not serve in POW camps.", "", "Paul did not.", "Sackett did not."], ["", "Enlarging the sample does not fix generalizability.", "Re-analysis does not change participants.", "Repeating measurements does not change participants."], ["External validity is about generalizing.", "Precision is repeatability.", "", "Prevalence is unrelated."], ["Adding a drug worsens polypharmacy.", "", "More screening is unrelated.", "Repeating tests does not help."], ["More trials will not change acceptance.", "Higher dose does not fix refusal.", "A second trial does not fix refusal.", ""], ["Experience is still needed.", "Studies do not replace examination.", "", "Guidelines are not always correct."], ["", "Instinct alone is not enough.", "Mechanism alone is not enough.", "Class effects are not assumed."], ["Prognosis uses survival analysis.", "Treatment uses trials.", "Validity concerns study accuracy.", ""], ["", "Treatment changes the course.", "Prognosis is consequences.", "Frequency is how often."], ["Risk is associated factors.", "", "Cause is origins.", "Abnormality is sick or well."], ["Treatment is changing the course.", "Prognosis is consequences.", "", "Risk is associated factors."], ["Diagnosis is test accuracy.", "Prevention is early detection.", "Abnormality is sick or well.", ""], ["", "Disease is findings.", "Disability is impaired activity.", "Discomfort is symptoms."], ["Discomfort is symptoms.", "", "Dissatisfaction is with care.", "Disability is impaired activity."], ["Validity is poor (off target).", "Validity is poor.", "", "Precision is good."], ["Confounding is a third-variable problem.", "", "Low specificity is a diagnostic issue.", "Precision is repeatability."], ["Searching finds evidence.", "Health economics is costs.", "", "Watchful waiting is a decision type."], ["", "Critical appraisal judges trials.", "Diagnostic expertise is a different skill.", "Searching finds evidence."], ["Vaccination is a different decision.", "Referral is a different decision.", "Watchful waiting is a different decision.", ""], ["", "Adding a drug worsens burden.", "Ignoring side effects is unsafe.", "Stopping all treatment is excessive."], ["Screening is unrelated.", "", "Watchful waiting does not address cost.", "Vaccination is unrelated."], ["It is still needed.", "It does not replace evidence.", "", "It applies to all physicians."], ["", "1992 is UP's MS program.", "1984 is UP Manila's unit.", "2022 is too late."], ["UST is not the source.", "AUF is a recent unit.", "", "CIM is not the source."], ["EBM is not fully applied without expertise.", "Patient values are present.", "Outcome is affected.", ""], ["Pathophysiology alone is the old paradigm.", "", "Senior opinion alone is the old paradigm.", "Counting admissions is not EBM."]];
 </script>
 <script data-reviewer-file="ce20-m1.2.js">
 /* CE20 · Module 1.2 · Building Clinical Question "PICO Model" · Dr. Evelyn B. Yumiaco · Nov 24, 2026 */
@@ -4663,121 +6314,913 @@ window.QUIZ_WHY["CE20|m1.1|prof"] = [["Public health epidemiology targets popula
     "Doc's vs students' statin answer → weight loss as I and statin as C vs statin as I and lifestyle as C"
   ],
   quiz: [
-    {key:"exam", label:"Recall and Understanding", items:[
-      {q:"What is the first step in practicing evidence-based medicine effectively?", lvl:1,
-       opts:["Search for the evidence","Ask an answerable question","Appraise the evidence found","Make a clinical decision"], a:1,
-       r:"The first step is to ask an answerable question, a well built clinical question. Searching, appraising and deciding all depend on it. (Sec. I)"},
-      {q:"Among the steps on evidence-based medicine, judging the evidence is based on its:", lvl:1,
-       opts:["Cost","Sample size","Publication year","Validity"], a:3,
-       r:"Step 3 is judging the evidence **based on validity**. The other options are not named by the trans. (Sec. I)"},
-      {q:"In which step of practicing EBM is the article checked to make sure it can be used and is not biased?", lvl:1,
-       opts:["Appraise the evidence","Search the evidence","Integrate","Ask a question"], a:0,
-       r:"Appraising uses the appropriate tool to determine validity and make sure the article is not biased. Searching only finds the article. (Sec. I)"},
-      {q:"In the integration step, the critical appraisal result is combined with:", lvl:1,
-       opts:["The journal impact factor and article age","The hospital drug formulary and its costs","Physician's expertise and patient's values","The opinions of the study's own authors"], a:2,
-       r:"Integration combines the appraisal with the **physician's expertise** and the **patient's values and expectations**. (Sec. I)"},
-      {q:"What does the letter P stand for in the PICO model?", lvl:1,
-       opts:["Patient, population or problem","Prevention, prophylaxis or protection","Prognosis, progression or prediction","Placebo, protocol or procedure"], a:0,
-       r:"**P** is the patient, population or problem: who the patients are and what the health concern is. (Sec. II)"},
-      {q:"Which question belongs to the O of PICO?", lvl:1,
-       opts:["Who are the patients of interest here?","What is the main alternative treatment?","What is the desired outcome to evaluate?","What main intervention is being considered?"], a:2,
-       r:"**O** asks for the desired outcome. Patients are P, the alternative is C, the intervention is I. (Sec. II)"},
-      {q:"In a drug question, which option is usually placed as the comparison?", lvl:1,
-       opts:["The newest treatment available","Usual treatment or placebo","A new surgical technique","A newly developed diagnostic test"], a:1,
-       r:"The comparison is usually the **usual treatment or placebo**; the new treatment is the intervention. (Sec. II)"},
-      {q:"Which patient characteristics does the trans say may be relevant in defining P?", lvl:1,
-       opts:["Income, religion or occupation","Diet, height or blood type","Education, residence or family size","Sex, age or race"], a:3,
-       r:"Sometimes the **sex, age or race** of a patient might be relevant to diagnosis or treatment. (Sec. II)"},
-      {q:"Which type of question deals with the identification of causes or risk factors for disease?", lvl:1,
-       opts:["Harm / etiology","Prognosis","Therapy / treatment","Diagnosis"], a:0,
-       r:"**Harm / etiology** identifies causes or risk factors for disease. (Sec. III)"},
-      {q:"Estimation of a patient's likely clinical course over time is which type of question?", lvl:1,
-       opts:["Diagnosis","Therapy","Prognosis","Etiology"], a:2,
-       r:"**Prognosis** estimates the likely clinical course and anticipates complications. (Sec. III)"},
-      {q:"Why is the PICO model used to build the clinical question?", lvl:2,
-       opts:["It removes the need to appraise any studies","It helps develop efficiency in finding information","It replaces the patient's values in the decision","It decides the drug dose to give the patient"], a:1,
-       r:"Using PICO helps develop **efficiency** in finding the right information. Appraisal and patient values are still separate steps. (Sec. V)"},
-      {q:"Why does knowing the type of clinical question matter?", lvl:2,
-       opts:["It sets the sample size of the study","It decides which journal is best to cite","It shows the best study design for evidence","It fixes which statistical test is to be used"], a:2,
-       r:"Knowing the **type** is beneficial in determining the **best study design** to provide evidence. (Sec. V)"},
-      {q:"Why must the clinical question be structured?", lvl:2,
-       opts:["To enable an effective search","To shorten the patient consent form","To satisfy the hospital ethics board","To lower the cost of the test"], a:0,
-       r:"The question must be structured to **enable an effective search**; its terms become search keywords. (Sec. IV)"},
-      {q:"A question asks whether a test is accurate, precise, acceptable and safe. What type is it?", lvl:2,
-       opts:["Therapy","Prognosis","Harm","Diagnosis"], a:3,
-       r:"**Diagnosis** questions weigh a test's precision, accuracy, acceptability, expense and safety. (Sec. III)"},
-      {q:"Which pair best illustrates management strategies compared under I?", lvl:2,
-       opts:["Metformin vs sulfonylurea","Age vs sex","Mortality vs morbidity","Sensitivity vs specificity"], a:0,
-       r:"The trans gives **metformin vs sulfonylurea** as an example of specific drugs for treatment under I. (Sec. II)"},
-      {q:"Which outcome aim is listed among what O may determine?", lvl:2,
-       opts:["Length and cost of the hospital stay","Efficacy, accuracy, validity or safety","Number and ranking of the study authors","Source and amount of the trial funding"], a:1,
-       r:"O may be to determine **efficacy, accuracy, validity, or safety**. (Sec. II)"}
-    ]},
-    {key:"cases", label:"Case-based", items:[
-      {q:"A 60-year-old man with knee arthritis is hesitant about oral NSAIDs and asks to try topical capsaicin first. What is the I?", lvl:3,
-       opts:["Oral NSAID medication","Knee osteoarthritis","Topical capsaicin","Pain relief in adults"], a:2,
-       r:"The option he wants to try, **topical capsaicin**, is I. Oral NSAID is C, knee osteoarthritis is P, pain relief is O. (Sec. IV)"},
-      {q:"In the same knee arthritis scenario, what type of question is asked?", lvl:3,
-       opts:["Diagnosis","Therapy","Prognosis","Etiology"], a:1,
-       r:"Two treatments are compared for pain relief, so it is a **therapy** question. (Sec. IV)"},
-      {q:"A 20-year-old with 4 weeks of cough, fever and weight loss is seen where only chest x-ray is available, not sputum culture. What is the C?", lvl:3,
-       opts:["Sputum culture","Chest x-ray","Accuracy of TB","Patients with TB"], a:0,
-       r:"**Sputum culture** is the comparison; CXR is the intervention whose accuracy is being judged. (Sec. IV)"},
-      {q:"In the TB scenario, which outcome is evaluated?", lvl:3,
-       opts:["Pain relief","Prevention","Effectiveness","Accuracy"], a:3,
-       r:"The O is **accuracy** of TB diagnosis by CXR compared to sputum culture. (Sec. IV)"},
-      {q:"A woman with dysuria and frequency is seen on a low-resource medical mission. The question is how accurate clinical history is compared to urinalysis. What type is it?", lvl:3,
-       opts:["Therapy","Prognosis","Diagnosis","Harm / etiology"], a:2,
-       r:"Clinical history is judged as a diagnostic tool against urinalysis, so it is **diagnosis**. (Sec. IV)"},
-      {q:"In the dysuria scenario, what is the outcome?", lvl:3,
-       opts:["To establish the diagnosis of UTI","To relieve the dysuria the fastest","To prevent recurrence of the UTI","To reduce overall antibiotic cost"], a:0,
-       r:"The O is to establish the diagnosis of urinary tract infection. (Sec. IV)"},
-      {q:"A 50-year-old with high LDL is hesitant about statins because of cost and adverse effects and wants lifestyle change first. Following Doc's answer, what is the I?", lvl:3,
-       opts:["Statin therapy","High cholesterol","Prevention","Weight loss"], a:3,
-       r:"Doc set **weight loss** as I and statin as C. The students reversed them. (Sec. IV)"},
-      {q:"Following Doc's answer in the high LDL scenario, what type of question is it?", lvl:3,
-       opts:["Prognosis","Therapy","Diagnosis","Etiology"], a:1,
-       r:"Doc's answer: type of question is **therapy**, weight loss vs statin in prevention. (Sec. IV)"},
-      {q:"A clinician wants to know which complications a newly diagnosed patient is likely to develop over the next years. Which type of question and what does it guide?", lvl:4,
-       opts:["Prognosis, guiding the study design to search","Diagnosis, guiding which test to order first","Therapy, guiding which drug to start first","Etiology, guiding which exposure to avoid"], a:0,
-       r:"Likely clinical course and complications is **prognosis**, and knowing the type points to the **best study design** for the evidence. (Sec. III, V)"},
-      {q:"A doctor asks whether a new surgical technique gives better outcomes than the standard one. How are I and C set?", lvl:4,
-       opts:["Both of the techniques are I","Standard technique is I, new is C","New technique is I, standard is C","Standard technique is P, new is O"], a:2,
-       r:"The **new technique** is I and the **old technique** is C. (Sec. II)"},
-      {q:"On a mission, a patient with a history of UTI has dysuria and no urinalysis is available. Per Doc, what is acceptable and what must be done?", lvl:4,
-       opts:["Refer without treatment, then repeat history","Wait for the urinalysis results, then treat","Treat only after urine culture, then crosscheck","Empiric antimicrobials, but crosscheck guidelines"], a:3,
-       r:"With accurate history, the local guideline allows empiric management of antimicrobials even without urinalysis, but guidelines must be crosschecked to prevent medical errors. (Sec. IV)"},
-      {q:"After a valid article is found, a physician combines it with her expertise and the patient's preferences before choosing a vaccine. Which step is this, and what follows?", lvl:4,
-       opts:["Appraise, then search again","Integrate, then make a decision","Search, then appraise it","Ask, then integrate the data"], a:1,
-       r:"Combining the appraisal with the physician's expertise and the patient's values is integration; the next step is the decision. (Sec. I)"}
-    ]},
-    {key:"prof", label:"Professor-style (Unit Test pattern)", items:[
-      {q:"A 45-year-old diabetic asks if a new oral drug controls sugar better than metformin. The resident writes: P adults with diabetes, I metformin, C new drug. What is wrong?", lvl:3,
-       opts:["P should be the new drug","I and C are reversed","O should be metformin","Nothing is wrong with it"], a:1,
-       r:"Pattern: new vs usual. The **new drug** is I and the usual treatment is C, so I and C are reversed. (Sec. II)"},
-      {q:"A clinic has only a rapid test; the standard test is unavailable. The question asks how accurate the rapid test is. Which element is the standard test?", lvl:3,
-       opts:["Outcome","Population","Comparison","Intervention"], a:2,
-       r:"Pattern: available vs unavailable test. As with CXR vs sputum culture, the unavailable usual test is the **comparison**. (Sec. IV)"},
-      {q:"A question asks whether smoking in pregnant women raises the risk of low birth weight. What type is it?", lvl:3,
-       opts:["Therapy","Diagnosis","Prognosis","Harm / etiology"], a:3,
-       r:"Pattern: type from the I. Smoking is an exposure and a risk factor, so it is **harm / etiology**. Pregnant women are a P example in the trans. (Sec. II, III)"},
-      {q:"A patient refuses a drug because of adverse effects and asks for another option first. In Doc's framing, the option the patient asks for is:", lvl:3,
-       opts:["The intervention","The comparison","The outcome","The population"], a:0,
-       r:"Pattern: patient's preference. In both the capsaicin and weight loss cases, the option the patient asks for is the **intervention** and the drug offered is C. (Sec. IV)"},
-      {q:"A question reads: among asthmatic children, is a new inhaler compared to placebo effective in reducing the number of attacks? The phrase \"reducing the number of attacks\" is:", lvl:3,
-       opts:["P","I","C","O"], a:3,
-       r:"Pattern: phrase to element. Reducing attacks is what you are trying to accomplish, the **outcome**. Placebo is C. (Sec. II)"},
-      {q:"A student frames a question with P, I, C and O but cannot decide which study design to search for. What did the student skip?", lvl:4,
-       opts:["Setting the study's sample size","Identifying the type of question","Appraising the article found","Writing the patient consent form"], a:1,
-       r:"Pattern: missing step. Knowing the **type of question** determines the best study design. (Sec. III, V)"},
-      {q:"An article on a new test is found, but no tool was used to check its validity before it was applied to the patient. Which step was skipped?", lvl:4,
-       opts:["Ask","Search","Appraise","Decide"], a:2,
-       r:"Pattern: missing step. Appraising uses the appropriate tool to determine validity and rule out bias. (Sec. I)"},
-      {q:"Doc's high LDL answer gives the outcome as \"in prevention\" while students wrote \"effectiveness\". Both used therapy. Which element did the students and Doc set in opposite ways?", lvl:4,
-       opts:["Type of question","Population","I and C","Setting of care"], a:2,
-       r:"Pattern: Doc vs students. Students put statin as I and lifestyle as C; Doc set weight loss as I and statin as C. (Sec. IV)"}
-    ]}
-  ],
+ {
+  "key": "exam",
+  "label": "Recall and Understanding",
+  "items": [
+   {
+    "q": "What is the first step in practicing evidence-based medicine effectively?",
+    "lvl": 1,
+    "opts": [
+     "Search for the evidence",
+     "Ask an answerable question",
+     "Appraise the evidence found",
+     "Make a clinical decision"
+    ],
+    "a": 1,
+    "r": "The first step is to ask an answerable question, a well built clinical question. Searching, appraising and deciding all depend on it. (Sec. I)",
+    "w": [
+     "Searching comes second, after the question is set.",
+     "",
+     "Appraising comes after searching.",
+     "The decision comes last."
+    ]
+   },
+   {
+    "q": "Among the steps on evidence-based medicine, judging the evidence is based on its:",
+    "lvl": 1,
+    "opts": [
+     "Cost",
+     "Sample size",
+     "Publication year",
+     "Validity"
+    ],
+    "a": 3,
+    "r": "Step 3 is judging the evidence **based on validity**. The other options are not named by the trans. (Sec. I)",
+    "w": [
+     "Cost is not the basis for judging evidence.",
+     "Sample size is part of validity but not the basis named.",
+     "Publication year is not the basis.",
+     ""
+    ]
+   },
+   {
+    "q": "In which step of practicing EBM is the article checked to make sure it can be used and is not biased?",
+    "lvl": 1,
+    "opts": [
+     "Appraise the evidence",
+     "Search the evidence",
+     "Integrate",
+     "Ask a question"
+    ],
+    "a": 0,
+    "r": "Appraising uses the appropriate tool to determine validity and make sure the article is not biased. Searching only finds the article. (Sec. I)",
+    "w": [
+     "",
+     "Searching finds the article, not its bias.",
+     "Integration combines appraisal with expertise and values.",
+     "Asking sets the question."
+    ]
+   },
+   {
+    "q": "In the integration step, the critical appraisal result is combined with:",
+    "lvl": 1,
+    "opts": [
+     "The journal impact factor and article age",
+     "The hospital drug formulary and its costs",
+     "Physician's expertise and patient's values",
+     "The opinions of the study's own authors"
+    ],
+    "a": 2,
+    "r": "Integration combines the appraisal with the **physician's expertise** and the **patient's values and expectations**. (Sec. I)",
+    "w": [
+     "Impact factor and age are not integrated.",
+     "The formulary is not part of integration.",
+     "",
+     "Study authors' opinions are not integrated."
+    ]
+   },
+   {
+    "q": "What does the letter P stand for in the PICO model?",
+    "lvl": 1,
+    "opts": [
+     "Patient, population or problem",
+     "Prevention, prophylaxis or protection",
+     "Prognosis, progression or prediction",
+     "Placebo, protocol or procedure"
+    ],
+    "a": 0,
+    "r": "**P** is the patient, population or problem: who the patients are and what the health concern is. (Sec. II)",
+    "w": [
+     "",
+     "Prevention terms are not P.",
+     "Prognosis terms are not P.",
+     "Placebo and protocol are not P."
+    ]
+   },
+   {
+    "q": "Which question belongs to the O of PICO?",
+    "lvl": 1,
+    "opts": [
+     "Who are the patients of interest here?",
+     "What is the main alternative treatment?",
+     "What is the desired outcome to evaluate?",
+     "What main intervention is being considered?"
+    ],
+    "a": 2,
+    "r": "**O** asks for the desired outcome. Patients are P, the alternative is C, the intervention is I. (Sec. II)",
+    "w": [
+     "Who the patients are is P.",
+     "The alternative is C.",
+     "",
+     "The main intervention is I."
+    ]
+   },
+   {
+    "q": "In a drug question, which option is usually placed as the comparison?",
+    "lvl": 1,
+    "opts": [
+     "The newest treatment available",
+     "Usual treatment or placebo",
+     "A new surgical technique",
+     "A newly developed diagnostic test"
+    ],
+    "a": 1,
+    "r": "The comparison is usually the **usual treatment or placebo**; the new treatment is the intervention. (Sec. II)",
+    "w": [
+     "The newest treatment is usually I.",
+     "",
+     "A new surgical technique is usually I.",
+     "A new test is usually I."
+    ]
+   },
+   {
+    "q": "Which patient characteristics does the trans say may be relevant in defining P?",
+    "lvl": 1,
+    "opts": [
+     "Income, religion or occupation",
+     "Diet, height or blood type",
+     "Education, residence or family size",
+     "Sex, age or race"
+    ],
+    "a": 3,
+    "r": "Sometimes the **sex, age or race** of a patient might be relevant to diagnosis or treatment. (Sec. II)",
+    "w": [
+     "Income, religion or occupation are not the listed traits.",
+     "Diet, height or blood type are not listed.",
+     "Education and residence are not listed.",
+     ""
+    ]
+   },
+   {
+    "q": "Which type of question deals with the identification of causes or risk factors for disease?",
+    "lvl": 1,
+    "opts": [
+     "Harm / etiology",
+     "Prognosis",
+     "Therapy / treatment",
+     "Diagnosis"
+    ],
+    "a": 0,
+    "r": "**Harm / etiology** identifies causes or risk factors for disease. (Sec. III)",
+    "w": [
+     "",
+     "Prognosis is the clinical course.",
+     "Therapy is treatment effect.",
+     "Diagnosis is test accuracy."
+    ]
+   },
+   {
+    "q": "Estimation of a patient's likely clinical course over time is which type of question?",
+    "lvl": 1,
+    "opts": [
+     "Diagnosis",
+     "Therapy",
+     "Prognosis",
+     "Etiology"
+    ],
+    "a": 2,
+    "r": "**Prognosis** estimates the likely clinical course and anticipates complications. (Sec. III)",
+    "w": [
+     "Diagnosis is test accuracy.",
+     "Therapy is treatment effect.",
+     "",
+     "Etiology is causes."
+    ]
+   },
+   {
+    "q": "Why is the PICO model used to build the clinical question?",
+    "lvl": 2,
+    "opts": [
+     "It removes the need to appraise any studies",
+     "It helps develop efficiency in finding information",
+     "It replaces the patient's values in the decision",
+     "It decides the drug dose to give the patient"
+    ],
+    "a": 1,
+    "r": "Using PICO helps develop **efficiency** in finding the right information. Appraisal and patient values are still separate steps. (Sec. V)",
+    "w": [
+     "PICO does not remove appraisal.",
+     "",
+     "PICO does not replace patient values.",
+     "PICO does not set the dose."
+    ]
+   },
+   {
+    "q": "Why does knowing the type of clinical question matter?",
+    "lvl": 2,
+    "opts": [
+     "It sets the sample size of the study",
+     "It decides which journal is best to cite",
+     "It shows the best study design for evidence",
+     "It fixes which statistical test is to be used"
+    ],
+    "a": 2,
+    "r": "Knowing the **type** is beneficial in determining the **best study design** to provide evidence. (Sec. V)",
+    "w": [
+     "Type does not set sample size.",
+     "Type does not pick the journal.",
+     "",
+     "Type does not fix the statistical test."
+    ]
+   },
+   {
+    "q": "Why must the clinical question be structured?",
+    "lvl": 2,
+    "opts": [
+     "To enable an effective search",
+     "To shorten the patient consent form",
+     "To satisfy the hospital ethics board",
+     "To lower the cost of the test"
+    ],
+    "a": 0,
+    "r": "The question must be structured to **enable an effective search**; its terms become search keywords. (Sec. IV)",
+    "w": [
+     "",
+     "Consent forms are unrelated.",
+     "Ethics boards are unrelated.",
+     "Test cost is unrelated."
+    ]
+   },
+   {
+    "q": "A question asks whether a test is accurate, precise, acceptable and safe. What type is it?",
+    "lvl": 2,
+    "opts": [
+     "Therapy",
+     "Prognosis",
+     "Harm",
+     "Diagnosis"
+    ],
+    "a": 3,
+    "r": "**Diagnosis** questions weigh a test's precision, accuracy, acceptability, expense and safety. (Sec. III)",
+    "w": [
+     "Therapy asks about treatment effect.",
+     "Prognosis asks about the course.",
+     "Harm asks about causes.",
+     ""
+    ]
+   },
+   {
+    "q": "Which pair best illustrates management strategies compared under I?",
+    "lvl": 2,
+    "opts": [
+     "Metformin vs sulfonylurea",
+     "Age vs sex",
+     "Mortality vs morbidity",
+     "Sensitivity vs specificity"
+    ],
+    "a": 0,
+    "r": "The trans gives **metformin vs sulfonylurea** as an example of specific drugs for treatment under I. (Sec. II)",
+    "w": [
+     "",
+     "Age vs sex are patient traits.",
+     "Mortality vs morbidity are outcomes.",
+     "Sensitivity vs specificity are test properties."
+    ]
+   },
+   {
+    "q": "Which outcome aim is listed among what O may determine?",
+    "lvl": 2,
+    "opts": [
+     "Length and cost of the hospital stay",
+     "Efficacy, accuracy, validity or safety",
+     "Number and ranking of the study authors",
+     "Source and amount of the trial funding"
+    ],
+    "a": 1,
+    "r": "O may be to determine **efficacy, accuracy, validity, or safety**. (Sec. II)",
+    "w": [
+     "Hospital stay is not the listed aim.",
+     "",
+     "Authors are irrelevant.",
+     "Funding is irrelevant."
+    ]
+   }
+  ]
+ },
+ {
+  "key": "cases",
+  "label": "Case-based",
+  "items": [
+   {
+    "q": "A 60-year-old man with knee arthritis is hesitant about oral NSAIDs and asks to try topical capsaicin first. What is the I?",
+    "lvl": 3,
+    "opts": [
+     "Oral NSAID medication",
+     "Knee osteoarthritis",
+     "Topical capsaicin",
+     "Pain relief in adults"
+    ],
+    "a": 2,
+    "r": "The option he wants to try, **topical capsaicin**, is I. Oral NSAID is C, knee osteoarthritis is P, pain relief is O. (Sec. IV)",
+    "w": [
+     "The oral NSAID is the comparison.",
+     "Knee osteoarthritis is the problem (P).",
+     "",
+     "Pain relief is the outcome."
+    ]
+   },
+   {
+    "q": "In the same knee arthritis scenario, what type of question is asked?",
+    "lvl": 3,
+    "opts": [
+     "Diagnosis",
+     "Therapy",
+     "Prognosis",
+     "Etiology"
+    ],
+    "a": 1,
+    "r": "Two treatments are compared for pain relief, so it is a **therapy** question. (Sec. IV)",
+    "w": [
+     "No test accuracy is asked.",
+     "",
+     "No clinical course is asked.",
+     "No cause is asked."
+    ]
+   },
+   {
+    "q": "A 20-year-old with 4 weeks of cough, fever and weight loss is seen where only chest x-ray is available, not sputum culture. What is the C?",
+    "lvl": 3,
+    "opts": [
+     "Sputum culture",
+     "Chest x-ray",
+     "Accuracy of TB",
+     "Patients with TB"
+    ],
+    "a": 0,
+    "r": "**Sputum culture** is the comparison; CXR is the intervention whose accuracy is being judged. (Sec. IV)",
+    "w": [
+     "",
+     "CXR is the intervention.",
+     "Accuracy is the outcome.",
+     "Patients with TB are the population."
+    ]
+   },
+   {
+    "q": "In the TB scenario, which outcome is evaluated?",
+    "lvl": 3,
+    "opts": [
+     "Pain relief",
+     "Prevention",
+     "Effectiveness",
+     "Accuracy"
+    ],
+    "a": 3,
+    "r": "The O is **accuracy** of TB diagnosis by CXR compared to sputum culture. (Sec. IV)",
+    "w": [
+     "Pain relief is not the aim.",
+     "Prevention is not the aim.",
+     "Effectiveness fits therapy.",
+     ""
+    ]
+   },
+   {
+    "q": "A woman with dysuria and frequency is seen on a low-resource medical mission. The question is how accurate clinical history is compared to urinalysis. What type is it?",
+    "lvl": 3,
+    "opts": [
+     "Therapy",
+     "Prognosis",
+     "Diagnosis",
+     "Harm / etiology"
+    ],
+    "a": 2,
+    "r": "Clinical history is judged as a diagnostic tool against urinalysis, so it is **diagnosis**. (Sec. IV)",
+    "w": [
+     "Therapy compares treatments.",
+     "Prognosis is the course.",
+     "",
+     "Harm is causes."
+    ]
+   },
+   {
+    "q": "In the dysuria scenario, what is the outcome?",
+    "lvl": 3,
+    "opts": [
+     "To establish the diagnosis of UTI",
+     "To relieve the dysuria the fastest",
+     "To prevent recurrence of the UTI",
+     "To reduce overall antibiotic cost"
+    ],
+    "a": 0,
+    "r": "The O is to establish the diagnosis of urinary tract infection. (Sec. IV)",
+    "w": [
+     "",
+     "Dysuria relief is a therapy outcome.",
+     "Recurrence prevention is a different question.",
+     "Cost is not the outcome."
+    ]
+   },
+   {
+    "q": "A 50-year-old with high LDL is hesitant about statins because of cost and adverse effects and wants lifestyle change first. Following Doc's answer, what is the I?",
+    "lvl": 3,
+    "opts": [
+     "Statin therapy",
+     "High cholesterol",
+     "Prevention",
+     "Weight loss"
+    ],
+    "a": 3,
+    "r": "Doc set **weight loss** as I and statin as C. The students reversed them. (Sec. IV)",
+    "w": [
+     "Statin is C in Doc's answer.",
+     "High cholesterol is P.",
+     "Prevention is the outcome.",
+     ""
+    ]
+   },
+   {
+    "q": "Following Doc's answer in the high LDL scenario, what type of question is it?",
+    "lvl": 3,
+    "opts": [
+     "Prognosis",
+     "Therapy",
+     "Diagnosis",
+     "Etiology"
+    ],
+    "a": 1,
+    "r": "Doc's answer: type of question is **therapy**, weight loss vs statin in prevention. (Sec. IV)",
+    "w": [
+     "Prognosis is the course.",
+     "",
+     "Diagnosis is test accuracy.",
+     "Etiology is causes."
+    ]
+   },
+   {
+    "q": "A clinician wants to know which complications a newly diagnosed patient is likely to develop over the next years. Which type of question and what does it guide?",
+    "lvl": 4,
+    "opts": [
+     "Prognosis, guiding the study design to search",
+     "Diagnosis, guiding which test to order first",
+     "Therapy, guiding which drug to start first",
+     "Etiology, guiding which exposure to avoid"
+    ],
+    "a": 0,
+    "r": "Likely clinical course and complications is **prognosis**, and knowing the type points to the **best study design** for the evidence. (Sec. III, V)",
+    "w": [
+     "",
+     "Diagnosis would be test accuracy.",
+     "Therapy would be treatment choice.",
+     "Etiology would be exposure."
+    ]
+   },
+   {
+    "q": "A doctor asks whether a new surgical technique gives better outcomes than the standard one. How are I and C set?",
+    "lvl": 4,
+    "opts": [
+     "Both of the techniques are I",
+     "Standard technique is I, new is C",
+     "New technique is I, standard is C",
+     "Standard technique is P, new is O"
+    ],
+    "a": 2,
+    "r": "The **new technique** is I and the **old technique** is C. (Sec. II)",
+    "w": [
+     "Both cannot be I.",
+     "This reverses I and C.",
+     "",
+     "P and O are not techniques."
+    ]
+   },
+   {
+    "q": "On a mission, a patient with a history of UTI has dysuria and no urinalysis is available. Per Doc, what is acceptable and what must be done?",
+    "lvl": 4,
+    "opts": [
+     "Refer without treatment, then repeat history",
+     "Wait for the urinalysis results, then treat",
+     "Treat only after urine culture, then crosscheck",
+     "Empiric antimicrobials, but crosscheck guidelines"
+    ],
+    "a": 3,
+    "r": "With accurate history, the local guideline allows empiric management of antimicrobials even without urinalysis, but guidelines must be crosschecked to prevent medical errors. (Sec. IV)",
+    "w": [
+     "Referral without treatment is not what Doc said.",
+     "Waiting for urinalysis is not possible here.",
+     "Culture is not available.",
+     ""
+    ]
+   },
+   {
+    "q": "After a valid article is found, a physician combines it with her expertise and the patient's preferences before choosing a vaccine. Which step is this, and what follows?",
+    "lvl": 4,
+    "opts": [
+     "Appraise, then search again",
+     "Integrate, then make a decision",
+     "Search, then appraise it",
+     "Ask, then integrate the data"
+    ],
+    "a": 1,
+    "r": "Combining the appraisal with the physician's expertise and the patient's values is integration; the next step is the decision. (Sec. I)",
+    "w": [
+     "Appraisal is already done.",
+     "",
+     "Searching and appraisal are already done.",
+     "Asking is the first step."
+    ]
+   }
+  ]
+ },
+ {
+  "key": "prof",
+  "label": "Professor-style (Unit Test pattern)",
+  "items": [
+   {
+    "q": "A 45-year-old diabetic asks if a new oral drug controls sugar better than metformin. The resident writes: P adults with diabetes, I metformin, C new drug. What is wrong?",
+    "lvl": 3,
+    "opts": [
+     "P should be the new drug",
+     "I and C are reversed",
+     "O should be metformin",
+     "Nothing is wrong with it"
+    ],
+    "a": 1,
+    "r": "Pattern: new vs usual. The **new drug** is I and the usual treatment is C, so I and C are reversed. (Sec. II)",
+    "w": [
+     "P is the patient group, not a drug.",
+     "",
+     "Metformin is not the outcome.",
+     "I and C are reversed, so something is wrong."
+    ]
+   },
+   {
+    "q": "A clinic has only a rapid test; the standard test is unavailable. The question asks how accurate the rapid test is. Which element is the standard test?",
+    "lvl": 3,
+    "opts": [
+     "Outcome",
+     "Population",
+     "Comparison",
+     "Intervention"
+    ],
+    "a": 2,
+    "r": "Pattern: available vs unavailable test. As with CXR vs sputum culture, the unavailable usual test is the **comparison**. (Sec. IV)",
+    "w": [
+     "The outcome is accuracy.",
+     "The population is the patients.",
+     "",
+     "The rapid test is the intervention."
+    ]
+   },
+   {
+    "q": "A question asks whether smoking in pregnant women raises the risk of low birth weight. What type is it?",
+    "lvl": 3,
+    "opts": [
+     "Therapy",
+     "Diagnosis",
+     "Prognosis",
+     "Harm / etiology"
+    ],
+    "a": 3,
+    "r": "Pattern: type from the I. Smoking is an exposure and a risk factor, so it is **harm / etiology**. Pregnant women are a P example in the trans. (Sec. II, III)",
+    "w": [
+     "Therapy tests a treatment.",
+     "Diagnosis tests accuracy.",
+     "Prognosis is the course.",
+     ""
+    ]
+   },
+   {
+    "q": "A patient refuses a drug because of adverse effects and asks for another option first. In Doc's framing, the option the patient asks for is:",
+    "lvl": 3,
+    "opts": [
+     "The intervention",
+     "The comparison",
+     "The outcome",
+     "The population"
+    ],
+    "a": 0,
+    "r": "Pattern: patient's preference. In both the capsaicin and weight loss cases, the option the patient asks for is the **intervention** and the drug offered is C. (Sec. IV)",
+    "w": [
+     "",
+     "The drug refused is the comparison.",
+     "The outcome is the aim.",
+     "The population is the patients."
+    ]
+   },
+   {
+    "q": "A question reads: among asthmatic children, is a new inhaler compared to placebo effective in reducing the number of attacks? The phrase \"reducing the number of attacks\" is:",
+    "lvl": 3,
+    "opts": [
+     "P",
+     "I",
+     "C",
+     "O"
+    ],
+    "a": 3,
+    "r": "Pattern: phrase to element. Reducing attacks is what you are trying to accomplish, the **outcome**. Placebo is C. (Sec. II)",
+    "w": [
+     "P is asthmatic children.",
+     "I is the new inhaler.",
+     "C is placebo.",
+     ""
+    ]
+   },
+   {
+    "q": "A student frames a question with P, I, C and O but cannot decide which study design to search for. What did the student skip?",
+    "lvl": 4,
+    "opts": [
+     "Setting the study's sample size",
+     "Identifying the type of question",
+     "Appraising the article found",
+     "Writing the patient consent form"
+    ],
+    "a": 1,
+    "r": "Pattern: missing step. Knowing the **type of question** determines the best study design. (Sec. III, V)",
+    "w": [
+     "Sample size is not the missing step.",
+     "",
+     "Appraisal comes after searching.",
+     "Consent forms are unrelated."
+    ]
+   },
+   {
+    "q": "An article on a new test is found, but no tool was used to check its validity before it was applied to the patient. Which step was skipped?",
+    "lvl": 4,
+    "opts": [
+     "Ask",
+     "Search",
+     "Appraise",
+     "Decide"
+    ],
+    "a": 2,
+    "r": "Pattern: missing step. Appraising uses the appropriate tool to determine validity and rule out bias. (Sec. I)",
+    "w": [
+     "Asking was done.",
+     "Searching was done.",
+     "",
+     "Deciding came after."
+    ]
+   },
+   {
+    "q": "Doc's high LDL answer gives the outcome as \"in prevention\" while students wrote \"effectiveness\". Both used therapy. Which element did the students and Doc set in opposite ways?",
+    "lvl": 4,
+    "opts": [
+     "Type of question",
+     "Population",
+     "I and C",
+     "Setting of care"
+    ],
+    "a": 2,
+    "r": "Pattern: Doc vs students. Students put statin as I and lifestyle as C; Doc set weight loss as I and statin as C. (Sec. IV)",
+    "w": [
+     "Both used therapy.",
+     "Both used the same population.",
+     "",
+     "Setting was not the difference."
+    ]
+   }
+  ]
+ },
+ {
+  "key": "pattern",
+  "label": "Exam Pattern (Dr. Yumiaco)",
+  "items": [
+   {
+    "q": "Which of the following represents \"I\" in the PICO model:",
+    "lvl": 1,
+    "opts": [
+     "Investigation",
+     "Incidence",
+     "Intervention or exposure",
+     "Indication"
+    ],
+    "a": 2,
+    "r": "**I = intervention or exposure**: the therapeutic, diagnostic, preventive or other intervention of interest. **Exam pattern:** past Dr. Yumiaco stem (older batch prelims); look-alike I-words are the distractors. (Sec. II)",
+    "w": [
+     "Not a PICO element.",
+     "Incidence is a frequency measure, not PICO.",
+     "",
+     "Not a PICO element."
+    ]
+   },
+   {
+    "q": "In the medical mission UTI question, \"among adults with dysuria and frequency\" is the:",
+    "lvl": 2,
+    "opts": [
+     "Population",
+     "Intervention",
+     "Comparison",
+     "Outcome"
+    ],
+    "a": 0,
+    "r": "The **P** names who the patients are and their health concern. **Exam pattern:** series: the same scenario is asked once per PICO letter. (Sec. IV)",
+    "w": [
+     "",
+     "Clinical history is the I.",
+     "Urinalysis is the C.",
+     "Establishing the UTI diagnosis is the O."
+    ]
+   },
+   {
+    "q": "In the medical mission UTI question, \"how accurate is clinical history\" is the:",
+    "lvl": 2,
+    "opts": [
+     "Population",
+     "Comparison",
+     "Intervention",
+     "Outcome"
+    ],
+    "a": 2,
+    "r": "Clinical history is the option being judged, so it is the **I**. **Exam pattern:** series across PICO; name the type first (diagnosis) and the I follows. (Sec. IV)",
+    "w": [
+     "Adults with dysuria and frequency are the P.",
+     "Urinalysis is the C.",
+     "",
+     "Establishing the UTI diagnosis is the O."
+    ]
+   },
+   {
+    "q": "In the medical mission UTI question, \"compared to urinalysis\" is the:",
+    "lvl": 2,
+    "opts": [
+     "Outcome",
+     "Comparison",
+     "Population",
+     "Intervention"
+    ],
+    "a": 1,
+    "r": "Urinalysis is the usual, standard test, so it is the **C**. **Exam pattern:** series across PICO; the usual or old option is C. (Sec. IV)",
+    "w": [
+     "Establishing the UTI diagnosis is the O.",
+     "",
+     "Adults with dysuria are the P.",
+     "Clinical history is the I."
+    ]
+   },
+   {
+    "q": "In the medical mission UTI question, \"to establish the diagnosis of urinary tract infection\" is the:",
+    "lvl": 2,
+    "opts": [
+     "Intervention",
+     "Population",
+     "Comparison",
+     "Outcome"
+    ],
+    "a": 3,
+    "r": "The **O** is what you want to accomplish for the patient. **Exam pattern:** series across PICO. (Sec. IV)",
+    "w": [
+     "Clinical history is the I.",
+     "Adults with dysuria are the P.",
+     "Urinalysis is the C.",
+     ""
+    ]
+   },
+   {
+    "q": "In a diagnostic question, which is usually placed as the comparison?",
+    "lvl": 1,
+    "opts": [
+     "The new test",
+     "The old test",
+     "The patient's symptoms",
+     "The accuracy of the test"
+    ],
+    "a": 1,
+    "r": "Diagnostic row of the I vs C rule: **new test is I, old test is C**. **Exam pattern:** series (drug, diagnostic, surgical rows of one table). (Sec. II)",
+    "w": [
+     "The new test is the I.",
+     "",
+     "Symptoms belong to P.",
+     "Accuracy is the O."
+    ]
+   },
+   {
+    "q": "In a surgical question, which is usually placed as the intervention?",
+    "lvl": 1,
+    "opts": [
+     "The old technique",
+     "Placebo",
+     "The new technique",
+     "The usual treatment"
+    ],
+    "a": 2,
+    "r": "Surgical row: **new technique is I, old technique is C**. **Exam pattern:** series across the three rows. (Sec. II)",
+    "w": [
+     "The old technique is the C.",
+     "Placebo is a C in drug questions.",
+     "",
+     "Usual treatment is a C."
+    ]
+   },
+   {
+    "q": "Selection of treatments that do more good than harm and are worth the effort and cost is which type of question?",
+    "lvl": 1,
+    "opts": [
+     "Diagnosis",
+     "Prognosis",
+     "Harm / etiology",
+     "Therapy / treatment"
+    ],
+    "a": 3,
+    "r": "This is the trans definition of **therapy / treatment**. **Exam pattern:** series: one definition per question type; learn all four lines. (Sec. III)",
+    "w": [
+     "Diagnosis is about tests.",
+     "Prognosis is the clinical course over time.",
+     "Harm is causes or risk factors.",
+     ""
+    ]
+   },
+   {
+    "q": "Interpretation of tests considering precision, accuracy, acceptability, expense and safety is which type of question?",
+    "lvl": 1,
+    "opts": [
+     "Diagnosis",
+     "Therapy",
+     "Harm / etiology",
+     "Prognosis"
+    ],
+    "a": 0,
+    "r": "This is the trans definition of **diagnosis**. **Exam pattern:** series across the four types. (Sec. III)",
+    "w": [
+     "",
+     "Therapy is about treatments.",
+     "Harm is causes or risk factors.",
+     "Prognosis is the course over time."
+    ]
+   },
+   {
+    "q": "Anticipation of likely complications of a disease is which type of question?",
+    "lvl": 1,
+    "opts": [
+     "Therapy",
+     "Harm / etiology",
+     "Prognosis",
+     "Diagnosis"
+    ],
+    "a": 2,
+    "r": "**Prognosis** estimates the clinical course over time and anticipates complications. **Exam pattern:** series across the four types. (Sec. III)",
+    "w": [
+     "Therapy is about treatments.",
+     "Harm is causes or risk factors.",
+     "",
+     "Diagnosis is about tests."
+    ]
+   },
+   {
+    "q": "What is the third step needed to practice evidence-based medicine effectively?",
+    "lvl": 1,
+    "opts": [
+     "Search the evidence",
+     "Appraise the evidence",
+     "Integrate",
+     "Make a decision"
+    ],
+    "a": 1,
+    "r": "Ask, search, **appraise**, integrate, make a decision. **Exam pattern:** sequence item; write the five steps in order before reading the options. (Sec. I)",
+    "w": [
+     "Search is step 2.",
+     "",
+     "Integrate is step 4.",
+     "Deciding is step 5."
+    ]
+   },
+   {
+    "q": "Which is NOT among the steps on evidence-based medicine?",
+    "lvl": 1,
+    "opts": [
+     "Formulating answerable clinical questions",
+     "Judging the evidence based on validity",
+     "Publishing the results in a journal",
+     "Integrating the appraisal with expertise and patient values"
+    ],
+    "a": 2,
+    "r": "The four steps are formulate, find, judge validity, integrate. **Publishing** is not one. **Exam pattern:** negative stem; T or F each option. (Sec. I)",
+    "w": [
+     "A step on EBM.",
+     "A step on EBM.",
+     "",
+     "A step on EBM."
+    ]
+   },
+   {
+    "q": "A question about whether smoking raises the risk of stroke points to which type and what the type is useful for?",
+    "lvl": 3,
+    "opts": [
+     "Therapy, to choose the drug",
+     "Harm / etiology, to choose the best study design to search",
+     "Diagnosis, to choose the test",
+     "Prognosis, to choose the follow-up interval"
+    ],
+    "a": 1,
+    "r": "Risk factors make it **harm / etiology**, and knowing the type shows the **best study design** to search for. **Exam pattern:** two-step stem: name the type, then its downstream use. (Sec. III)",
+    "w": [
+     "No treatment is being compared.",
+     "",
+     "No test is being judged.",
+     "No clinical course is being estimated."
+    ]
+   }
+  ]
+ }
+],
   match: [
     {id:"m1.2-match1", title:"PICO element and what it asks", left:"Element", right:"Asks", pairs:[
       ["P","Who are the patients of interest and what is the health concern?"],
@@ -4834,11 +7277,6 @@ window.QUIZ_WHY["CE20|m1.1|prof"] = [["Public health epidemiology targets popula
 
 if (window.__dcApplyPatches) window.__dcApplyPatches();
 
-</script>
-<script data-reviewer-why="ce20-m1.2">window.QUIZ_WHY = window.QUIZ_WHY || {};
-window.QUIZ_WHY["CE20|m1.2|cases"] = [["The oral NSAID is the comparison.", "Knee osteoarthritis is the problem (P).", "", "Pain relief is the outcome."], ["No test accuracy is asked.", "", "No clinical course is asked.", "No cause is asked."], ["", "CXR is the intervention.", "Accuracy is the outcome.", "Patients with TB are the population."], ["Pain relief is not the aim.", "Prevention is not the aim.", "Effectiveness fits therapy.", ""], ["Therapy compares treatments.", "Prognosis is the course.", "", "Harm is causes."], ["", "Dysuria relief is a therapy outcome.", "Recurrence prevention is a different question.", "Cost is not the outcome."], ["Statin is C in Doc's answer.", "High cholesterol is P.", "Prevention is the outcome.", ""], ["Prognosis is the course.", "", "Diagnosis is test accuracy.", "Etiology is causes."], ["", "Diagnosis would be test accuracy.", "Therapy would be treatment choice.", "Etiology would be exposure."], ["Both cannot be I.", "This reverses I and C.", "", "P and O are not techniques."], ["Referral without treatment is not what Doc said.", "Waiting for urinalysis is not possible here.", "Culture is not available.", ""], ["Appraisal is already done.", "", "Searching and appraisal are already done.", "Asking is the first step."]];
-window.QUIZ_WHY["CE20|m1.2|exam"] = [["Searching comes second, after the question is set.", "", "Appraising comes after searching.", "The decision comes last."], ["Cost is not the basis for judging evidence.", "Sample size is part of validity but not the basis named.", "Publication year is not the basis.", ""], ["", "Searching finds the article, not its bias.", "Integration combines appraisal with expertise and values.", "Asking sets the question."], ["Impact factor and age are not integrated.", "The formulary is not part of integration.", "", "Study authors' opinions are not integrated."], ["", "Prevention terms are not P.", "Prognosis terms are not P.", "Placebo and protocol are not P."], ["Who the patients are is P.", "The alternative is C.", "", "The main intervention is I."], ["The newest treatment is usually I.", "", "A new surgical technique is usually I.", "A new test is usually I."], ["Income, religion or occupation are not the listed traits.", "Diet, height or blood type are not listed.", "Education and residence are not listed.", ""], ["", "Prognosis is the clinical course.", "Therapy is treatment effect.", "Diagnosis is test accuracy."], ["Diagnosis is test accuracy.", "Therapy is treatment effect.", "", "Etiology is causes."], ["PICO does not remove appraisal.", "", "PICO does not replace patient values.", "PICO does not set the dose."], ["Type does not set sample size.", "Type does not pick the journal.", "", "Type does not fix the statistical test."], ["", "Consent forms are unrelated.", "Ethics boards are unrelated.", "Test cost is unrelated."], ["Therapy asks about treatment effect.", "Prognosis asks about the course.", "Harm asks about causes.", ""], ["", "Age vs sex are patient traits.", "Mortality vs morbidity are outcomes.", "Sensitivity vs specificity are test properties."], ["Hospital stay is not the listed aim.", "", "Authors are irrelevant.", "Funding is irrelevant."]];
-window.QUIZ_WHY["CE20|m1.2|prof"] = [["P is the patient group, not a drug.", "", "Metformin is not the outcome.", "I and C are reversed, so something is wrong."], ["The outcome is accuracy.", "The population is the patients.", "", "The rapid test is the intervention."], ["Therapy tests a treatment.", "Diagnosis tests accuracy.", "Prognosis is the course.", ""], ["", "The drug refused is the comparison.", "The outcome is the aim.", "The population is the patients."], ["P is asthmatic children.", "I is the new inhaler.", "C is placebo.", ""], ["Sample size is not the missing step.", "", "Appraisal comes after searching.", "Consent forms are unrelated."], ["Asking was done.", "Searching was done.", "", "Deciding came after."], ["Both used therapy.", "Both used the same population.", "", "Setting was not the difference."]];
 </script>
 <script>
 /* All subjects, all periods · PED20 M14 standard for every module without a hand-written layout patch:
