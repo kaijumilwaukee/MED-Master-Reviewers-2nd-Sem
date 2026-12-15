@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -4128,7 +4128,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     {
      t: "list",
      items: [
-      "**Inability to pass a catheter** through each nostril `3 to 4 cm` into the nasopharynx. At delivery, the nostrils and airway are cleared by passing a catheter into each nostril to suction secretions, so this is where it is first noticed.",
+      "**Inability to pass a catheter** through each nostril 3 to 4 cm into the nasopharynx. At delivery, the nostrils and airway are cleared by passing a catheter into each nostril to suction secretions, so this is where it is first noticed.",
       "**Fiberoptic rhinoscopy**.",
       "**CT scan**: ==best way to confirm the diagnosis==. {MK}"
      ]
@@ -4205,12 +4205,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
        "Signs of local obstruction"
       ],
       [
-       "History of insertion of foreign body `86%`, sometimes witnessed",
-       "Mucopurulent nasal discharge `24%`",
-       "Foul nasal odor `9%`",
-       "Epistaxis `6%`",
-       "Nasal obstruction `3%`",
-       "Mouth breathing `2%`"
+       "History of insertion of foreign body 86%, sometimes witnessed",
+       "Mucopurulent nasal discharge 24%",
+       "Foul nasal odor 9%",
+       "Epistaxis 6%",
+       "Nasal obstruction 3%",
+       "Mouth breathing 2%"
       ]
      ]
     },
@@ -4453,7 +4453,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      items: [
       "Commonly arise from the **ethmoidal sinus** and present in the **middle meatus**. Polyps from the ethmoidal sinus are usually smaller.",
       "Occasionally appear within the **maxillary antrum** and can extend to the nasopharynx as the **antrochoanal polyp**.",
-      "**Cystic fibrosis**: ==most common cause of childhood nasal polyposis==. {MK} If a child under `12` presents with nasal polyps, consider cystic fibrosis, even if the usual respiratory and digestive symptoms are not present.",
+      "**Cystic fibrosis**: ==most common cause of childhood nasal polyposis==. {MK} If a child under 12 presents with nasal polyps, consider cystic fibrosis, even if the usual respiratory and digestive symptoms are not present.",
       "**Chronic sinusitis** and **allergic rhinitis** are also causes of nasal polyps."
      ]
     },
@@ -4647,7 +4647,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ],
       [
        "**Congenital syphilis**",
-       "Persistent rhinorrhea with onset in the first `3 months` of life"
+       "Persistent rhinorrhea with onset in the first 3 months of life"
       ]
      ],
      caption: "Each mimic has one discriminating feature that the common cold lacks."
@@ -4705,7 +4705,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       [
        "Note",
        "Reduced strength preparations not approved for children `<6 years`",
-       "Reduces rhinorrhea by `25-30%`",
+       "Reduces rhinorrhea by 25-30%",
        "Topical form not available here, only inhaled, usually combined with salbutamol"
       ]
      ]
@@ -4738,7 +4738,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ],
       [
        "**Sinusitis**",
-       "Suspect if the cough and nasal symptoms persist without improvement for about `10-14 days`, or if there is worsening of symptoms, or if fever, facial pain, or facial swelling accompany the cough and colds"
+       "Suspect if the cough and nasal symptoms persist without improvement for about 10-14 days, or if there is worsening of symptoms, or if fever, facial pain, or facial swelling accompany the cough and colds"
       ],
       [
        "**Asthma**",
@@ -4852,7 +4852,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     },
     {
      t: "prose",
-     text: "==Diagnosis of sinusitis is clinical==, based mainly on history and physical examination. {MK} History will reveal a preceding URTI, or persistence of cough and nasal discharge without improvement for about `10-14 days`; then the patient may suddenly have fever, facial pain, and facial swelling. Suspect sinusitis if respiratory symptoms become more severe, especially with high fever (`39°C`) or purulent nasal discharge for `3-4 days`. {OT}"
+     text: "==Diagnosis of sinusitis is clinical==, based mainly on history and physical examination. {MK} History will reveal a preceding URTI, or persistence of cough and nasal discharge without improvement for about 10-14 days; then the patient may suddenly have fever, facial pain, and facial swelling. Suspect sinusitis if respiratory symptoms become more severe, especially with high fever (39°C) or purulent nasal discharge for 3-4 days. {OT}"
     },
     {
      t: "table",
@@ -4900,8 +4900,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ],
       [
        "Dose",
-       "`45 mg/kg/day` {OT}",
-       "`80-90 mg/kg/day` amoxicillin and `6.4 mg/kg/day` clavulanate {OT}",
+       "45 mg/kg/day {OT}",
+       "80-90 mg/kg/day amoxicillin and 6.4 mg/kg/day clavulanate {OT}",
        "Complete with oral antibiotics once there is improvement"
       ],
       [
@@ -4913,7 +4913,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       [
        "Why",
        "Standard coverage",
-       "Antibiotic therapy in the preceding `1-3 months`, day care attendance, or `<2 years old`, resistant bacterial species, or failure to respond to amoxicillin within `72 hours` {OT}",
+       "Antibiotic therapy in the preceding 1-3 months, day care attendance, or `<2 years old`, resistant bacterial species, or failure to respond to amoxicillin within 72 hours {OT}",
        "Potential to cause intracranial complications, so treated more aggressively"
       ]
      ]
@@ -5046,7 +5046,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     {
      t: "list",
      items: [
-      "**Throat culture**: ==gold standard for diagnosing streptococcal pharyngitis==. {MK} Not commonly requested anymore since it is quite expensive and takes `2-3 days` for results. {OT}",
+      "**Throat culture**: ==gold standard for diagnosing streptococcal pharyngitis==. {MK} Not commonly requested anymore since it is quite expensive and takes 2-3 days for results. {OT}",
       "**Group A streptococcal antigen test**: may also be done. If negative but the patient is highly suspected of streptococcal pharyngitis, proceed with throat culture. {OT}",
       "**EBV**: Monospot test, CBC with many atypical lymphocytes."
      ]
@@ -5057,7 +5057,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     },
     {
      t: "prose",
-     text: "Most cases of untreated streptococcal pharyngitis eventually resolve even without treatment; early antibiotics resolve symptoms `12-24 hours` earlier. The ==most important reason for treatment is to prevent acute rheumatic fever==, which can be prevented if antibiotics are given **within 9 days** of the onset of illness. {MK} Antibiotics will **not** prevent acute glomerulonephritis."
+     text: "Most cases of untreated streptococcal pharyngitis eventually resolve even without treatment; early antibiotics resolve symptoms 12-24 hours earlier. The ==most important reason for treatment is to prevent acute rheumatic fever==, which can be prevented if antibiotics are given **within 9 days** of the onset of illness. {MK} Antibiotics will **not** prevent acute glomerulonephritis."
     },
     {
      t: "table",
@@ -5112,8 +5112,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      head: "Waldeyer's ring",
      paras: [
       "Composed of the **palatine tonsils**, the **pharyngeal tonsil or adenoids**, the lymphoid tissue surrounding the Eustachian tube orifices in the lateral wall of the nasopharynx, the **lingual tonsils**, and scattered lymphoid tissue throughout the remainder of the pharynx.",
-      "`65%` of the lymphocytes of Waldeyer's ring are **B lymphocytes**: they induce secretory immunity and regulate the production of secretory immunoglobulins, the primary defense against foreign matter.",
-      "Most immunologically active between `4 and 10 years` of age, the peak of streptococcal infection (uncommon below 2-3 years, peaks in later childhood). Tonsils in this age range are usually hypertrophied because they are immunologically active."
+      "65% of the lymphocytes of Waldeyer's ring are **B lymphocytes**: they induce secretory immunity and regulate the production of secretory immunoglobulins, the primary defense against foreign matter.",
+      "Most immunologically active between 4 and 10 years of age, the peak of streptococcal infection (uncommon below 2-3 years, peaks in later childhood). Tonsils in this age range are usually hypertrophied because they are immunologically active."
      ]
     },
     {
@@ -5168,7 +5168,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      rows: [
       [
        "**Tonsillectomy**",
-       "`7 or more` throat infections treated with antibiotics in the preceding year, `5 or more` in each of the preceding `2 years`, `3 or more` in each of the preceding `3 years`, for biopsy if thinking of a neoplasm, to treat recurrent hemorrhage from superficial tonsillar blood vessels"
+       "7 or more throat infections treated with antibiotics in the preceding year, 5 or more in each of the preceding 2 years, 3 or more in each of the preceding 3 years, for biopsy if thinking of a neoplasm, to treat recurrent hemorrhage from superficial tonsillar blood vessels"
       ],
       [
        "**Adenoidectomy**",
@@ -5293,7 +5293,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     },
     {
      t: "prose",
-     text: "OSA occurs in about `1-3%` of children of preschool age, with an approximately equal male:female preponderance in prepubertal children."
+     text: "OSA occurs in about 1-3% of children of preschool age, with an approximately equal male:female preponderance in prepubertal children."
     },
     {
      t: "head",
@@ -5505,7 +5505,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ],
       [
        "Limitation",
-       "Quite expensive, around PHP `20,000` (exact price not certain). Now available in Angeles; patients previously had to be sent to Manila"
+       "Quite expensive, around PHP 20,000 (exact price not certain). Now available in Angeles; patients previously had to be sent to Manila"
       ],
       [
        "Note",
@@ -5679,7 +5679,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       [
        "Use (key)",
        "Moderate to severe stridor at rest, possible need for intubation, respiratory distress, and hypoxia",
-       "Single dose oral **dexamethasone** `0.6 mg/kg`"
+       "Single dose oral **dexamethasone** 0.6 mg/kg"
       ],
       [
        "Local practice",
@@ -5786,7 +5786,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      items: [
       "A **medical emergency** because the airway can close abruptly: immediate treatment with an **artificial airway** placed under controlled conditions (nasotracheal tube or tracheostomy).",
       "Oxygen.",
-      "IV **ceftriaxone**, **cefotaxime**, or a combination of **ampicillin-sulbactam** x`7-10 days`."
+      "IV **ceftriaxone**, **cefotaxime**, or a combination of **ampicillin-sulbactam** x7-10 days."
      ]
     },
     {
@@ -5799,7 +5799,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      rows: [
       [
        "Dose",
-       "**Rifampicin** `20 mg/kg` OD x `4 days`, max `600 mg`"
+       "**Rifampicin** 20 mg/kg OD x 4 days, max 600 mg"
       ],
       [
        "Indication 1",
@@ -5921,14 +5921,14 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     },
     {
      t: "prose",
-     text: "**Laryngomalacia** accounts for `60%` of congenital laryngeal anomalies in children with stridor. It is the most common congenital laryngeal anomaly in children with stridor and the ==most frequent cause of stridor in infants and children==. {MK}"
+     text: "**Laryngomalacia** accounts for 60% of congenital laryngeal anomalies in children with stridor. It is the most common congenital laryngeal anomaly in children with stridor and the ==most frequent cause of stridor in infants and children==. {MK}"
     },
     {
      t: "list",
      items: [
       "**Low-pitched, inspiratory stridor**, due to the collapse of the **supraglottic** structures on inspiration.",
       "Exacerbated by any exertion, supine position and viral infections of the upper airway; even feeding or crying can exacerbate it.",
-      "Symptoms appear in the first `2 weeks` of life and increase in severity for up to `6 months`. Resolution or improvement can occur at any time.",
+      "Symptoms appear in the first 2 weeks of life and increase in severity for up to 6 months. Resolution or improvement can occur at any time.",
       "**Laryngopharyngeal reflux** is commonly associated."
      ]
     },
@@ -6003,7 +6003,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
    blocks: [
     {
      t: "prose",
-     text: "**Bronchomalacia and tracheomalacia** can be either **primary** or **secondary**. Secondary forms are usually due to impingement of a nearby vascular structure, like a **vascular ring**, or a deficiency in the cartilage; deficiency in the cartilage is associated with **tracheoesophageal fistula**. {OT} They are principally disorders of infants, with a male:female ratio of `2:1`."
+     text: "**Bronchomalacia and tracheomalacia** can be either **primary** or **secondary**. Secondary forms are usually due to impingement of a nearby vascular structure, like a **vascular ring**, or a deficiency in the cartilage; deficiency in the cartilage is associated with **tracheoesophageal fistula**. {OT} They are principally disorders of infants, with a male:female ratio of 2:1."
     },
     {
      t: "list",
@@ -6052,7 +6052,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "**Endobronchial stents**: may be used but with a high rate of complications: high risk of airway obstruction because of granulation tissue, and may erode into adjacent vascular structures.",
       "Continuous positive airway pressure via tracheostomy.",
       "**Surgery (aorticopexy and bronchopexy)**: for life-threatening apnea, cyanosis, and bradycardia.",
-      "**Prognosis**: primary bronchomalacia and tracheomalacia have excellent prognosis; wheezing at rest is usually gone by age `3 years`."
+      "**Prognosis**: primary bronchomalacia and tracheomalacia have excellent prognosis; wheezing at rest is usually gone by age 3 years."
      ]
     },
     {
@@ -6074,11 +6074,11 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      items: [
       "Bilateral choanal atresia → cyanosis relieved by crying, establish an oral airway first, CT confirms.",
       "Kiesselbach plexus → most common bleeding site, digital trauma → most common cause, head forward.",
-      "Child under `12` with nasal polyps → think cystic fibrosis.",
+      "Child under 12 with nasal polyps → think cystic fibrosis.",
       "Common cold → rhinovirus, no treatment, color change is not bacterial, never aspirin (Reye).",
-      "Strep throat → throat culture gold standard, treat within `9 days` to prevent rheumatic fever, clindamycin best for carriage.",
+      "Strep throat → throat culture gold standard, treat within 9 days to prevent rheumatic fever, clindamycin best for carriage.",
       "OSA → adenotonsillar hypertrophy cause, polysomnogram gold standard, adenotonsillectomy first line.",
-      "Croup → parainfluenza, steeple sign, dexamethasone `0.6 mg/kg`. Epiglottitis → Hib, thumb sign, stridor late.",
+      "Croup → parainfluenza, steeple sign, dexamethasone 0.6 mg/kg. Epiglottitis → Hib, thumb sign, stridor late.",
       "Laryngomalacia → most frequent cause of stridor, subglottic stenosis → 2nd."
      ]
     }
@@ -6088,11 +6088,11 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
  summary: [
   "## I. Choanal Atresia",
   "Choanal atresia → most common congenital anomaly of the nose",
-  "- Bony `90%`, membranous `10%`",
+  "- Bony 90%, membranous 10%",
   "- CHARGE: coloboma, heart, atresia choanae, retarded growth, genital, ear",
   "Bilateral → present at birth, cyanosis relieved by crying (obligate nasal breathers)",
   "Unilateral → asymptomatic until the first respiratory infection",
-  "Diagnosis → catheter fails to pass `3 to 4 cm`, CT best to confirm",
+  "Diagnosis → catheter fails to pass 3 to 4 cm, CT best to confirm",
   "Treatment → oral airway first, gavage, bilateral needs intubation or tracheostomy, transnasal repair",
   "## II. Foreign Bodies",
   "Unilateral discharge and obstruction → suspect a foreign body",
@@ -6119,15 +6119,15 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   "Yellow or green secretions → normal course, not proof of bacterial infection",
   "No treatment → symptomatic only, no antibiotics, no ribavirin",
   "Topical decongestant overuse → rhinitis medicamentosa",
-  "1st-gen antihistamine → reduces rhinorrhea `25-30%` by anticholinergic effect",
+  "1st-gen antihistamine → reduces rhinorrhea 25-30% by anticholinergic effect",
   "Aspirin → never, Reye syndrome",
   "## VI. Sinusitis",
   "Ethmoidal and maxillary present at birth → only ethmoidal pneumatized",
   "- Maxillary pneumatized about 4 years, sphenoidal about 5, frontal from 7-8 years",
   "Organisms → S. pneumoniae, non-typeable H. influenzae, Moraxella catarrhalis",
-  "Diagnosis → clinical, symptoms over `10-14 days` without improvement",
-  "Amoxicillin `45 mg/kg/day` → first line",
-  "Risk factors → high-dose amoxicillin-clavulanic acid `80-90 mg/kg/day`",
+  "Diagnosis → clinical, symptoms over 10-14 days without improvement",
+  "Amoxicillin 45 mg/kg/day → first line",
+  "Risk factors → high-dose amoxicillin-clavulanic acid 80-90 mg/kg/day",
   "Frontal sinusitis → IV ceftriaxone",
   "Ethmoidal sinusitis → periorbital and orbital cellulitis",
   "Pott puffy tumor → osteomyelitis of the frontal bone",
@@ -6138,12 +6138,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   "Coxsackievirus → vesicles with punched-out ulcers, hand, foot, and mouth disease",
   "EBV → infectious mononucleosis, atypical lymphocytes, Monospot",
   "Throat culture → gold standard",
-  "Treat within `9 days` → prevents acute rheumatic fever, not glomerulonephritis",
+  "Treat within 9 days → prevents acute rheumatic fever, not glomerulonephritis",
   "Clindamycin → best for eradicating carriage",
   "## VIII. Tonsils and Adenoids",
-  "Waldeyer's ring → `65%` B lymphocytes, most active `4 and 10 years`",
+  "Waldeyer's ring → 65% B lymphocytes, most active 4 and 10 years",
   "Rapid unilateral tonsil enlargement → lymphoma",
-  "Tonsillectomy → `7` infections in 1 year, `5` per year for 2 years, `3` per year for 3 years",
+  "Tonsillectomy → 7 infections in 1 year, 5 per year for 2 years, 3 per year for 3 years",
   "Lemierre syndrome → Fusobacterium necrophorum, jugular septic thrombophlebitis",
   "Peritonsillar abscess → tonsil displaced medially and downward",
   "## IX. Obstructive Sleep Apnea",
@@ -6156,24 +6156,24 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   "Polycythemia and raised bicarbonate → chronic hypoxemia and hypercapnia",
   "Adenotonsillectomy → first line, CPAP if surgery not indicated or residual disease",
   "## X. Infectious Upper Airway Obstruction and Croup",
-  "Parainfluenza → `75%` of cases",
+  "Parainfluenza → 75% of cases",
   "Croup → subglottic, barking cough, inspiratory stridor",
   "Steeple sign → not pathognomonic, croup is clinical",
-  "Dexamethasone `0.6 mg/kg` single oral dose",
+  "Dexamethasone 0.6 mg/kg single oral dose",
   "Racemic epinephrine → moderate to severe stridor at rest",
   "## XI. Acute Epiglottitis",
   "H. influenzae type B → epiglottitis, rare since Hib vaccine",
   "Drooling, tripod position, toxic → epiglottitis",
   "Cherry red epiglottis, thumb sign",
   "Stridor → late finding",
-  "Rifampicin `20 mg/kg` x `4 days` → household prophylaxis",
+  "Rifampicin 20 mg/kg x 4 days → household prophylaxis",
   "## XII. Bacterial Tracheitis",
   "S. aureus → most common",
   "Brassy cough, toxic, can lie flat, no drooling",
   "Unresponsive to epinephrine or steroids → anti-staphylococcal agents",
   "## XIII. Congenital Laryngeal Anomalies",
-  "Laryngomalacia → `60%`, supraglottic collapse, low-pitched inspiratory stridor",
-  "- Onset first `2 weeks`, worsens up to `6 months`, flexible laryngoscopy",
+  "Laryngomalacia → 60%, supraglottic collapse, low-pitched inspiratory stridor",
+  "- Onset first 2 weeks, worsens up to 6 months, flexible laryngoscopy",
   "Subglottic stenosis → 2nd most common, biphasic stridor, recurrent croup",
   "Laryngeal web → high-pitched cry",
   "Laryngeal atresia → not compatible with long-term survival",
@@ -6181,7 +6181,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   "Low-pitched monophonic central wheeze, no hyperinflation",
   "Bronchoscopy → definitive diagnosis",
   "Bronchodilators → not helpful",
-  "Wheezing at rest gone by `3 years`",
+  "Wheezing at rest gone by 3 years",
   "## Commonly confused",
   "Croup vs epiglottitis → barking cough subglottic vs drooling tripod supraglottic",
   "Steeple sign vs thumb sign → croup vs epiglottitis",
@@ -6372,7 +6372,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "Levofloxacin"
      ],
      a: 2,
-     r: "**Amoxicillin** `45 mg/kg/day` is first line. (Sec. VI)"
+     r: "**Amoxicillin** 45 mg/kg/day is first line. (Sec. VI)"
     },
     {
      q: "Why is levofloxacin avoided in young children?",
@@ -6444,7 +6444,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "80%"
      ],
      a: 0,
-     r: "`65%` are B lymphocytes. (Sec. VIII)"
+     r: "65% are B lymphocytes. (Sec. VIII)"
     },
     {
      q: "Which organism causes Lemierre syndrome?",
@@ -6504,7 +6504,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "Adenovirus"
      ],
      a: 1,
-     r: "**Parainfluenza** types 1, 2 and 3 cause `75%`. (Sec. X)"
+     r: "**Parainfluenza** types 1, 2 and 3 cause 75%. (Sec. X)"
     },
     {
      q: "How does racemic epinephrine relieve croup?",
@@ -6822,7 +6822,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "Oral dexamethasone"
      ],
      a: 3,
-     r: "Croup: single dose oral **dexamethasone** `0.6 mg/kg`. (Sec. X)"
+     r: "Croup: single dose oral **dexamethasone** 0.6 mg/kg. (Sec. X)"
     },
     {
      q: "A child with croup has stridor at rest and poor oral intake. What is indicated?",
@@ -6858,7 +6858,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "No intervention needed"
      ],
      a: 2,
-     r: "Contact under 12 months without primary series gets **rifampicin** `20 mg/kg` x 4 days. (Sec. XI)"
+     r: "Contact under 12 months without primary series gets **rifampicin** 20 mg/kg x 4 days. (Sec. XI)"
     },
     {
      q: "A child after a viral URTI has brassy cough, high fever, purulent secretions, can lie flat and does not drool. Epinephrine did not help. Diagnosis?",
@@ -7032,7 +7032,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "IV ceftriaxone"
      ],
      a: 0,
-     r: "Pattern: cause-directed drug. Uncomplicated, no risk factors: **amoxicillin** `45 mg/kg/day`. (Sec. VI)"
+     r: "Pattern: cause-directed drug. Uncomplicated, no risk factors: **amoxicillin** 45 mg/kg/day. (Sec. VI)"
     },
     {
      q: "A 6-year-old with sinusitis on amoxicillin for 72 hours has no improvement. What is the best next drug?",
@@ -7140,7 +7140,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "Watchful waiting only"
      ],
      a: 1,
-     r: "Pattern: cause-directed step. `7 or more` in the preceding year is a **tonsillectomy** indication. (Sec. VIII)"
+     r: "Pattern: cause-directed step. 7 or more in the preceding year is a **tonsillectomy** indication. (Sec. VIII)"
     },
     {
      q: "A child with recurrent acute otitis media and chronic mouth breathing, tonsils normal. Which surgery?",
@@ -7448,7 +7448,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       "Parainfluenza virus",
       "Subglottic",
       "Barking cough, steeple sign",
-      "Dexamethasone `0.6 mg/kg`, epinephrine"
+      "Dexamethasone 0.6 mg/kg, epinephrine"
      ],
      [
       "**Epiglottitis**",
@@ -7511,12 +7511,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     rows: [
      [
       "Uncomplicated sinusitis",
-      "Amoxicillin `45 mg/kg/day`",
+      "Amoxicillin 45 mg/kg/day",
       "Cotrimoxazole, cefuroxime, cefpodoxime, clarithromycin, azithromycin"
      ],
      [
       "Sinusitis with risk factors",
-      "Amoxicillin-clavulanic acid `80-90 mg/kg/day`",
+      "Amoxicillin-clavulanic acid 80-90 mg/kg/day",
       "Azithromycin, levofloxacin (older children)"
      ],
      [
@@ -7708,7 +7708,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "The viral predominance in infants and preschoolers is now validated by the modern **respiratory panel (BioFire PCR)**. Previously the etiology was just guessed, or diagnosed in the past via invasive and dangerous **lung puncture**. The lecturer called it the **diagnostics game changer**: a noninvasive nasal or throat swab that replaces the slow sputum culture. The panel uses a **noninvasive swab** with rapid testing (about a `24-hour` turnaround), though it is pricey (about `PHP 18,000 to 24,000`)."
+     "text": "The viral predominance in infants and preschoolers is now validated by the modern **respiratory panel (BioFire PCR)**. Previously the etiology was just guessed, or diagnosed in the past via invasive and dangerous **lung puncture**. The lecturer called it the **diagnostics game changer**: a noninvasive nasal or throat swab that replaces the slow sputum culture. The panel uses a **noninvasive swab** with rapid testing (about a 24-hour turnaround), though it is pricey (about PHP 18,000 to 24,000)."
     },
     {
      "t": "case",
@@ -7730,7 +7730,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "**Fever, chills**. Not all children will have fever (about `10%` of cases in lecture; `10-20%` in the textbook). The younger the age group, the less likely fever is present.",
+      "**Fever, chills**. Not all children will have fever (about 10% of cases in lecture; 10-20% in the textbook). The younger the age group, the less likely fever is present.",
       "**Vital signs**: heart rate, respiratory rate, blood pressure, temperature, and the 5th vital sign, **O2 saturation**. ==O2 saturation of 94% or less without a cardiac problem indicates pneumonia==. {MK} If it remains at 94% or less and does not improve despite oxygenation, the patient will likely deteriorate, which is an **indication for admission**.",
       "Headache, malaise, lethargy, pharyngitis, restlessness",
       "Nausea, vomiting, diarrhea"
@@ -7753,7 +7753,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "Remember **3 key signs: fever, tachypnea, and cough** (plus desaturation). Newborns and young children do not need to have fever (`10-20%` present without fever). On physical examination the hallmark findings are **retractions, chest indrawing, and crackles** on auscultation."
+     "text": "Remember **3 key signs: fever, tachypnea, and cough** (plus desaturation). Newborns and young children do not need to have fever (10-20% present without fever). On physical examination the hallmark findings are **retractions, chest indrawing, and crackles** on auscultation."
     },
     {
      "t": "head",
@@ -7900,15 +7900,15 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "PCAP A/B, no previous antibiotic",
-       "**Amoxicillin** `40-50 mg/kg/day` in 3 divided doses for 7 days (changing literature trend toward 5-day courses); still works for outpatient mild CAP, though some pediatricians use cefuroxime in practice"
+       "**Amoxicillin** 40-50 mg/kg/day in 3 divided doses for 7 days (changing literature trend toward 5-day courses); still works for outpatient mild CAP, though some pediatricians use cefuroxime in practice"
       ],
       [
        "PCAP C, no previous antibiotic, **completed** primary Hib immunization",
-       "**Penicillin G** `100,000 u/kg/day` in 4 divided doses"
+       "**Penicillin G** 100,000 u/kg/day in 4 divided doses"
       ],
       [
        "PCAP C, no previous antibiotic, **incomplete** primary Hib immunization",
-       "**Ampicillin** `100 mg/kg/day` in 4 divided doses"
+       "**Ampicillin** 100 mg/kg/day in 4 divided doses"
       ],
       [
        "PCAP D",
@@ -7933,8 +7933,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "**Oseltamivir** `2 mg/kg/dose` BID for 5 days. CDC dosing: `3 mg/kg` BID (under 12 months); `30 mg` BID (15 kg or less); `45 mg` BID (15-23 kg); `60 mg` BID (23-40 kg); `75 mg` BID (over 40 kg).",
-      "Or **amantadine** `4.4-8.8 mg/kg/day` for 3-5 days."
+      "**Oseltamivir** 2 mg/kg/dose BID for 5 days. CDC dosing: 3 mg/kg BID (under 12 months); 30 mg BID (15 kg or less); 45 mg BID (15-23 kg); 60 mg BID (23-40 kg); 75 mg BID (over 40 kg).",
+      "Or **amantadine** 4.4-8.8 mg/kg/day for 3-5 days."
      ]
     },
     {
@@ -8093,7 +8093,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "**Empyema** is ==pus in the pleural fluid==, or a pleural effusion with thick, purulent-appearing pleural fluid: the pleural fluid has turned into pus. It affects `2-12%` of children with pneumonia (up to `21%` if non-adherent; up to `28%` of hospitalized cases)."
+     "text": "**Empyema** is ==pus in the pleural fluid==, or a pleural effusion with thick, purulent-appearing pleural fluid: the pleural fluid has turned into pus. It affects 2-12% of children with pneumonia (up to 21% if non-adherent; up to 28% of hospitalized cases)."
     },
     {
      "t": "head",
@@ -8101,7 +8101,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "You must know the `3` stages. An effusion cannot jump straight to organization: every empyema starts in the exudative phase, and progression takes about `1 week`."
+     "text": "You must know the 3 stages. An effusion cannot jump straight to organization: every empyema starts in the exudative phase, and progression takes about 1 week."
     },
     {
      "t": "table",
@@ -8149,7 +8149,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "Historically about `70%` are culture positive. The PCR / BioFire respiratory panel is now available (swab, about `PHP 18,000-24,000`, rapid about `24-hour` results), allowing culture-guided management rather than purely empiric antibiotics."
+     "text": "Historically about 70% are culture positive. The PCR / BioFire respiratory panel is now available (swab, about PHP 18,000-24,000, rapid about 24-hour results), allowing culture-guided management rather than purely empiric antibiotics."
     },
     {
      "t": "table",
@@ -8288,7 +8288,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Position the patient ==lying on the affected side== (lying on the non-affected side will miss it).",
       "**Layering** of fluid in the most dependent position confirms free pleural fluid.",
       "**Under 10 mm**: no thoracentesis (the lungs can absorb small amounts).",
-      "**Over 10 mm**: warrants extraction / chest tube insertion (about `500 cc` of fluid). Failure to extract leads to abscess formation, loculations (pus pockets), and a trapped (constrictive) lung."
+      "**Over 10 mm**: warrants extraction / chest tube insertion (about 500 cc of fluid). Failure to extract leads to abscess formation, loculations (pus pockets), and a trapped (constrictive) lung."
      ]
     },
     {
@@ -8336,7 +8336,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "Empiric (\"shotgun\") therapy covers organisms according to age group and should be culture-guided to cover **S. pneumoniae, S. pyogenes, and S. aureus**: penicillins, cefuroxime, ceftriaxone, oxacillin, clindamycin. Give **IV antibiotics until clinical and objective improvement**, then extended oral antibiotics if an abscess is present (empyema antibiotics are continued for `1-4 weeks`)."
+     "text": "Empiric (\"shotgun\") therapy covers organisms according to age group and should be culture-guided to cover **S. pneumoniae, S. pyogenes, and S. aureus**: penicillins, cefuroxime, ceftriaxone, oxacillin, clindamycin. Give **IV antibiotics until clinical and objective improvement**, then extended oral antibiotics if an abscess is present (empyema antibiotics are continued for 1-4 weeks)."
     },
     {
      "t": "note",
@@ -8354,26 +8354,26 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      ],
      "rows": [
       [
-       "`A0` minimal, free-flowing effusion (under 10 mm on lateral decubitus)",
-       "AND `Bx` culture and Gram stain unknown",
-       "AND `Cx` pH unknown",
+       "A0 minimal, free-flowing effusion (under 10 mm on lateral decubitus)",
+       "AND Bx culture and Gram stain unknown",
+       "AND Cx pH unknown",
        "Cat 1, very low, no drainage"
       ],
       [
-       "`A1` small-moderate free-flowing effusion (over 10 mm and under 1/2 hemithorax)",
-       "AND `B0` negative culture and Gram stain",
-       "AND `C0` pH 7.20 or more",
+       "A1 small-moderate free-flowing effusion (over 10 mm and under 1/2 hemithorax)",
+       "AND B0 negative culture and Gram stain",
+       "AND C0 pH 7.20 or more",
        "Cat 2, low, no drainage"
       ],
       [
-       "`A2` large, free-flowing (1/2 hemithorax or more), loculated, or thickened parietal pleura",
-       "OR `B1` positive culture or Gram stain",
-       "OR `C1` pH under 7.20",
+       "A2 large, free-flowing (1/2 hemithorax or more), loculated, or thickened parietal pleura",
+       "OR B1 positive culture or Gram stain",
+       "OR C1 pH under 7.20",
        "Cat 3, moderate, drain"
       ],
       [
        "Any",
-       "`B2` pus",
+       "B2 pus",
        "Any",
        "Cat 4, high, drain"
       ]
@@ -8436,7 +8436,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
    "blocks": [
     {
      "t": "prose",
-     "text": "A **lung abscess** is a ==thick-walled cavity containing purulent material== due to deranged inflammation and tissue destruction, with accumulation of inflammatory cells (especially PMNs). Incidence: `0.7 per 1,000` admissions per year. The presence of a cavity predisposes to **recurrent infection and fungal infection (aspergilloma)**, especially in cavitary TB."
+     "text": "A **lung abscess** is a ==thick-walled cavity containing purulent material== due to deranged inflammation and tissue destruction, with accumulation of inflammatory cells (especially PMNs). Incidence: 0.7 per 1,000 admissions per year. The presence of a cavity predisposes to **recurrent infection and fungal infection (aspergilloma)**, especially in cavitary TB."
     },
     {
      "t": "prose",
@@ -8609,7 +8609,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Clinical improvement",
-       "`7-10 days` (longer than simple uncomplicated pneumonia, which improves in 48-72 hours)"
+       "7-10 days (longer than simple uncomplicated pneumonia, which improves in 48-72 hours)"
       ],
       [
        "Fever",
@@ -8654,7 +8654,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Requires prolonged admission and **IV antibiotics 7-10 days, then oral** (unlike simple pneumonia, which can switch to oral and be discharged after 48-72 hours), plus documented improvement before discharge",
       "Especially seen in **immunocompromised** patients, so **HIV screening** should be part of the modern protocol when seeing severe or recurrent infections (an important precaution for clinicians during blood extraction given rising HIV cases)",
       "Severe cases: rapid clinical deterioration, ventilator support, septic shock",
-      "**Complications**: `63-100%` have associated pleural effusion or empyema; residual cavities or perforation (\"butas\", multiple cavities even without TB)"
+      "**Complications**: 63-100% have associated pleural effusion or empyema; residual cavities or perforation (\"butas\", multiple cavities even without TB)"
      ]
     },
     {
@@ -8676,7 +8676,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Chest radiograph",
-       "Limited because it is 2-dimensional (diagnostic in only `27-41%` of children); one or more small, thin-walled cavities within areas of consolidation or pleural effusion"
+       "Limited because it is 2-dimensional (diagnostic in only 27-41% of children); one or more small, thin-walled cavities within areas of consolidation or pleural effusion"
       ],
       [
        "CT scan",
@@ -8809,7 +8809,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "**Clinical**: chronic **\"wet\" sounding cough** in infants and young children; recurrent purulent sputum expectoration in older children; constitutional symptoms (fever, loss of appetite, shortness of breath); `50%` have pleuritic chest pain or hemoptysis.",
+      "**Clinical**: chronic **\"wet\" sounding cough** in infants and young children; recurrent purulent sputum expectoration in older children; constitutional symptoms (fever, loss of appetite, shortness of breath); 50% have pleuritic chest pain or hemoptysis.",
       "**Radiography**: ==chest HRCT scan is the gold standard== for diagnosis."
      ]
     },
@@ -8915,7 +8915,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Improving drainage of airway secretions",
-       "Bronchial hygiene (postural drainage and chest physiotherapy); airway hydration (`6-7%` hypertonic saline); mucolytics; bronchoscopy"
+       "Bronchial hygiene (postural drainage and chest physiotherapy); airway hydration (6-7% hypertonic saline); mucolytics; bronchoscopy"
       ],
       [
        "Bronchodilators",
@@ -8969,7 +8969,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "Only about `40%` show partial improvement, so patients become chronic long-term patients; emphasize preventing progression of CAP. Course ranges from mild to severe respiratory compromise with increased susceptibility to infections; the disease may resolve radiographically or persist on HRCT while improving clinically."
+     "text": "Only about 40% show partial improvement, so patients become chronic long-term patients; emphasize preventing progression of CAP. Course ranges from mild to severe respiratory compromise with increased susceptibility to infections; the disease may resolve radiographically or persist on HRCT while improving clinically."
     },
     {
      "t": "table",
@@ -8981,27 +8981,27 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Common symptom",
-       "Daily sputum production `79.1%`"
+       "Daily sputum production 79.1%"
       ],
       [
        "Signs",
-       "Crackles `47.1%`, wheezing `25.4%`"
+       "Crackles 47.1%, wheezing 25.4%"
       ],
       [
        "Mean treatment period",
-       "`32 ± 11` months"
+       "32 ± 11 months"
       ],
       [
        "Complete improvement",
-       "`35.6%`"
+       "35.6%"
       ],
       [
        "Partial improvement",
-       "`40.9%`"
+       "40.9%"
       ],
       [
        "No improvement",
-       "`23.5%`"
+       "23.5%"
       ]
      ],
      "noFolders": true
@@ -9030,7 +9030,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Pneumonia → parenchymal (alveolar and interstitial) inflammation, not airway; biggest killer of children under 5.",
       "Tachypnea → most consistent sign and sole criterion; decrements of 10 from 60.",
       "SpO2 94% or less without cardiac disease → pneumonia; not improving on oxygen → admit.",
-      "PCAP A/B → OPD, amoxicillin `40-50 mg/kg/day`; PCAP C → penicillin G if Hib complete, ampicillin if incomplete; PCAP D → specialist.",
+      "PCAP A/B → OPD, amoxicillin 40-50 mg/kg/day; PCAP C → penicillin G if Hib complete, ampicillin if incomplete; PCAP D → specialist.",
       "No repeat CXR for resolution; judge clinically at 24-72 hours.",
       "Treatment failure #1 → poor compliance, then dosage, resistance, co-infection.",
       "Empyema stages → exudative, fibropurulent, organization; meniscus sign means fluid; decubitus over 10 mm → drain.",
@@ -9132,7 +9132,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "1-3 months"
      ],
      "a": 0,
-     "r": "The pattern changes after `5 years`, when S. pneumoniae and atypicals predominate. (Sec. I)",
+     "r": "The pattern changes after 5 years, when S. pneumoniae and atypicals predominate. (Sec. I)",
      "w": [
       "",
       "Viruses still predominate at 1-5 years.",
@@ -9240,7 +9240,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Ceftriaxone"
      ],
      "a": 1,
-     "r": "**Amoxicillin** `40-50 mg/kg/day` in 3 doses. (Sec. II)",
+     "r": "**Amoxicillin** 40-50 mg/kg/day in 3 doses. (Sec. II)",
      "w": [
       "Penicillin G is IV, for PCAP C with complete Hib.",
       "",
@@ -9258,7 +9258,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Oseltamivir"
      ],
      "a": 2,
-     "r": "Incomplete Hib → **ampicillin** `100 mg/kg/day`. (Sec. II)",
+     "r": "Incomplete Hib → **ampicillin** 100 mg/kg/day. (Sec. II)",
      "w": [
       "Penicillin G is for completed Hib immunization.",
       "Amoxicillin is oral, for PCAP A/B.",
@@ -9366,7 +9366,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Right lung"
      ],
      "a": 3,
-     "r": "The **right lung** is the most frequent site (`70%`) because of its larger, downward-angled bronchus. (Sec. V)",
+     "r": "The **right lung** is the most frequent site (70%) because of its larger, downward-angled bronchus. (Sec. V)",
      "w": [
       "The left lobes are less often involved.",
       "The left bronchus is narrower and angled.",
@@ -9864,7 +9864,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "90%"
      ],
      "a": 3,
-     "r": "Pattern: less common indication. `90%` antibiotics alone; 10% drainage; about 1% surgery. (Sec. V)",
+     "r": "Pattern: less common indication. 90% antibiotics alone; 10% drainage; about 1% surgery. (Sec. V)",
      "w": [
       "That is the drainage share.",
       "That is the surgery share.",
@@ -10152,7 +10152,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "No Gram-negatives were grown"
      ],
      "a": 1,
-     "r": "Pattern: same class, one discriminator. Asia: `29%` positive, S. aureus first; USA 73%. (Sec. IV)",
+     "r": "Pattern: same class, one discriminator. Asia: 29% positive, S. aureus first; USA 73%. (Sec. IV)",
      "w": [
       "Asia yield is lower.",
       "",
@@ -10326,8 +10326,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Funding and focus were diverted to other projects and quarantine instead of anti-TB medications for DOTS, so the Philippines is **failing its 2030 TB elimination goals**.",
       "The Philippines is a **high-burden country** for TB globally. China has more total cases because of its larger population, but relative to population the Philippines ranks near the top (the lecturer noted **#2**).",
       "The Philippines is the **9th of 22 high-burden countries** for tuberculosis globally.",
-      "Annually, `145,000` cases of all types of TB occur.",
-      "TB mortality rate is `42 per 100,000` population."
+      "Annually, 145,000 cases of all types of TB occur.",
+      "TB mortality rate is 42 per 100,000 population."
     ]},
     {t: "note", label: "Corrected · Book", text: "The \"9th of 22 high-burden countries\" figure is from the older WHO list of 22 high-burden countries. In the recent WHO Global TB Reports the Philippines is among the 4 to 5 countries with the largest share of the world's TB cases, which fits the lecturer's point that the country ranks near the top. Treat the 145,000 and 42 per 100,000 figures as the trans's numbers. {BK}"},
     {t: "head", text: "Mycobacterium tuberculosis"},
@@ -10386,7 +10386,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "list", items: [
       "**Duration** of exposure.",
       "**Closeness** of contact.",
-      "**Number of bacilli** in the sputum of the source: close contacts `50%`, casual contacts `10%`.",
+      "**Number of bacilli** in the sputum of the source: close contacts 50%, casual contacts 10%.",
       "Smear (-) extrapulmonary TB (low transmission)."
     ]},
     {t: "case", label: "Why?", prompt: "1. Why is an air-conditioned room riskier than an open window? 2. Why does GeneXpert report only rifampicin resistance?", answer: "1. Recirculated air keeps droplet nuclei suspended, while open air disperses them and sunlight sterilizes them. 2. Rifampicin resistance is a marker of multidrug resistance, since rifampicin-resistant strains are most likely isoniazid-resistant too.", rationale: "Level two: droplet nuclei are about 1 micrometer, small enough to stay airborne for hours; ultraviolet light kills the bacilli. MDR-TB is defined as resistance to at least isoniazid and rifampicin, and most rifampicin resistance occurs on that background."}
@@ -10397,11 +10397,11 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
    title: "III. Risk of Disease, Incubation and Predisposing Factors",
    blocks: [
     {t: "table", title: "Risk of TB disease following infection by age", head: ["Age", "PTB", "EPTB"], widths: [34, 33, 33], align: ["left", "center", "center"], pad: "snug", rows: [
-      ["< 1 year", "`30-40%`", "`10-20%`"],
-      ["12-23 months", "`10-20%`", "`2-5%`"],
-      ["2-5 years", "`5%`", "`0.5%`"],
-      ["> 5-10 years", "`2%`", "`< 0.5%`"],
-      ["> 10 years", "`10-20%`", "`< 0.5%`"]
+      ["< 1 year", "30-40%", "10-20%"],
+      ["12-23 months", "10-20%", "2-5%"],
+      ["2-5 years", "5%", "0.5%"],
+      ["> 5-10 years", "2%", "`< 0.5%`"],
+      ["> 10 years", "10-20%", "`< 0.5%`"]
     ], caption: "Table No. 1. The younger the child, the higher the risk, especially of extrapulmonary TB; risk rises again after 10 years (adult pattern)."},
     {t: "list", items: [
       "The **younger the child**, the higher the risk of developing TB, especially **extrapulmonary TB (EPTB)**: e.g., **TB meningitis** (a lifelong disease), GIT and genitourinary TB.",
@@ -10412,8 +10412,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     ]},
     {t: "head", text: "Incubation period"},
     {t: "list", items: [
-      "`3 weeks to 3 months` (revised from `2-12 weeks`) from infection to development of a **(+) PPD** skin test.",
-      "Observation period, the time of **highest risk** of developing TB disease: `6 months to 2 years` after infection.",
+      "3 weeks to 3 months (revised from 2-12 weeks) from infection to development of a **(+) PPD** skin test.",
+      "Observation period, the time of **highest risk** of developing TB disease: 6 months to 2 years after infection.",
       "Many years may elapse between latent TB and full-blown disease, which emphasizes **aggressive case finding** to cut short transmission."
     ]},
     {t: "head", text: "Predisposing factors"},
@@ -10435,7 +10435,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
    blocks: [
     {t: "list", items: [
       "The reaction to TB exposure is **individually specific**.",
-      "On PPD testing, approximately `1/3` of exposed individuals test positive, while `2/3` are either still in the incubation period or truly negative.",
+      "On PPD testing, approximately 1/3 of exposed individuals test positive, while 2/3 are either still in the incubation period or truly negative.",
       "Some exposed will have negative results in screening; some will have (-) chest x-ray but (+) PPD. It depends on the **host's immune response**.",
       "If the T cell is overwhelmed: the pathologic output is **granuloma formation**, a **delayed hypersensitivity reaction**. Antibody formation is Type II hypersensitivity; granuloma formation is **Type IV hypersensitivity**."
     ]},
@@ -10468,7 +10468,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "table", title: "Primary complex vs Ghon complex", head: ["Feature", "Primary complex", "Ghon complex"], rows: [
       ["What it is", "A **radiographic description**, NOT synonymous with TB", "**Calcified primary focus + calcified hilar lymph nodes**"],
       ["Parts", "Primary focus (whitish spot), regional lymph nodes, connecting lymphatic vessels", "Calcified focus and nodes"],
-      ["On film", "Usually NOT all seen on a single film, the reason **PA and lateral** views are needed", "Calcifies in `4-6 months`"],
+      ["On film", "Usually NOT all seen on a single film, the reason **PA and lateral** views are needed", "Calcifies in 4-6 months"],
       ["Meaning", "Active primary infection", "Healed or inactive TB without active disease, though **reactivation may occur during adolescence** {OT}"]
     ]},
     {t: "figure", slot: "m4-f5", label: "Figure No. 2 (second)", caption: "Primary tuberculous complex and Ghon lesion (Netter).", describes: "Initial infection: small bronchopneumonic infiltrate in the right upper lobe with greatly enlarged hilar and tracheobronchial nodes, and the matching x-ray in a 6-year-old; in time the focus heals to a fibrosed, calcified Ghon lesion, shown on x-ray in the right lower lobe and as an inspissated focus with a fibrous capsule."},
@@ -10487,8 +10487,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "table", title: "TB classes in children", head: ["Class", "Findings", "Management"], widths: [20, 52, 28], pad: "snug", minW: 560, rows: [
       ["**Class I** (TB exposure)", "(+) exposure to an adult or adolescent with active TB; **(-) PPD; (-) CXR**", "**Primary chemoprophylaxis** (isoniazid)"],
       ["**Class II** (TB infection)", "**(+) Mantoux / PPD** (develops in 3 weeks to 3 months), with or without exposure; **normal CXR**; no signs and symptoms", "**Secondary chemoprophylaxis** (isoniazid)"],
-      ["**Class III** (TB disease)", "**3 or more of the 5 criteria**: (1) exposure to an adult or adolescent with active TB (not a child); (2) (+) Mantoux / PPD; (3) clinical signs and symptoms suggestive of TB; (4) abnormal CXR suggestive of TB; (5) laboratory findings suggestive of TB (GeneXpert, sputum PCR or microscopy; gastric lavage if the child cannot expectorate `4-5 mL` sputum)", "**Full anti-TB treatment (HRZE)**"],
-      ["**Class IV** (TB inactive)", "(+) CXR of a healed or calcified silent lesion (\"at peace, at truce\", walled off without or after treatment, `≥ 6 months`); (+) PPD; no signs or symptoms; (-) smear and culture", "**No treatment** (stable); can reactivate with severe illness or lowered immunity, so re-evaluate with CXR if symptoms develop"]
+      ["**Class III** (TB disease)", "**3 or more of the 5 criteria**: (1) exposure to an adult or adolescent with active TB (not a child); (2) (+) Mantoux / PPD; (3) clinical signs and symptoms suggestive of TB; (4) abnormal CXR suggestive of TB; (5) laboratory findings suggestive of TB (GeneXpert, sputum PCR or microscopy; gastric lavage if the child cannot expectorate 4-5 mL sputum)", "**Full anti-TB treatment (HRZE)**"],
+      ["**Class IV** (TB inactive)", "(+) CXR of a healed or calcified silent lesion (\"at peace, at truce\", walled off without or after treatment, ≥ 6 months); (+) PPD; no signs or symptoms; (-) smear and culture", "**No treatment** (stable); can reactivate with severe illness or lowered immunity, so re-evaluate with CXR if symptoms develop"]
     ], caption: "Table No. 2."},
     {t: "case", label: "Why?", prompt: "1. Why is a Ghon complex not an indication to treat? 2. Why do Class I and Class II both get isoniazid alone?", answer: "1. Calcification means the focus is walled off and inactive (Class IV), with no multiplying bacilli to kill. 2. Neither has disease, so the bacillary load is tiny and a single drug cannot select resistance.", rationale: "Level two: multidrug regimens exist to prevent selecting resistant mutants in large populations of bacilli; with few organisms (exposure or latent infection) isoniazid alone prevents progression to disease."}
    ]
@@ -10516,10 +10516,10 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "head", text: "Endobronchial TB, miliary TB and pleural effusion"},
     {t: "table", title: "Endobronchial TB vs miliary TB vs tuberculous pleural effusion", head: ["Feature", "Endobronchial TB", "Miliary TB", "Pleural effusion"], widths: [16, 28, 28, 28], minW: 680, pad: "snug", rows: [
       ["Mechanism", "Spreads from parenchyma to lymph nodes; enlarged nodes adhere to and impinge on the airway, disease spreads through the wall → mucosal ulceration → granulation tissue obstructs the lumen, usually the **RML and RUL bronchus**", "**Hematogenous spread** via blood and lymphatics to capillaries of oxygenated organs (liver, spleen, marrow, brain)", "Hypersensitivity reaction or extension of a subpleural or spinal focus; free pleural fluid that goes through exudative → fibropurulent → organization stages"],
-      ["Who and how often", "Occurs more frequently", "Untreated: death in `4-12 weeks`, usually from meningitis", "**Older children**, unilateral; acute onset with high fever and chest pain"],
+      ["Who and how often", "Occurs more frequently", "Untreated: death in 4-12 weeks, usually from meningitis", "**Older children**, unilateral; acute onset with high fever and chest pain"],
       ["Key sign or x-ray", "**Unilateral wheezing** (asthma is bilateral, a whistling sound)", "Uniform spotting, **\"millet seed\"** appearance on CXR; when seen, bypass the 3-of-5 criteria and diagnose TB outright", "Serous effusion with (+) PPD and **no TB bacilli on pleural tap**; CXR shows **homogeneous density**"],
-      ["Must do or expect", "Clinical improvement in `10 days`, CXR improvement in `3 weeks` with steroids", "Mandatory **lumbar tap and fundoscopy**; fever resolves in `2-3 weeks`, CXR improves in `5-10 weeks`", "\"Tubig sa baga\": do not think of TB immediately"],
-      ["Steroid add-on", "**Prednisone `1-2 mg/kg/day` for `6-12 weeks`**", "Prednisone to mitigate **alveolocapillary block**", "Prednisone to promote **fluid absorption**"]
+      ["Must do or expect", "Clinical improvement in 10 days, CXR improvement in 3 weeks with steroids", "Mandatory **lumbar tap and fundoscopy**; fever resolves in 2-3 weeks, CXR improves in 5-10 weeks", "\"Tubig sa baga\": do not think of TB immediately"],
+      ["Steroid add-on", "**Prednisone 1-2 mg/kg/day for 6-12 weeks**", "Prednisone to mitigate **alveolocapillary block**", "Prednisone to promote **fluid absorption**"]
     ]},
     {t: "figure", slot: "m4-f6", label: "Figure No. 3 (second)", caption: "Millet seeds.", describes: "Photograph of small, uniform millet seeds, the pattern miliary TB reproduces on chest x-ray as innumerable tiny nodules."},
     {t: "case", label: "Why?", prompt: "1. Why is the wheeze of endobronchial TB unilateral? 2. Why must a child with miliary TB get a lumbar tap?", answer: "1. A single enlarged node compresses one bronchus (usually RML or RUL), so only that side narrows. 2. Hematogenous seeding reaches the meninges, and TB meningitis is the usual cause of death.", rationale: "Level two: asthma narrows all airways diffusely (bilateral whistling wheeze), while extrinsic compression is focal; meningitis can be present before neurologic signs, and fundoscopy looks for choroid tubercles of the same spread."}
@@ -10539,7 +10539,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "prose", text: "These 5 criteria are ==explicitly emphasized for the exam==. {HL} Screen children who are **close contacts of adult TB cases**, and backtrack co-household family members as source cases."},
     {t: "head", text: "Approach to diagnosis"},
     {t: "list", items: [
-      "**Isolation of MTB by culture**: ==gold standard==. **Gastric aspirate** for children `< 6 y/o` (early morning before feeding, after overnight swallowing; `2.5 cc` needed) and **sputum** for `> 6 y/o`; may rely on the adult source case specimen for drug susceptibility.",
+      "**Isolation of MTB by culture**: ==gold standard==. **Gastric aspirate** for children `< 6 y/o (early morning before feeding, after overnight swallowing; 2.5 cc needed) and **sputum** for > 6 y/o`; may rely on the adult source case specimen for drug susceptibility.",
       "**Skin tests**: cutaneous delayed-type hypersensitivity (false negative in pleural effusion because of the **sequestration phenomenon**).",
       "Chest x-ray.",
       "BCG.",
@@ -10555,21 +10555,21 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Read the **induration after 48-72 hours**.",
       "PPD is light-sensitive when diluted and is absorbed by glass and plastics, so use it immediately; the reader should be blinded (WHO, 2008).",
       "Wait **2 months** after measles, mumps, varicella or pertussis, or until skin lesions heal.",
-      "A (+) TST develops `6-8 weeks` after exposure; GeneXpert can also use urine or stool."
+      "A (+) TST develops 6-8 weeks after exposure; GeneXpert can also use urine or stool."
     ]},
     {t: "table", title: "TST cut-offs by risk", head: ["Risk", "Cut-off", "Who"], widths: [22, 16, 62], align: ["left", "center", "left"], rows: [
-      ["**High risk**", "`≥ 5 mm`", "HIV, immunocompromised or cancer patients, a child exposed to an active untreated TB case, or with clinical or radiographic features of disease; AAP: close contact with known or suspected TB, immunosuppression"],
-      ["**Moderate risk**", "`≥ 10 mm`", "Philippines (high prevalence); AAP: asymptomatic with no exposure or risk factors in a moderate-risk setting, age `< 4 years`, or other medical risk factors"],
-      ["**Low risk**", "`≥ 15 mm`", "US and low-prevalence countries; AAP: age `≥ 4 years` without any risk factors"]
+      ["**High risk**", "≥ 5 mm", "HIV, immunocompromised or cancer patients, a child exposed to an active untreated TB case, or with clinical or radiographic features of disease; AAP: close contact with known or suspected TB, immunosuppression"],
+      ["**Moderate risk**", "≥ 10 mm", "Philippines (high prevalence); AAP: asymptomatic with no exposure or risk factors in a moderate-risk setting, age `< 4 years`, or other medical risk factors"],
+      ["**Low risk**", "≥ 15 mm", "US and low-prevalence countries; AAP: age ≥ 4 years without any risk factors"]
     ], caption: "Risk stratification from the TST section merged with the AAP definition of a positive Mantoux test."},
     {t: "table", title: "Interpretation of PPD (AAP recommendation, no local studies yet)", head: ["Cut-off", "Child"], widths: [24, 76], align: ["center", "left"], rows: [
-      ["`≥ 5 mm`", "Non-BCG-vaccinated, `< 5 y/o`"],
-      ["`≥ 10 mm`", "BCG-vaccinated, `< 5 y/o` with (+) exposure"],
-      ["`≥ 5 mm`", "`> 5 y/o` with or without BCG"]
+      ["≥ 5 mm", "Non-BCG-vaccinated, `< 5 y/o`"],
+      ["≥ 10 mm", "BCG-vaccinated, `< 5 y/o` with (+) exposure"],
+      ["≥ 5 mm", "`> 5 y/o` with or without BCG"]
     ]},
     {t: "table", title: "False positive vs false negative TST", head: ["False positive", "False negative"], rows: [
       ["Nontuberculous mycobacteria (NTM; the trans lists M. bovis here)", "Incubation or window period (the trans writes 3 days to 3 months)"],
-      ["Preservative sensitivity (transient erythema subsiding in `28-48 h`)", "Severe systemic TB, anergy"],
+      ["Preservative sensitivity (transient erythema subsiding in 28-48 h)", "Severe systemic TB, anergy"],
       ["Incorrect administration or interpretation", "Immunodeficiency or immunodepression, 3rd-degree malnutrition"],
       ["Differing prong potency", "Viral and other infections: measles, rubella, mumps, varicella, influenza, EBV, HIV, Mycoplasma, sarcoidosis"],
       ["Previous **BCG** vaccination (infancy up to 5 y/o)", "Within **4 weeks of a live virus vaccine**; improper dilution, storage or administration"]
@@ -10582,13 +10582,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "prose", text: "The **booster phenomenon** is an increased reaction on repeat skin test in an already-sensitized person (1st PPD negative → 2nd PPD positive because of immune stimulation), secondary to previous BCG, NTM cross-reaction, or prior infection."},
     {t: "head", text: "Chest x-ray (PA and lateral)"},
     {t: "list", items: [
-      "**Hilar adenopathy (`92%`)** and/or parenchymal focus.",
+      "**Hilar adenopathy (92%)** and/or parenchymal focus.",
       "Complications: pleural effusion, cavitary lesion, tuberculoma or coin shadow, atelectasis, consolidation, miliary pattern.",
-      "`83%` sensitivity, `36%` specificity: ==never treat based on CXR alone== (need 3 of 5 criteria)."
+      "83% sensitivity, 36% specificity: ==never treat based on CXR alone== (need 3 of 5 criteria)."
     ]},
     {t: "figure", slot: "m4-f8", label: "Figure No. 5", caption: "Radiographic findings in TB.", describes: "Chest x-ray with a homogeneous density filling one hemithorax, a massive pleural effusion."},
     {t: "head", text: "BCG"},
-    {t: "prose", text: "BCG is **not used for diagnosis today**. An **accelerated reaction** is induration `≥ 5 mm` at `48-72 h`, a pustule at the `5th-7th day`, and healing in `2-3 weeks` (normal healing takes `≥ 3 months`)."},
+    {t: "prose", text: "BCG is **not used for diagnosis today**. An **accelerated reaction** is induration ≥ 5 mm at 48-72 h, a pustule at the 5th-7th day, and healing in 2-3 weeks (normal healing takes ≥ 3 months)."},
     {t: "case", label: "Why?", prompt: "1. Why does a subcutaneous PPD injection give a false negative? 2. Why does a massive tuberculous effusion often give a negative TST?", answer: "1. The antigen disperses into fat instead of staying in the dermis where sensitized T cells and macrophages produce the induration. 2. Sensitized T cells are sequestered in the pleural space, leaving too few in the skin.", rationale: "Level two: the TST is a Type IV reaction read as dermal induration from T-cell and macrophage infiltration; anything that dilutes the antigen or removes circulating sensitized T cells (sequestration, anergy, malnutrition, measles) blunts it."}
    ]
   },
@@ -10600,42 +10600,42 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "table", title: "Primary vs secondary chemoprophylaxis", head: ["Feature", "Primary (Class I, TB exposure)", "Secondary (Class II, TB infection)"], rows: [
       ["Findings", "(-) CXR and (-) PPD, but (+) exposure", "Already acquired the infection: (+) PPD, (-) CXR, no symptoms"],
       ["Goal", "Take isoniazid so they do **not acquire** the disease", "Take isoniazid to **prevent progression** from Class II to Class III"],
-      ["Classic example or duration", "Breastfed infant of a mother with active TB (infant negative on everything): isoniazid while the mother is treated, usually about `2 weeks` (time for her bacteriologic sterilization) or until her sputum turns negative", "Previously `6-9 months` of isoniazid; current regimens can be `4 months`"]
+      ["Classic example or duration", "Breastfed infant of a mother with active TB (infant negative on everything): isoniazid while the mother is treated, usually about 2 weeks (time for her bacteriologic sterilization) or until her sputum turns negative", "Previously 6-9 months of isoniazid; current regimens can be 4 months"]
     ]},
     {t: "table", title: "Primary chemoprophylaxis", head: ["Population at risk of infection or disease", "Duration of INH"], widths: [45, 55], pad: "snug", rows: [
-      ["Newborn of an infected mother; PPD (-) infants and children under 5 years exposed to TB", "`3 months` initially; after 3 months, if PPD (-), discontinue H provided the infector is under therapy, and give BCG; if PPD (+), continue H for `6 months` more; if abnormal CXR, add 2 more drugs (e.g., R and Z) and treat as disease"]
+      ["Newborn of an infected mother; PPD (-) infants and children under 5 years exposed to TB", "3 months initially; after 3 months, if PPD (-), discontinue H provided the infector is under therapy, and give BCG; if PPD (+), continue H for 6 months more; if abnormal CXR, add 2 more drugs (e.g., R and Z) and treat as disease"]
     ], caption: "Table No. 5, typed out from the trans's picture. INH = isoniazid."},
     {t: "table", title: "Secondary chemoprophylaxis", head: ["Population at risk of infection or disease", "Duration of INH"], widths: [62, 38], pad: "snug", rows: [
-      ["HIV infection, or persons with risk factors for HIV infection whose HIV status is not known", "`12 months`"],
-      ["Recent tuberculin conversion (within `1-2 years`) with negative CXR", "`9 months`"],
-      ["PPD (+) not due to BCG with (-) CXR and no benefit of previous TB chemotherapy", "`9 months`"],
-      ["PPD (+) with stable or healed parenchymal lesion and no previous chemotherapy", "`9 months`"],
-      ["PPD (+) with stable or healed TB with previous chemotherapy but at risk of reactivation due to: (a) measles, pertussis, etc.; (b) conditions or drugs that induce immunosuppression (IDDM, chronic dialysis, leukemia)", "(a) `1-2 months`; (b) for the duration of immunosuppression"]
+      ["HIV infection, or persons with risk factors for HIV infection whose HIV status is not known", "12 months"],
+      ["Recent tuberculin conversion (within 1-2 years) with negative CXR", "9 months"],
+      ["PPD (+) not due to BCG with (-) CXR and no benefit of previous TB chemotherapy", "9 months"],
+      ["PPD (+) with stable or healed parenchymal lesion and no previous chemotherapy", "9 months"],
+      ["PPD (+) with stable or healed TB with previous chemotherapy but at risk of reactivation due to: (a) measles, pertussis, etc.; (b) conditions or drugs that induce immunosuppression (IDDM, chronic dialysis, leukemia)", "(a) 1-2 months; (b) for the duration of immunosuppression"]
     ], caption: "Table No. 6, typed out from the trans's picture. IDDM = insulin-dependent diabetes mellitus."},
     {t: "note", label: "Source note", text: "Tables No. 5 and 6 were pictures of tables in the trans (source not named); they are typed out here in our usual table design and the pictures are not kept. {OT}"},
     {t: "note", label: "Corrected · Book", text: "Current WHO TB preventive treatment options for children include 6 months of isoniazid (6H), 3 months of isoniazid plus rifampicin (3HR), 3 months of weekly isoniazid plus rifapentine (3HP, from 2 years), and 4 months of rifampicin (4R). This fits the trans's \"current regimens can be 4 months\"; the 9 to 12 month INH durations in Table No. 6 are older guidance. {BK}"},
     {t: "head", text: "Evaluation of response to treatment"},
     {t: "list", items: [
       "Do **not routinely repeat CXR early in therapy (first 2 months)** because of **IRIS** (paradoxical x-ray worsening despite clinical improvement).",
-      "**Adults**: repeat sputum or culture at end of treatment. **Children**: clinical + radiologic evaluation (repeat in `2-3 months` if (+) CXR of TB disease, or at end of therapy if hilar adenopathy only)."
+      "**Adults**: repeat sputum or culture at end of treatment. **Children**: clinical + radiologic evaluation (repeat in 2-3 months if (+) CXR of TB disease, or at end of therapy if hilar adenopathy only)."
     ]},
     {t: "table", title: "Expected resolution with treatment", head: ["Finding", "Resolves in"], widths: [50, 50], rows: [
-      ["Pulmonary infiltrates", "`2-9 months`"],
-      ["Hilar adenopathy", "`2-3 years` (repeat at 6 months for a new baseline)"],
-      ["Pleural effusion", "`6-12 weeks`"],
-      ["Endobronchial hyperaeration", "As early as `3 weeks`"],
+      ["Pulmonary infiltrates", "2-9 months"],
+      ["Hilar adenopathy", "2-3 years (repeat at 6 months for a new baseline)"],
+      ["Pleural effusion", "6-12 weeks"],
+      ["Endobronchial hyperaeration", "As early as 3 weeks"],
       ["Miliary TB", "Several months"]
     ]},
     {t: "head", text: "Corticosteroids"},
     {t: "list", items: [
       "Indication: **adjunct in complicated childhood TB** to modulate the profound host inflammatory response.",
-      "Dose: **`2 mg/kg/day` (max `60 mg`) for `4-6 weeks`, then taper**.",
+      "Dose: **2 mg/kg/day (max 60 mg) for 4-6 weeks, then taper**.",
       "Indications: **meningitis, pericarditis, endobronchial TB, tuberculous pleural effusion, miliary TB, abdominal TB**."
     ]},
     {t: "table", title: "Use of steroids by form of TB", head: ["Form", "What the steroid does"], widths: [26, 74], rows: [
       ["**TB meningitis**", "Reduces vasculitis, inflammation, ICP and tissue damage; **improves survival**"],
       ["**TB pericarditis**", "Muffled heart sounds; relieves cardiac tamponade and prevents constriction"],
-      ["**Endobronchial TB**", "Unilateral wheezing (vs bilateral in asthma); clinical improvement in `10 days`, CXR improvement in `3 weeks`"],
+      ["**Endobronchial TB**", "Unilateral wheezing (vs bilateral in asthma); clinical improvement in 10 days, CXR improvement in 3 weeks"],
       ["**Miliary TB**", "Relieves the inflammatory response with alveolocapillary block and cyanosis"]
     ]},
     {t: "head", text: "Commonly used drugs"},
@@ -10647,7 +10647,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ["CSF", "Penetrates well into body fluids including CSF", "Enters CSF only across **inflamed meninges**", "Rapidly distributed to all tissues and fluids, including CSF", "Low levels in CSF", "Low levels, increase with inflamed meninges"],
       ["Elimination", "Metabolized in the liver, excreted by the kidneys", "Bile and urine; **orange** sweat, tears, saliva, urine and stool", "Liver metabolism, urinary excretion", "Kidneys", "Renal excretion"],
       ["Side effects", "**Neurotoxic, hepatotoxic** (with RIF)", "Hepatotoxicity (with INH), GI intolerance, skin rashes, influenza-like syndrome, **thrombocytopenia**", "**Hepatotoxic, hyperuricemia** (arthritis, pain in the joints of the hands)", "Reversible, dose-related **visual** complications: retrobulbar neuritis, decreased visual acuity, red-green color perception", "**Ototoxic, nephrotoxic**; sterile abscesses at IM sites"],
-      ["Discriminator", "Most effective anti-TB chemotaxis (chemotherapeutic) agent known; only drug shown to prevent complications; give **pyridoxine** if nutritionally deficient, pregnant, seizure disorder, uremia or diabetes", "Reassure patients the red-orange urine is not blood", "Only given for `2 months` (accepted: `3 months`)", "Watch vision", "2nd-line drug now; dropped as 1st-line because of ototoxicity and nephrotoxicity"]
+      ["Discriminator", "Most effective anti-TB chemotaxis (chemotherapeutic) agent known; only drug shown to prevent complications; give **pyridoxine** if nutritionally deficient, pregnant, seizure disorder, uremia or diabetes", "Reassure patients the red-orange urine is not blood", "Only given for 2 months (accepted: 3 months)", "Watch vision", "2nd-line drug now; dropped as 1st-line because of ototoxicity and nephrotoxicity"]
     ]},
     {t: "note", label: "Corrected · Book", text: "Isoniazid is the most effective anti-TB chemotherapeutic agent (the trans word \"chemotaxis\" is a slip). Ethambutol acts by inhibiting arabinosyl transferase (arabinogalactan synthesis in the cell wall), not RNA synthesis, and it is not nephrotoxic: it is renally excreted, so its dose is adjusted in renal failure. Rifampicin inhibits bacterial DNA-dependent RNA polymerase; pyrazinamide works best in the acidic intracellular environment. {BK}"},
     {t: "key", label: "Review", items: [
@@ -10663,11 +10663,11 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     ], caption: "Table No. 3. H isoniazid, R rifampicin, Z pyrazinamide, E ethambutol, S streptomycin; the numbers are the months of treatment."},
     {t: "note", label: "Corrected · Book", text: "The numbered WHO categories are the older (2006 era) system. Current WHO guidance treats drug-susceptible TB in children as 2HRZ(E)/4HR, allows a 4-month 2HRZ(E)/2HR regimen for non-severe TB in children 3 months to 16 years, and no longer uses streptomycin in the standard regimen; TB meningitis gets a longer or intensified regimen. {BK}"},
     {t: "table", title: "Dosages", head: ["Drug", "Dose (mg/kg)", "Maximum"], widths: [40, 30, 30], align: ["left", "center", "center"], rows: [
-      ["Isoniazid", "`10-15`", "`300` mg"],
-      ["Rifampicin", "`10-20`", "`600` mg"],
-      ["Pyrazinamide", "`20-40`", "`2` (g)"],
-      ["Ethambutol", "`15-25`", "`12` (as written)"],
-      ["Streptomycin", "`20-40`", "`1` (g)"]
+      ["Isoniazid", "10-15", "300 mg"],
+      ["Rifampicin", "10-20", "600 mg"],
+      ["Pyrazinamide", "20-40", "2 (g)"],
+      ["Ethambutol", "15-25", "12 (as written)"],
+      ["Streptomycin", "20-40", "1 (g)"]
     ], caption: "Table No. 4. {OT} Note: skipped by the lecturer, will not be asked in the exams. Maximums typed as in the trans; the ethambutol maximum is printed as 12, likely 1.2 g."},
     {t: "head", text: "Immune reconstitution (WHO, 2006)"},
     {t: "list", items: [
@@ -10684,12 +10684,12 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
    title: "IX. Smoking and Tuberculosis",
    blocks: [
     {t: "list", items: [
-      "Smoking or vaping **increases the risk of TB infection by `≥ 50%`**.",
+      "Smoking or vaping **increases the risk of TB infection by ≥ 50%**.",
       "**Vaping is NOT safer** than cigarettes (only more pleasant-tasting and more accessible): it causes **EVALI** (e-cigarette or vaping product use-associated lung injury) and increases the risk of myocardial infarction (heart attack), asthma, relapse, and mortality.",
       "Lecturer's takeaway: \"No, not one puff, ever.\""
     ]},
     {t: "table", title: "Effects of smoking in adults vs children", head: ["Adults", "Children"], rows: [
-      ["Increases risk of infection by at least `50%`", "Increases risk of infection"],
+      ["Increases risk of infection by at least 50%", "Increases risk of infection"],
       ["Increases risk of developing disease", "Promotes progression to disease"],
       ["Affects clinical manifestations, bacteriological conversion and the outcome of treatment", "More studies needed to evaluate effects on other outcomes of TB"],
       ["Increases risk of relapse and of mortality", "Proven fact that smoking triggers and worsens pediatric asthma"]
@@ -10705,12 +10705,12 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {t: "key", label: "Must remember", items: [
       "Children under 12 with primary TB are not contagious: low load, bacilli in nodes, little cough. Source case is an adult or adolescent.",
       "GeneXpert → PCR, bacillary load + rifampicin resistance, results within an hour to a day.",
-      "Younger child → higher risk, especially EPTB (infant: PTB `30-40%`, EPTB `10-20%`). Malnutrition → most significant predisposing factor.",
+      "Younger child → higher risk, especially EPTB (infant: PTB 30-40%, EPTB 10-20%). Malnutrition → most significant predisposing factor.",
       "Class I exposure → primary prophylaxis INH; Class II infection → secondary prophylaxis INH; Class III disease (3 of 5) → HRZE; Class IV inactive → no treatment.",
       "5 criteria: CXR, exposure, PPD, laboratory, clinical signs. Miliary pattern on CXR → diagnose outright.",
-      "Culture → gold standard (gastric aspirate under 6). TST: 5 TU intradermal, read induration at 48-72 h, `≥ 10 mm` in the Philippines, `≥ 5 mm` high risk.",
+      "Culture → gold standard (gastric aspirate under 6). TST: 5 TU intradermal, read induration at 48-72 h, ≥ 10 mm in the Philippines, ≥ 5 mm high risk.",
       "Endobronchial → unilateral wheeze, RML/RUL. Miliary → lumbar tap and fundoscopy. Effusion → no bacilli on tap, homogeneous density.",
-      "Steroids `2 mg/kg/day` (max `60 mg`): meningitis, pericarditis, endobronchial, effusion, miliary, abdominal.",
+      "Steroids 2 mg/kg/day (max 60 mg): meningitis, pericarditis, endobronchial, effusion, miliary, abdominal.",
       "Ethambutol → only bacteriostatic first-line drug, vision. Streptomycin → ototoxic, nephrotoxic. H, R, Z → hepatotoxic.",
       "No repeat CXR in the first 2 months → IRIS."
     ]}
@@ -10727,10 +10727,10 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "Close contact → same household; casual → brief conversation",
   "GeneXpert → PCR, load + rifampicin resistance",
   "Child under 12 → not contagious (low load, nodes, no cough)",
-  "Droplets → suspended `1-2 hours`, killed by sunlight, kept by darkness and moisture",
+  "Droplets → suspended 1-2 hours, killed by sunlight, kept by darkness and moisture",
   "## III. Risk and Predisposing Factors",
-  "Under 1 year → PTB `30-40%`, EPTB `10-20%`",
-  "TST positive → `3 weeks to 3 months` after infection; highest risk `6 months to 2 years`",
+  "Under 1 year → PTB 30-40%, EPTB 10-20%",
+  "TST positive → 3 weeks to 3 months after infection; highest risk 6 months to 2 years",
   "Malnutrition → most significant predisposing factor",
   "## IV. Immunopathogenesis",
   "Stage I → alveolar macrophage kills; Stage II → macrophage overwhelmed, cytokines call T cells",
@@ -10741,21 +10741,21 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "Class I → exposure only; II → (+) PPD; III → 3 of 5; IV → healed lesion",
   "## VI. Clinical Forms",
   "Most frequent primary finding → enlarged nodes without visible focus",
-  "Endobronchial → unilateral wheeze, prednisone `1-2 mg/kg/day` `6-12 weeks`",
-  "Miliary → millet seeds, lumbar tap and fundoscopy, death in `4-12 weeks` untreated",
+  "Endobronchial → unilateral wheeze, prednisone 1-2 mg/kg/day 6-12 weeks",
+  "Miliary → millet seeds, lumbar tap and fundoscopy, death in 4-12 weeks untreated",
   "Pleural effusion → older child, no bacilli on tap, homogeneous density",
   "## VII. Diagnosis",
   "Culture → gold standard; gastric aspirate under 6 years",
-  "TST → 5 TU intradermal, read at `48-72 h`; `≥ 5`, `≥ 10`, `≥ 15 mm` by risk",
-  "CXR → hilar adenopathy `92%`, sensitivity `83%`, specificity `36%`",
+  "TST → 5 TU intradermal, read at 48-72 h; ≥ 5, ≥ 10, ≥ 15 mm by risk",
+  "CXR → hilar adenopathy 92%, sensitivity 83%, specificity 36%",
   "Booster phenomenon → 2nd PPD positive after negative 1st",
   "## VIII. Management",
   "Primary prophylaxis → infant of mother with active TB",
-  "Steroids → `2 mg/kg/day`, max `60 mg`, `4-6 weeks`",
+  "Steroids → 2 mg/kg/day, max 60 mg, 4-6 weeks",
   "Ethambutol → bacteriostatic, optic neuritis; rifampicin → orange secretions",
   "IRIS → paradoxical worsening, no early repeat CXR",
   "## IX. Smoking",
-  "Smoking or vaping → TB infection risk up `≥ 50%`, EVALI"
+  "Smoking or vaping → TB infection risk up ≥ 50%, EVALI"
  ],
  quiz: [
   {
@@ -10898,7 +10898,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     ["**IV** Inactive", "(+)", "Healed or calcified", "No treatment"]
    ]},
    {title: "Clinical forms", head: ["Form", "Clue", "Extra"], rows: [
-    ["Endobronchial", "Unilateral wheeze, RML/RUL", "Prednisone `1-2 mg/kg/day`"],
+    ["Endobronchial", "Unilateral wheeze, RML/RUL", "Prednisone 1-2 mg/kg/day"],
     ["Miliary", "Millet seeds", "Lumbar tap, fundoscopy"],
     ["Pleural effusion", "Homogeneous density, no bacilli on tap", "Prednisone for absorption"]
    ]},
@@ -10910,9 +10910,9 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     ["Streptomycin", "Bactericidal and bacteriostatic", "Ototoxic, nephrotoxic"]
    ]},
    {title: "TST cut-offs", head: ["Cut-off", "Who"], rows: [
-    ["`≥ 5 mm`", "High risk: HIV, immunocompromised, contact of active case"],
-    ["`≥ 10 mm`", "Moderate risk: Philippines, under 4 years"],
-    ["`≥ 15 mm`", "Low risk: 4 years or older without risk factors"]
+    ["≥ 5 mm", "High risk: HIV, immunocompromised, contact of active case"],
+    ["≥ 10 mm", "Moderate risk: Philippines, under 4 years"],
+    ["≥ 15 mm", "Low risk: 4 years or older without risk factors"]
    ]}
   ]
  }
@@ -13021,7 +13021,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -13033,7 +13033,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -13102,7 +13102,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -13114,7 +13114,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -13139,7 +13139,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -13148,7 +13148,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -13188,7 +13188,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -13221,7 +13221,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -13305,7 +13305,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -13333,7 +13333,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -13389,7 +13389,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -13451,11 +13451,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -13490,7 +13490,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -13549,7 +13549,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -13561,10 +13561,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -13794,7 +13794,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -13817,7 +13817,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -13835,14 +13835,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -13949,7 +13949,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -15864,7 +15864,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){

@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -4015,15 +4015,15 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
           ]},
           {t:"Archibald L. Cochrane", rows:[
             ["Who","A Scottish doctor with a **Diploma in Public Health**; also a public health practitioner"],
-            ["War experience","Gained clinical experience during World War II as a medical officer in prisoner-of-war camps in Greece in `1941`. Handling patients let him apply his public health knowledge to actual patient care"],
+            ["War experience","Gained clinical experience during World War II as a medical officer in prisoner-of-war camps in Greece in 1941. Handling patients let him apply his public health knowledge to actual patient care"],
             ["1972 book","Effectiveness and Efficiency: Random Reflections on Health Services. He believed that much of medicine did not have sufficient evidence to justify its use, an observation from the dilemmas he met while practicing medicine"],
             ["Advocacy","Advocated **Randomized Control Trials (RCT)** to make medicine more effective and efficient"],
             ["Legacy","His advocacy of RCTs led to the Cochrane Library Database of Systematic Review (site where you can access articles; contains systematic reviews and meta-analysis articles), the **UK Cochrane Centre** in Oxford and the international **Cochrane Collaboration**"],
-            ["Access","Delivers seamless integrated access to over `6 million` articles from over `1,500` journals, over `19,000` online books, and hundreds of reference works, laboratory protocols and databases. Free to access; contains articles and journals, especially systematic review of literature of articles"]
+            ["Access","Delivers seamless integrated access to over 6 million articles from over 1,500 journals, over 19,000 online books, and hundreds of reference works, laboratory protocols and databases. Free to access; contains articles and journals, especially systematic review of literature of articles"]
           ]},
           {t:"Robert Fletcher", rows:[
             ["Who","An American **internist and epidemiologist**; author of the book for our course"],
-            ["Training","Graduated from Wesleyan University in `1962` and Harvard Medical School in `1966`; residency training in internal medicine at Stanford Medical Center and Johns Hopkins, where he also earned a Master's degree in Public Health"],
+            ["Training","Graduated from Wesleyan University in 1962 and Harvard Medical School in 1966; residency training in internal medicine at Stanford Medical Center and Johns Hopkins, where he also earned a Master's degree in Public Health"],
             ["Faculty","Held faculty appointments in Medicine and Epidemiology at McGill and at the University of North Carolina, Chapel Hill"],
             ["Editorial","Editor of **Annals of Internal Medicine** and on the International Advisory Board of **Lancet**"]
           ]},
@@ -4071,9 +4071,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
           {t:"2014", sub:"AUF School of Medicine Clinical Epidemiology Unit; CE20 offered SY 2014-2015"}
         ]},
         {t:"list", items:[
-          "`1984`: the Clinical Epidemiology Unit of the College of Medicine of the University of the Philippines, Manila was established. They sent doctors to Canada for training, and when they came back they established the program of Master in Clinical Epidemiology (`1992`).",
-          "`1992`: the MS Clinical Epidemiology was opened. Number of graduates 1992-2022 (30 years): `99`.",
-          "**Angeles University Foundation (AUF)** School of Medicine Clinical Epidemiology Unit was established in `2014`. The Clinical Epidemiology course (**CE20**) was offered in SY 2014-2015. Section Chief: Dr. Evelyn Yumiaco.",
+          "1984: the Clinical Epidemiology Unit of the College of Medicine of the University of the Philippines, Manila was established. They sent doctors to Canada for training, and when they came back they established the program of Master in Clinical Epidemiology (1992).",
+          "1992: the MS Clinical Epidemiology was opened. Number of graduates 1992-2022 (30 years): 99.",
+          "**Angeles University Foundation (AUF)** School of Medicine Clinical Epidemiology Unit was established in 2014. The Clinical Epidemiology course (**CE20**) was offered in SY 2014-2015. Section Chief: Dr. Evelyn Yumiaco.",
           "Other schools that offer Clinical Epidemiology: CIM, AUF, DLSU, UST. Even though the course is a requirement of **CHED**, some medical schools are unable to offer it due to lack of faculty. {OT}"
         ]},
         {t:"columns", head:["Aside from UP Manila and AUF, also offering Clinical Epidemiology in the medical course"], cols:[
@@ -4242,8 +4242,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         {t:"key", label:"Must remember", items:[
           "Clinical epidemiology → application of epidemiologic principles and methods to the practice of clinical medicine, to aid decision making.",
           "Clinical vs public health epidemiology → individual patient vs whole population.",
-          "Sackett → first Department of Clinical Epidemiology (McMaster, `1967`), critical appraisal (CMAJ `1981`).",
-          "Guyatt → introduced EBM in `1991` at McMaster.",
+          "Sackett → first Department of Clinical Epidemiology (McMaster, 1967), critical appraisal (CMAJ 1981).",
+          "Guyatt → introduced EBM in 1991 at McMaster.",
           "Bias → systematic deviation from the true value.",
           "Internal validity → correct for the sample studied. External validity → holds true for other settings.",
           "5 D's → death, disease, discomfort, disability, dissatisfaction.",
@@ -4254,22 +4254,22 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   ],
   summary: [
     "## I. History",
-    "**John R. Paul** → internist, Yale Poliomyelitis Study Unit `1931` with James D. Trask, concept of clinical epidemiology",
+    "**John R. Paul** → internist, Yale Poliomyelitis Study Unit 1931 with James D. Trask, concept of clinical epidemiology",
     "**Alvan R. Feinstein** → clinician, epidemiologist, statistician",
-    "- Clinical Judgement `1967`, Clinical Epidemiology `1985`, Principles of Medical Statistics `2002`",
+    "- Clinical Judgement 1967, Clinical Epidemiology 1985, Principles of Medical Statistics 2002",
     "**Cochrane** → Archibald Leman Cochrane, Scottish, Diploma in Public Health, RCT advocate",
-    "- Book `1972`: Effectiveness and Efficiency",
+    "- Book 1972: Effectiveness and Efficiency",
     "- Legacy → Cochrane Library Database of Systematic Review, Cochrane Collaboration",
     "**Robert Fletcher** → American internist and epidemiologist, author of the course book",
     "- Editor of Annals of Internal Medicine",
-    "**David Sackett** → first Department of Clinical Epidemiology, McMaster `1967`",
-    "- CMAJ articles `1981` → critical appraisal",
-    "- Oxford Center for Evidence Based Medicine `1994`",
-    "**Guyatt** → scientific medicine, introduced EBM `1991`",
+    "**David Sackett** → first Department of Clinical Epidemiology, McMaster 1967",
+    "- CMAJ articles 1981 → critical appraisal",
+    "- Oxford Center for Evidence Based Medicine 1994",
+    "**Guyatt** → scientific medicine, introduced EBM 1991",
     "## II. Philippines",
-    "UP Manila Clinical Epidemiology Unit → `1984`",
-    "MS Clinical Epidemiology → `1992`, `99` graduates in `30` years",
-    "AUF Clinical Epidemiology Unit → `2014`, CE20 since SY 2014-2015",
+    "UP Manila Clinical Epidemiology Unit → 1984",
+    "MS Clinical Epidemiology → 1992, 99 graduates in 30 years",
+    "AUF Clinical Epidemiology Unit → 2014, CE20 since SY 2014-2015",
     "Some schools cannot offer it → lack of faculty, though CHED requires it",
     "## III. Clinical Epidemiology",
     "Definition → epidemiologic principles and methods applied to clinical medicine",
@@ -4469,7 +4469,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      "2014"
     ],
     "a": 1,
-    "r": "`1984`. The MS program opened in 1992; AUF's unit came in 2014. (Sec. II)",
+    "r": "1984. The MS program opened in 1992; AUF's unit came in 2014. (Sec. II)",
     "w": [
      "1992 is when the MS program opened.",
      "",
@@ -9374,7 +9374,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -9386,7 +9386,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -9455,7 +9455,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -9467,7 +9467,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -9492,7 +9492,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -9501,7 +9501,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -9541,7 +9541,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -9574,7 +9574,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -9658,7 +9658,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -9686,7 +9686,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -9742,7 +9742,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -9804,11 +9804,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -9843,7 +9843,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -9902,7 +9902,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -9914,10 +9914,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -10147,7 +10147,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -10170,7 +10170,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -10188,14 +10188,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -10302,7 +10302,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -12217,7 +12217,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){

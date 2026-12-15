@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -4058,7 +4058,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         ["Structure","Capsid made of ~~hexon~~, ~~penton base~~ and ~~fiber proteins~~. These proteins matter in testing, as in the COVID-19 pandemic (PCR tests)"],
         ["Replication","Nucleus; can cause a **cytopathic effect**, a visible structural or biochemical change in a host cell caused by a viral infection"],
         ["Transmission","Respiratory droplets, direct contact, fecal-oral route, fomites, water exposure"],
-        ["Serotypes","More than `50` serotypes"]
+        ["Serotypes","More than 50 serotypes"]
       ]},
       {t:"head", text:"Pathogenesis"},
       {t:"list", items:[
@@ -4073,12 +4073,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"table", title:"Adenovirus syndromes", head:["Syndrome","Features","Who and where"], rows:[
         ["**Pharyngoconjunctival fever**","Fever, sore throat, conjunctivitis","Respiratory and conjunctival mucosa"],
         ["**Acute respiratory distress**","Respiratory disease","Common in **military recruits**: adenovirus types 4, 7 and 14, due to crowding; also common in evacuation centers"],
-        ["**Gastroenteritis**","Presents as diarrhea","Common in **infants**, types `40` and `41`"],
+        ["**Gastroenteritis**","Presents as diarrhea","Common in **infants**, types 40 and 41"],
         ["**Hemorrhagic cystitis**","Infection of the urinary bladder","Common in **boys**"],
         ["**Keratoconjunctivitis**","Eye infection","**Swimming pools**, especially when the pool is not chlorinated; public use of pools increases infection"]
       ], caption:"Match the serotype to the setting: types 4, 7 and 14 in crowded recruits, types 40 and 41 in infant diarrhea."},
       {t:"head", text:"Diagnosis"},
-      {t:"prose", text:"**Molecular (PCR)** testing is ==sensitive and rapid==, so PCR is considered the **preferred diagnostic test**. A respiratory panel runs about `15` wells, each designed to detect a different virus, plus an **internal control**, and results are read from the amplification curves. The curves usually appear **sigmoidal** and carry labels for proteins and genes, such as the ~~hexon gene~~. Respiratory panels can be expensive: in Bataan General Hospital it can cost around `₱14,000`."},
+      {t:"prose", text:"**Molecular (PCR)** testing is ==sensitive and rapid==, so PCR is considered the **preferred diagnostic test**. A respiratory panel runs about 15 wells, each designed to detect a different virus, plus an **internal control**, and results are read from the amplification curves. The curves usually appear **sigmoidal** and carry labels for proteins and genes, such as the ~~hexon gene~~. Respiratory panels can be expensive: in Bataan General Hospital it can cost around ₱14,000."},
       {t:"figure", slot:"c1-f6", label:"Figure No. 6", caption:"PCR respiratory panel: amplification curves for each viral target and the internal control.", describes:"Find the internal control curve first: it decides whether the run is valid. Then look for any viral target whose curve rises in a sigmoidal (S-shaped) pattern; that target is positive."},
       {t:"flow", label:"Diagram 2", title:"Reading the PCR curves", groups:[
         {label:"Internal control sigmoidal: test valid", nodes:[
@@ -4099,7 +4099,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"head", text:"Prevention"},
       {t:"list", items:[
         "There is generally **no routinely available vaccine** for adenovirus in the civilian population.",
-        "An **oral live vaccine** against types `4` and `7` is available and is given primarily to **military recruits**.",
+        "An **oral live vaccine** against types 4 and 7 is available and is given primarily to **military recruits**.",
         "Prevention in the general population relies on hygiene and infection control: proper hand hygiene and handwashing, adequate **chlorination of swimming pools**, and other appropriate infection-control practices."
       ]}
     ]},
@@ -4149,12 +4149,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"figure", slot:"c1-f9", label:"Figure No. 9", caption:"HPV clinical manifestations: flat warts, common warts, genital warts and plantar warts.", describes:"Compare the four wart types by site: flat warts on the face or hands, common warts on the fingers, genital warts in the anogenital area, plantar warts on the soles."},
       {t:"table", title:"HPV types and lesions", head:["Risk","Lesion","HPV types"], rows:[
         ["## Low-risk HPV"],
-        ["Low","**Verruca vulgaris** (common wart)","`2`, `4`"],
-        ["Low","**Plantar warts**","`1`"],
-        ["Low","**Flat warts**","`3`, `10`"],
-        ["Low","**Condyloma acuminata** (genital warts)","`6`, `11`"],
+        ["Low","**Verruca vulgaris** (common wart)","2, 4"],
+        ["Low","**Plantar warts**","1"],
+        ["Low","**Flat warts**","3, 10"],
+        ["Low","**Condyloma acuminata** (genital warts)","6, 11"],
         ["## High-risk HPV"],
-        ["High","**Cervical carcinoma**","`16`, `18`, `31`, `33`"]
+        ["High","**Cervical carcinoma**","16, 18, 31, 33"]
       ], caption:"Genital warts (6, 11) are low risk; cervical cancer types start at 16 and 18."},
       {t:"note", label:"Source note", text:"The trans captions Figure No. 9 with the word \"Transmission\"; the figure shows clinical manifestations (wart types), so it is labelled that way here."},
       {t:"head", text:"Prevention"},
@@ -4163,16 +4163,16 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         {slot:"c1-f11", label:"Figure No. 11", caption:"Gardasil 9 vaccine: human papillomavirus 9-valent vaccine, recombinant.", describes:"Read the serotype line on the box: types 6, 11, 16, 18, 31, 33, 45, 52 and 58."}
       ]},
       {t:"list", items:[
-        "**Age eligible** for HPV vaccine: the ideal window is as early as `9` years old up to `26-27` years old.",
+        "**Age eligible** for HPV vaccine: the ideal window is as early as 9 years old up to 26-27 years old.",
         "The vaccine can also be given to boys, to prevent them from becoming carriers.",
         "**Pap smear**",
         "**Practice safe sex.**",
         "**Virgins are still at risk**: vaccinate the partner and practice safe sex."
       ]},
       {t:"table", title:"HPV vaccines", head:["Vaccine","HPV types covered","Note"], rows:[
-        ["**Bivalent**","`16`, `18`","Prevents cancer"],
-        ["**Quadrivalent**","`6`, `11`, `16`, `18`","Adds the genital wart types"],
-        ["**Nonavalent** (Gardasil 9)","`6`, `11`, `16`, `18`, `31`, `33`, `45`, `52`, `58`","Most recent"]
+        ["**Bivalent**","16, 18","Prevents cancer"],
+        ["**Quadrivalent**","6, 11, 16, 18","Adds the genital wart types"],
+        ["**Nonavalent** (Gardasil 9)","6, 11, 16, 18, 31, 33, 45, 52, 58","Most recent"]
       ], caption:"Every vaccine covers 16 and 18; the nonavalent types are read from the box in Figure No. 11."},
       {t:"note", label:"Source note", text:"The trans writes \"Quadri\" and \"Nano: Most recent\"; read as **quadrivalent** and **nonavalent** (9-valent), which is the Gardasil 9 vaccine of Figure No. 11."},
       {t:"head", text:"Diagnosis"},
@@ -4204,7 +4204,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"figure", slot:"c1-f13", label:"Figure No. 13", caption:"Variola virus lesions on day 4, day 7, day 14 and day 21 (scale bar 1 cm = 0.4 inches).", describes:"Follow one lesion over time: a raised papule on day 4, a fluid-filled vesicle-pustule by day 7, a depressed pustule by day 14, and a crust by day 21."},
       {t:"head", text:"Diagnosis and prevention", lvl:2},
       {t:"list", items:[
-        "In `1980`, smallpox was **eradicated**.",
+        "In 1980, smallpox was **eradicated**.",
         "Diagnosis: **electron microscopy**; **PCR** (confirmatory).",
         "Prevention: smallpox virus provides ==cross-protection against monkeypox==."
       ]},
@@ -4239,7 +4239,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"note", label:"Source note", text:"Figure No. 14 spans two images in the trans (a summary panel and a photo grid); both are kept, the second labelled \"(second)\"."},
       {t:"head", text:"Clinical presentation (Batch 2027 trans, Dr. Bondoc)", lvl:2},
       {t:"list", items:[
-        "MCV causes characteristic **small** (`3-5mm` on average), skin-coloured, **dome-shaped, umbilicated papules** (some with a caseous center). {OT}",
+        "MCV causes characteristic **small** (3-5mm on average), skin-coloured, **dome-shaped, umbilicated papules** (some with a caseous center). {OT}",
         "Lesions typically number `<20` and are generally **not** found on the palms and soles. {OT}",
         "Lesions (aka **mollusca**) can present atypically as large (**giant molluscum**) or widespread in **immunocompromised** patients. {OT}"
       ]},
@@ -4258,7 +4258,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         ["**Topical therapy**","**Imiquimod** (promotes immune response), alkali agents (**KOH**), **retinoic acid**, **salicylic acid**"]
       ]},
       {t:"list", items:[
-        "Individual lesions usually self-resolve within `2` months, but **autoinoculation** from scratching or trauma may extend the infection for up to a year. {OT}",
+        "Individual lesions usually self-resolve within 2 months, but **autoinoculation** from scratching or trauma may extend the infection for up to a year. {OT}",
         "Lesions on the **genital areas** indicate ==sexual transmission in adults==. {OT}",
         "In **children**, genital lesions are typically secondary to autoinoculation. {OT}",
         "There is no clear evidence to support treatment in immunosuppressed individuals. {OT}"
@@ -4290,14 +4290,14 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"prose", text:"The trans writes the entry route as \"bleed products\"; it is read as **blood products**."},
       {t:"head", text:"Clinical manifestation"},
       {t:"list", items:[
-        "**Incubation period**: `4-14` days (average `7-12` days, or 1 week).",
+        "**Incubation period**: 4-14 days (average 7-12 days, or 1 week).",
         "**Prodrome** (mild, non-specific): low-grade fever, malaise, headache, anorexia."
       ]},
       {t:"figure", slot:"c1-f17", label:"Figure No. 17", caption:"Clinical manifestations of human parvovirus B19: characteristic rash, other manifestations, and disease in pregnancy.", describes:"Panel 3 shows the slapped-cheek rash and the lacy rash on the trunk and limbs; panel 4 shows other manifestations such as arthralgia (often in women) and transient aplastic crisis; panel 5 shows pregnancy, where infection can cause fetal hydrops."},
       {t:"list", items:[
         "The **slapped cheek rash** is the most distinctive: a bright-red erythema on both cheeks, ==sparing the nasolabial folds==.",
         "It progresses to a **lacy rash** on the trunk and extremities.",
-        "The rashes may last `1-3` days and may **recur with exercise and sun exposure**."
+        "The rashes may last 1-3 days and may **recur with exercise and sun exposure**."
       ]},
       {t:"note", label:"Source note", text:"The trans gives the rash as lasting 1-3 days here, while the Batch 2027 timeline below says the rash fades after 2-4 days; both are kept as written."},
       {t:"head", text:"Progression of disease (Batch 2027 trans)", lvl:2},
@@ -4314,11 +4314,11 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         ]}
       ], caption:"The first phase is the viremic, reticulocytopenic phase; the rash comes later, with the antibody response."},
       {t:"list", items:[
-        "Incubation averages `1-2` weeks (up to `3` weeks). {OT}",
-        "**Viremia** occurs `1` week after infection and persists for `5` days; virus is present in nasal washes and gargle specimens (pharynx). {OT}",
+        "Incubation averages 1-2 weeks (up to 3 weeks). {OT}",
+        "**Viremia** occurs 1 week after infection and persists for 5 days; virus is present in nasal washes and gargle specimens (pharynx). {OT}",
         "**First phase**: at the end of the first week, with viremia; flulike symptoms (fever, malaise, myalgia, chills, itching). The first illness coincides with viremia, ~~reticulocytopenia~~ and detection of circulating **IgM-parvovirus immune complexes**. {OT}",
-        "**Second phase**: begins after the incubation period (`2` weeks); erythematous **slapped-cheek** facial rash, lacelike rash on the limbs or trunk, possibly joint symptoms in adults; short-lived, the rash fades after `2-4` days. {OT}",
-        "Specific **IgG antibodies** appear about `15` days postinfection. {OT}"
+        "**Second phase**: begins after the incubation period (2 weeks); erythematous **slapped-cheek** facial rash, lacelike rash on the limbs or trunk, possibly joint symptoms in adults; short-lived, the rash fades after 2-4 days. {OT}",
+        "Specific **IgG antibodies** appear about 15 days postinfection. {OT}"
       ]},
       {t:"head", text:"Diagnosis"},
       {t:"table", head:["Test","Finding or use"], rows:[
@@ -4330,9 +4330,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"head", text:"Prevention"},
       {t:"list", items:["Supportive", "==No vaccine available=="]},
       {t:"table", title:"Table No. 1 · Important Properties of Parvoviruses", head:["Property","Parvoviruses"], rows:[
-        ["Virion","Icosahedral, `18-26 nm` in diameter, `32` capsomeres"],
-        ["Composition","DNA (`20%`), protein (`80%`)"],
-        ["Genome","Single-stranded DNA, linear, `5.6 kb`, MW `1.5-2.0` million"],
+        ["Virion","Icosahedral, 18-26 nm in diameter, 32 capsomeres"],
+        ["Composition","DNA (20%), protein (80%)"],
+        ["Genome","Single-stranded DNA, linear, 5.6 kb, MW 1.5-2.0 million"],
         ["Proteins","One major (~~VP2~~) and one minor (~~VP1~~)"],
         ["Envelope","None"],
         ["Replication","Nucleus, dependent on functions of dividing host cells"],
@@ -4385,45 +4385,45 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "Replication in nucleus with host DNA-dependent DNA polymerase",
     "- Exception: poxvirus replicates in the cytoplasm",
     "## III. Adenovirus",
-    "Non-enveloped, icosahedral, linear dsDNA, more than `50` serotypes",
+    "Non-enveloped, icosahedral, linear dsDNA, more than 50 serotypes",
     "Capsid → hexon, penton base, fiber proteins",
     "Pharyngoconjunctival fever → fever, sore throat, conjunctivitis",
-    "Acute respiratory distress → military recruits, types `4`, `7`, `14`",
-    "Gastroenteritis → infants, types `40` and `41`",
+    "Acute respiratory distress → military recruits, types 4, 7, 14",
+    "Gastroenteritis → infants, types 40 and 41",
     "Hemorrhagic cystitis → boys",
     "Keratoconjunctivitis → unchlorinated swimming pools",
     "PCR → preferred test, sensitive and rapid",
     "- Flat internal control → invalid run",
     "Culture in HEp-2 or HeLa cells → grape-like changes, research labs only",
-    "Oral live vaccine against types `4` and `7` → military recruits only",
+    "Oral live vaccine against types 4 and 7 → military recruits only",
     "## IV. Human Papillomavirus (HPV)",
     "Non-enveloped, circular dsDNA, infects basal epithelial cells",
     "E6 → degrades p53 → less apoptosis, genomic instability",
     "E7 → inactivates Rb → continuous cell cycle",
     "Intraepithelial neoplasia → basement membrane intact, carcinoma → beyond it",
-    "Low risk → verruca vulgaris `2`, `4`, plantar `1`, flat `3`, `10`, condyloma `6`, `11`",
-    "High risk → cervical carcinoma `16`, `18`, `31`, `33`",
-    "Vaccine age → `9` to `26-27` years, boys too",
-    "- Bivalent `16`, `18`, quadrivalent `6`, `11`, `16`, `18`, nonavalent most recent",
+    "Low risk → verruca vulgaris 2, 4, plantar 1, flat 3, 10, condyloma 6, 11",
+    "High risk → cervical carcinoma 16, 18, 31, 33",
+    "Vaccine age → 9 to 26-27 years, boys too",
+    "- Bivalent 16, 18, quadrivalent 6, 11, 16, 18, nonavalent most recent",
     "Diagnosis → Pap smear or biopsy, HPV DNA typing by PCR",
     "## V. Poxviruses",
     "Poxvirus → largest, most complex DNA virus, enveloped, brick-shaped, cytoplasm",
     "Smallpox → respiratory entry, viremia, macule to crust, all lesions same stage",
-    "- Eradicated `1980`, PCR confirmatory, electron microscopy",
+    "- Eradicated 1980, PCR confirmatory, electron microscopy",
     "Monkeypox → zoonosis of rodents and primates",
     "- Prodrome with lymphadenopathy, rash from face to palms and soles",
     "- PCR gold standard, supportive care, tecovirimat",
     "Molluscum → umbilicated pearl-like papules, children and swimmers",
-    "- `3-5mm`, usually `<20` lesions, spares palms and soles",
+    "- 3-5mm, usually `<20` lesions, spares palms and soles",
     "- Clinical diagnosis, biopsy if needed",
     "- Extensive disease → test for HIV or DOCK8 deficiency",
-    "- Self-resolves within `2` months, curettage, cryotherapy, imiquimod",
+    "- Self-resolves within 2 months, curettage, cryotherapy, imiquimod",
     "## VI. Human Parvovirus B19",
     "Extremely small, non-enveloped ssDNA, receptor P antigen (globoside)",
     "Erythroid precursor tropism → halts erythropoiesis → anemia",
-    "Incubation `4-14` days, viremia `1` week after infection",
+    "Incubation 4-14 days, viremia 1 week after infection",
     "Slapped cheek rash sparing nasolabial folds, then lacy rash",
-    "IgG appears about `15` days postinfection",
+    "IgG appears about 15 days postinfection",
     "CBC → severe anemia, very low reticulocytes, PCR most sensitive",
     "Bone marrow → giant pronormoblasts with inclusions",
     "Transient aplastic crisis → underlying hemolysis",
@@ -4479,7 +4479,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {q:"A child has fever, sore throat and red eyes after attending camp. Which adenovirus syndrome is this?", lvl:3, opts:["Hemorrhagic cystitis","Pharyngoconjunctival fever","Acute respiratory distress","Gastroenteritis"], a:1, r:"Fever, sore throat and conjunctivitis define **pharyngoconjunctival fever**. (Sec. III)"},
       {q:"A 25-year-old woman has soft cauliflower-like growths on the vulva. Which HPV types are expected?", lvl:3, opts:["HPV 6 and 11","HPV 16 and 18","HPV 2 and 4","HPV 1"], a:0, r:"**Condyloma acuminata** (genital warts) are low-risk HPV 6 and 11. (Sec. IV)"},
       {q:"A cervical biopsy shows dysplastic cells through the epithelium but an intact basement membrane, and HPV 16 is detected. What is the lesion, and which protein drives continuous cycling?", lvl:4, opts:["Invasive carcinoma; E6 on Rb","Condyloma; E7 on p53","Intraepithelial neoplasia; E7 on Rb","Invasive carcinoma; E7 on p53"], a:2, r:"An intact basement membrane means **intraepithelial neoplasia**. **E7** inactivates **Rb**, keeping the cell cycle continuous; E6 acts on p53. (Sec. IV)"},
-      {q:"A mother asks whether her 10-year-old son should get the HPV vaccine. What is the best answer?", lvl:3, opts:["No, the vaccine is for girls only","Yes, so he does not become a carrier","No, he must wait until age 26","Only if he already has genital warts"], a:1, r:"The vaccine can be given to boys to prevent them from becoming carriers, and the window starts at age `9`. (Sec. IV)"},
+      {q:"A mother asks whether her 10-year-old son should get the HPV vaccine. What is the best answer?", lvl:3, opts:["No, the vaccine is for girls only","Yes, so he does not become a carrier","No, he must wait until age 26","Only if he already has genital warts"], a:1, r:"The vaccine can be given to boys to prevent them from becoming carriers, and the window starts at age 9. (Sec. IV)"},
       {q:"A patient has a plantar wart on the heel. Which HPV type and risk level fit?", lvl:3, opts:["HPV 16, high risk","HPV 6, low risk","HPV 1, low risk","HPV 31, high risk"], a:2, r:"**Plantar warts** are HPV 1, low risk. (Sec. IV)"},
       {q:"A woman with a normal-looking cervix asks how HPV infection is confirmed and typed. Which test fits?", lvl:3, opts:["Viral culture in HeLa cells","HPV DNA typing by PCR","Serology for HPV antibodies","Electron microscopy of skin"], a:1, r:"Molecular testing uses **HPV DNA typing by PCR**; histopath uses Pap smear or biopsy. (Sec. IV)"},
       {q:"In an outbreak, patients' lesions progress together from macules to pustules to crusts, all at the same stage. Which agent fits, and which test confirms it?", lvl:4, opts:["Varicella; Tzanck smear","Molluscum; skin biopsy","Parvovirus B19; serology","Variola; PCR"], a:3, r:"Lesions all at the **same stage** point to **variola** (smallpox), unlike varicella. **PCR** is confirmatory. (Sec. V)"},
@@ -4506,12 +4506,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   {title:"DNA virus comparison", head:["Virus","Genome and envelope","Key disease","Diagnosis"], rows:[
     ["**Adenovirus**","Linear dsDNA, non-enveloped","Respiratory, GI, hemorrhagic cystitis, keratoconjunctivitis","PCR preferred"],
     ["**HPV**","Circular dsDNA, non-enveloped","Warts, cervical carcinoma","Pap smear or biopsy, HPV DNA typing by PCR"],
-    ["**Variola**","Linear dsDNA, enveloped","Smallpox, eradicated `1980`","PCR confirmatory, electron microscopy"],
+    ["**Variola**","Linear dsDNA, enveloped","Smallpox, eradicated 1980","PCR confirmatory, electron microscopy"],
     ["**Monkeypox**","Linear dsDNA, enveloped","Vesiculopustular rash, lymphadenopathy","PCR gold standard"],
     ["**Molluscum contagiosum virus**","dsDNA, enveloped","Umbilicated pearl-like papules","Clinical, biopsy if needed"],
     ["**Parvovirus B19**","ssDNA, non-enveloped","Fifth disease, aplastic crisis, hydrops fetalis","PCR most sensitive, CBC and reticulocytes"]]},
-  {title:"Adenovirus serotypes", head:["Syndrome","Group"], rows:[["Acute respiratory distress","Military recruits, types `4`, `7`, `14`"],["Gastroenteritis","Infants, types `40` and `41`"],["Hemorrhagic cystitis","Boys"],["Keratoconjunctivitis","Swimming pools"]]},
-  {title:"HPV vaccines", head:["Vaccine","Types"], rows:[["Bivalent","`16`, `18`"],["Quadrivalent","`6`, `11`, `16`, `18`"],["Nonavalent","`6`, `11`, `16`, `18`, `31`, `33`, `45`, `52`, `58`"]]},
+  {title:"Adenovirus serotypes", head:["Syndrome","Group"], rows:[["Acute respiratory distress","Military recruits, types 4, 7, 14"],["Gastroenteritis","Infants, types 40 and 41"],["Hemorrhagic cystitis","Boys"],["Keratoconjunctivitis","Swimming pools"]]},
+  {title:"HPV vaccines", head:["Vaccine","Types"], rows:[["Bivalent","16, 18"],["Quadrivalent","6, 11, 16, 18"],["Nonavalent","6, 11, 16, 18, 31, 33, 45, 52, 58"]]},
   {title:"B19 syndromes", head:["Syndrome","Host","Feature"], rows:[["Erythema infectiosum","Children; adults","Rash; arthralgia-arthritis"],["Transient aplastic crisis","Underlying hemolysis","Severe acute anemia"],["Pure red cell aplasia","Immunodeficiencies","Chronic anemia"],["Hydrops fetalis","Fetus","Fatal anemia"]]}
 ]}});
 if (window.__dcApplyPatches) window.__dcApplyPatches();
@@ -6617,7 +6617,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -6629,7 +6629,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -6698,7 +6698,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -6710,7 +6710,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -6735,7 +6735,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -6744,7 +6744,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -6784,7 +6784,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -6817,7 +6817,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -6901,7 +6901,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -6929,7 +6929,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -6985,7 +6985,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -7047,11 +7047,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -7086,7 +7086,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -7145,7 +7145,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -7157,10 +7157,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -7390,7 +7390,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -7413,7 +7413,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -7431,14 +7431,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -7545,7 +7545,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -9460,7 +9460,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){

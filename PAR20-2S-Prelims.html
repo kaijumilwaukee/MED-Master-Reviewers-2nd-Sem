@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -4319,7 +4319,7 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
           "Diagnostic parasitology confirms the **presence or absence** of infection: check the **sensitivity** and **specificity** of the tests, and identify the **species** and the **stage** of the infection.",
           "It requires correlation of **clinical findings**, **epidemiologic history**, and **laboratory findings**.",
           "**Proper specimen collection is crucial.**",
-          "A **negative result does not always exclude infection**, because most diagnostic tests for parasites have low sensitivity, and some require `3` specimen collections to identify or exclude the infection."
+          "A **negative result does not always exclude infection**, because most diagnostic tests for parasites have low sensitivity, and some require 3 specimen collections to identify or exclude the infection."
         ]},
         {t:"ai", title:"Foundation: sensitivity and specificity", items:[
           {p:"This is a refresher of a 1st year and CE20 concept the section leans on, not lecture content."},
@@ -4389,12 +4389,12 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
         ]},
         {t:"list", items:[
           "A **quantitative thick smear** using a fixed amount of stool.",
-          "Template amount: `41.7 mg` of stool (the trans writes \"Cellophane = 41.7g\"). {MK}",
+          "Template amount: 41.7 mg of stool (the trans writes \"Cellophane = 41.7g\"). {MK}",
           "Estimates the **egg burden per gram (EPG)**.",
           "Recommended for ==mass screening== and ==control programs==.",
-          "Helps in the assessment of **infection intensity**: egg burden per gram = number of eggs counted x `24`."
+          "Helps in the assessment of **infection intensity**: egg burden per gram = number of eggs counted x 24."
         ]},
-        {t:"note", label:"AI suggests", text:"The trans reads \"Cellophane = 41.7g\". In the standard Kato-Katz kit the template delivers `41.7 mg` of stool, which is why the egg count is multiplied by `24` (`41.7 mg` x 24 = about 1 g) to give eggs per gram. Not checked against the Belizario chapter; confirm with the book."},
+        {t:"note", label:"AI suggests", text:"The trans reads \"Cellophane = 41.7g\". In the standard Kato-Katz kit the template delivers 41.7 mg of stool, which is why the egg count is multiplied by 24 (41.7 mg x 24 = about 1 g) to give eggs per gram. Not checked against the Belizario chapter; confirm with the book."},
         {t:"head", text:"Limitations"},
         {t:"list", items:[
           "In **hookworm** eggs, they are ==rapidly cleared due to glycerol==, so hookworm infection or eggs are sometimes missed.",
@@ -4447,7 +4447,7 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
         ], caption:"Both recover larvae, not eggs."},
         {t:"head", text:"Notes from the previous batch: parasite culture {OT}"},
         {t:"list", items:[
-          "**Direct method**: usually you can get the verification after `2` specimens; you can examine it via microscopic evaluation by HPO or LPO. {OT}",
+          "**Direct method**: usually you can get the verification after 2 specimens; you can examine it via microscopic evaluation by HPO or LPO. {OT}",
           "Why culture parasites? The **Harada-Mori technique** is a method of culturing parasites. {OT}",
           "There are parasites whose species you can distinguish just by looking at them; for example, **hookworms** can be identified by culturing the egg until it becomes a larva. {OT}",
           "Two kinds of floating techniques: **sedimentation** and **flotation**. {OT}",
@@ -4628,9 +4628,9 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
       title: "XIV. Final Review",
       blocks: [
         {t:"key", label:"Must remember", items:[
-          "DFS → fastest, simplest, fresh stool within `1 hour`, low sensitivity.",
+          "DFS → fastest, simplest, fresh stool within 1 hour, low sensitivity.",
           "Saline → motile trophozoites; iodine → cyst morphology.",
-          "Kato-Katz → EPG = eggs counted x `24`, misses hookworm (glycerol clearing).",
+          "Kato-Katz → EPG = eggs counted x 24, misses hookworm (glycerol clearing).",
           "Sedimentation → formalin-ether; flotation → zinc sulfate.",
           "Baermann → Strongyloides; Harada-Mori → hookworm and Strongyloides.",
           "Scotch tape → Enterobius, morning before bath or defecation.",
@@ -4644,7 +4644,7 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
     "## I. Diagnostic Parasitology",
     "Clinical picture non-specific → treatment species-specific",
     "- Misdiagnosis → treatment failure or resistance",
-    "Negative result does not exclude infection → low sensitivity, some need `3` specimens",
+    "Negative result does not exclude infection → low sensitivity, some need 3 specimens",
     "Correlate clinical, epidemiologic and laboratory findings",
     "Specimens → stool, blood, urine, sputum, tissue biopsy, perianal swab",
     "- Urine → S. haematobium, sputum → Paragonimus, biopsy → Trichinella and Leishmania",
@@ -4652,7 +4652,7 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
     "## II. Direct Fecal Smear",
     "For intestinal protozoa and helminths, fast, inexpensive, low sensitivity",
     "Pea-sized stool, NSS on one spot, iodine on the other, coverslips",
-    "- Examine within `1 hour` because trophozoites lose motility",
+    "- Examine within 1 hour because trophozoites lose motility",
     "## III. Kato-Katz",
     "Quantitative thick smear, fixed amount of stool",
     "- Mass screening and control programs, infection intensity",
@@ -4676,7 +4676,7 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
     "Timing crucial → periodicity of filariasis",
     "Eosinophilia → think parasites, anemia → think hookworm",
     "## IX. Knott's Concentration",
-    "Microfilariae in blood → EDTA or citrated blood, `2%` formalin, centrifuge, read sediment",
+    "Microfilariae in blood → EDTA or citrated blood, 2% formalin, centrifuge, read sediment",
     "## X. Tissue and Body Fluids",
     "Sample the site of complaint",
     "- S. haematobium egg → terminal spike, Naegleria fowleri → CSF",
@@ -4708,7 +4708,7 @@ window.QUIZ_WHY["PAR20|m1|prof"] = [["S. haematobium is African and causes hemat
       {q:"How soon should stool for a direct fecal smear ideally be examined?", lvl:1, opts:["Within 1 hour","Within 6 hours","Within 12 hours","Within 24 hours"], a:0, r:"Stool should ideally be examined immediately, preferably **within 1 hour** of collection. (Sec. II)"},
       {q:"Which solution in the direct fecal smear best shows motile trophozoites?", lvl:1, opts:["Iodine","Formalin","Zinc sulfate","Saline"], a:3, r:"In **saline**, motile trophozoites are seen. Iodine is for cyst morphology; formalin and zinc sulfate are concentration reagents. (Sec. II)"},
       {q:"In iodine, parasites and their structures appear what color?", lvl:1, opts:["Pink-red","Blue-green","Yellow-brown","Transparent"], a:2, r:"With **iodine**, parasites appear brownish or yellow-brown. Pink-red is the modified acid-fast look; transparent is saline. (Sec. II)"},
-      {q:"The Kato-Katz egg count is multiplied by what number to give eggs per gram?", lvl:1, opts:["12","24","41.7","10"], a:1, r:"Egg burden per gram = number of eggs counted x `24`. (Sec. III)"},
+      {q:"The Kato-Katz egg count is multiplied by what number to give eggs per gram?", lvl:1, opts:["12","24","41.7","10"], a:1, r:"Egg burden per gram = number of eggs counted x 24. (Sec. III)"},
       {q:"Which reagent is used in the sedimentation concentration technique?", lvl:1, opts:["Zinc sulfate","Glycerol","Formalin-ether","Iron hematoxylin"], a:2, r:"**Sedimentation** uses formalin-ether; flotation uses zinc sulfate. (Sec. IV)"},
       {q:"The Baermann technique is used mainly for which parasite?", lvl:1, opts:["Strongyloides stercoralis","Enterobius vermicularis","Schistosoma haematobium","Paragonimus"], a:0, r:"The **Baermann technique** recovers live larvae of ~~Strongyloides stercoralis~~. (Sec. V)"},
       {q:"Graham's method is another name for which technique?", lvl:1, opts:["Knott's technique","Kato-Katz technique","Harada-Mori culture","Scotch tape technique"], a:3, r:"The **Scotch tape technique** is also called the cellophane tape test or **Graham's method**. (Sec. VI)"},
@@ -5106,7 +5106,7 @@ window.QUIZ_WHY["PAR20|m3|prof"] = [["Kato-Katz rarely finds Enterobius eggs.", 
           "Natural host → fish-eating birds; intermediate host → freshwater fish.",
           "Infective stage → larvae in raw fish (kinilaw); diagnostic stage → unembryonated eggs in stool.",
           "Autoinfection → hyperinfection; worms in the jejunal mucosa.",
-          "Egg → peanut-shaped, bile stained, striated shell, inconspicuous bipolar plugs, `35 to 45` x `20 to 25` µm.",
+          "Egg → peanut-shaped, bile stained, striated shell, inconspicuous bipolar plugs, 35 to 45 x 20 to 25 µm.",
           "Triad → abdominal pain, chronic diarrhea, borborygmus; malabsorption, protein and potassium loss, cachexia.",
           "Mebendazole 200 mg BID x 20 days (drug of choice); albendazole 400 mg/day alternative.",
           "Endemic → N. Luzon (Ilocos), Bohol, Leyte, Mindanao (Monkayo 1998); also Thailand."
@@ -5144,7 +5144,7 @@ window.QUIZ_WHY["PAR20|m3|prof"] = [["Kato-Katz rarely finds Enterobius eggs.", 
     "## VI. Clinical",
     "Triad → abdominal pain, chronic diarrhea, borborygmus",
     "## VIII. Diagnosis",
-    "Eggs on direct smear, `35 to 45` x `20 to 25` µm; duodenal aspiration",
+    "Eggs on direct smear, 35 to 45 x 20 to 25 µm; duodenal aspiration",
     "## IX. Treatment",
     "Mebendazole 200 mg BID x 20 days; albendazole 400 mg/day",
     "## X. Distribution",
@@ -5301,15 +5301,15 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"prose", text:"Parasites ==infect very large numbers of people==, a major medical problem, especially in **tropical countries**. The figures below are yearly statistics; Doc noted that they actually change."},
         {t:"table", title:"Burden of parasitic infections (per the trans)", head:["Parasite or group","Burden"], rows:[
           ["## Deaths per year"],
-          ["**Malaria**","Kills `1-3 x 10^5` people every year"],
-          ["**Schistosoma**","Kills `0.5 - 1 x 10^5` people every year"],
+          ["**Malaria**","Kills 1-3 x 10^5 people every year"],
+          ["**Schistosoma**","Kills 0.5 - 1 x 10^5 people every year"],
           ["## Infections"],
-          ["**Intestinal worms**","Infect `1/3` of the world's population"],
-          ["**Ancylostoma, Necator** (hookworms)","`800 x 10^6`"],
-          ["**Ascaris lumbricoides**","`700 x 10^6`"],
-          ["**Trichuris trichiura**","`500 x 10^6`"]
+          ["**Intestinal worms**","Infect 1/3 of the world's population"],
+          ["**Ancylostoma, Necator** (hookworms)","800 x 10^6"],
+          ["**Ascaris lumbricoides**","700 x 10^6"],
+          ["**Trichuris trichiura**","500 x 10^6"]
         ]},
-        {t:"note", label:"AI suggests", text:"The trans writes Schistosoma deaths as \"0,5 - 1x10^5\" and the whipworm as \"Trichuris trichura - 500x106^6\". The likely readings are `0.5 - 1 x 10^5` and **Trichuris trichiura** at `500 x 10^6`, matching the format of the hookworm and Ascaris lines."},
+        {t:"note", label:"AI suggests", text:"The trans writes Schistosoma deaths as \"0,5 - 1x10^5\" and the whipworm as \"Trichuris trichura - 500x106^6\". The likely readings are 0.5 - 1 x 10^5 and **Trichuris trichiura** at 500 x 10^6, matching the format of the hookworm and Ascaris lines."},
         {t:"head", text:"Schistosoma and the liver", lvl:2},
         {t:"flow", label:"Diagram 2", title:"Schistosoma eggs to portal hypertension", nodes:[
           {t:"Eggs lodge in the liver"},
@@ -5633,13 +5633,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "Trichinella spiralis → man infected by eating meat of an infected animal",
     "Plasmodium falciparum → in blood, needs insect vectors",
     "## II. Features of Parasitic Infection",
-    "Malaria kills `1-3 x 10^5` per year",
-    "Schistosoma kills `0.5 - 1 x 10^5` per year",
+    "Malaria kills 1-3 x 10^5 per year",
+    "Schistosoma kills 0.5 - 1 x 10^5 per year",
     "- Eggs in liver → granuloma → periportal (Symmers' pipe-stem) fibrosis → portal hypertension",
-    "Intestinal worms infect `1/3` of the world",
-    "- Hookworms (Ancylostoma, Necator) `800 x 10^6`",
-    "- Ascaris lumbricoides `700 x 10^6`",
-    "- Trichuris trichiura `500 x 10^6`",
+    "Intestinal worms infect 1/3 of the world",
+    "- Hookworms (Ancylostoma, Necator) 800 x 10^6",
+    "- Ascaris lumbricoides 700 x 10^6",
+    "- Trichuris trichiura 500 x 10^6",
     "Soil-transmitted helminths → endemic in the Philippines (Dr. Belizario survey)",
     "- Deworming twice a year in schools → results not documented by lab testing",
     "- Treat infection without removing source → reinfection",
@@ -5712,8 +5712,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       {q:"What is the most noted difference between the immunology of microbes and parasites?", lvl:1, opts:["The route of entry","The antigen","The cytokine profile","The complement pathway"], a:1, r:"Doc named the **antigen**: microbes have limited antigens, parasites have many that change by stage. (Sec. I)"},
       {q:"Why is it hard to make a vaccine against malaria?", lvl:2, opts:["Plasmodium has no protein antigens","Antibodies cannot circulate in the blood","Each stage carries different antigens","The parasite is far too small to detect"], a:2, r:"Plasmodium enters as a sporozoite and passes through several stages, each with a **different set of antigens**. It is large, not small, and antibodies circulate in blood. (Sec. I)"},
       {q:"The repeated fevers of relapsing fever are explained by which phenomenon?", lvl:2, opts:["Stage specific response","Host specificity","Immunosuppression","Antigenic variation"], a:3, r:"In **antigenic variation**, each time antibodies clear one variant a new variant emerges and causes the next febrile episode. (Sec. I)"},
-      {q:"About how many deaths per year does the trans attribute to malaria?", lvl:1, opts:["`1-3 x 10^5`","`0.5 - 1 x 10^5`","`7 x 10^8`","`8 x 10^8`"], a:0, r:"Malaria kills `1-3 x 10^5` people per year in the trans. `0.5 - 1 x 10^5` is Schistosoma; the 10^8 figures are worm infections. (Sec. II)"},
-      {q:"Which helminth group has the largest infection figure in the trans?", lvl:1, opts:["Ascaris lumbricoides","Ancylostoma and Necator","Trichuris trichiura","Schistosoma"], a:1, r:"Hookworms (**Ancylostoma, Necator**) at `800 x 10^6`, then Ascaris `700 x 10^6` and Trichuris `500 x 10^6`. (Sec. II)"},
+      {q:"About how many deaths per year does the trans attribute to malaria?", lvl:1, opts:["1-3 x 10^5","0.5 - 1 x 10^5","7 x 10^8","8 x 10^8"], a:0, r:"Malaria kills 1-3 x 10^5 people per year in the trans. 0.5 - 1 x 10^5 is Schistosoma; the 10^8 figures are worm infections. (Sec. II)"},
+      {q:"Which helminth group has the largest infection figure in the trans?", lvl:1, opts:["Ascaris lumbricoides","Ancylostoma and Necator","Trichuris trichiura","Schistosoma"], a:1, r:"Hookworms (**Ancylostoma, Necator**) at 800 x 10^6, then Ascaris 700 x 10^6 and Trichuris 500 x 10^6. (Sec. II)"},
       {q:"Symmers' pipe-stem fibrosis results from which parasite?", lvl:1, opts:["Ascaris","Trichinella","Schistosoma","Plasmodium"], a:2, r:"**Schistosoma** eggs lodge in the liver, form granulomas, and chronic inflammation leads to periportal (Symmers' pipe-stem) fibrosis. (Sec. II)"},
       {q:"Why does reinfection persist despite twice-yearly school deworming?", lvl:2, opts:["The drugs are given only once a year","Children lack any anthelmintic access","Worms are resistant to all anthelmintics","The source of transmission remains"], a:3, r:"We treat the infection but do not eliminate the **source of transmission**; without addressing environmental factors, reinfection occurs. (Sec. II)"},
       {q:"Which parasites penetrate the skin directly?", lvl:1, opts:["Hookworms and schistosome larvae","Tapeworms and pinworms","Giardia and Toxoplasma","Filarial worms and Leishmania"], a:0, r:"**Hookworms** and **schistosome larvae** penetrate the skin. Tapeworms, pinworms, Giardia and Toxoplasma are ingested; filariae and Leishmania need vectors. (Sec. III)"},
@@ -5987,7 +5987,7 @@ window.QUIZ_WHY["PAR20|m2|exam"] = [["", "Adult cestodes are macroscopic.", "Adu
         {t:"list", items:[
           "**Bed rest and supportive treatment.**",
           "**Corticosteroids** (written \"Adenocorticosteroids\" in the trans): for ==severe cases==, to inhibit the severity of the disease (they dampen the inflammatory reaction to the larvae). {BK}",
-          "**Thiabendazole:** during the 1st weeks of infection, ==expels the adult worm from the GIT==. Dose: `25 mg/kg` body weight 2x a day for `7 days`. It has ==no effect on migrating larvae==; useless for infections detected 2 weeks after exposure.",
+          "**Thiabendazole:** during the 1st weeks of infection, ==expels the adult worm from the GIT==. Dose: 25 mg/kg body weight 2x a day for 7 days. It has ==no effect on migrating larvae==; useless for infections detected 2 weeks after exposure.",
           "**Mebendazole** (written \"Medendazole\" in the trans): larvicidal (mebendazole is larvicidal, so it reaches the larvae that thiabendazole misses).",
           "**Albendazole:** shows promise.",
           "Treatment should ==begin as soon as possible==. A doctor will make the decision to treat based upon symptoms, exposure to raw or undercooked meat, and laboratory test results."
@@ -6047,18 +6047,18 @@ window.QUIZ_WHY["PAR20|m2|exam"] = [["", "Adult cestodes are macroscopic.", "Adu
           "Infective stage = diagnostic stage → encysted larvae in striated muscle.",
           "Mode of transmission → undercooked pork, wild game meat.",
           "Humans → accidental and dead-end hosts; pigs eat infected rodents or raw meat.",
-          "Adults live `4 weeks` in small intestine; encystment done in `4 to 5 weeks`, viable for years.",
-          "GI symptoms `1 to 2 days`; classic muscle pain, fever, periorbital edema within `2 weeks`, up to `8 weeks`.",
-          "Diagnosis → dietary history, IgG ELISA, muscle biopsy; females `3 mm`, males half.",
-          "Thiabendazole `25 mg/kg` 2x a day x `7 days` → adults only, useless after 2 weeks; mebendazole larvicidal.",
-          "Cook ground meat and wild game `160 °F`, whole cuts `145 °F` + 3 min rest, poultry `165 °F`."
+          "Adults live 4 weeks in small intestine; encystment done in 4 to 5 weeks, viable for years.",
+          "GI symptoms 1 to 2 days; classic muscle pain, fever, periorbital edema within 2 weeks, up to 8 weeks.",
+          "Diagnosis → dietary history, IgG ELISA, muscle biopsy; females 3 mm, males half.",
+          "Thiabendazole 25 mg/kg 2x a day x 7 days → adults only, useless after 2 weeks; mebendazole larvicidal.",
+          "Cook ground meat and wild game 160 °F, whole cuts 145 °F + 3 min rest, poultry 165 °F."
         ]}
       ]
     }
   ],
   summary: [
     "## I. Trichinella spiralis",
-    "Trichinellosis (trichinosis) → nematode genus Trichinella, about `10,000` cases per year",
+    "Trichinellosis (trichinosis) → nematode genus Trichinella, about 10,000 cases per year",
     "T. spiralis → most common, global, found in pigs",
     "Other species → wild animals",
     "- T. pseudospiralis → mammals and birds, T. nativa → Arctic bears",
@@ -6066,14 +6066,14 @@ window.QUIZ_WHY["PAR20|m2|exam"] = [["", "Adult cestodes are macroscopic.", "Adu
     "## II. Life Cycle",
     "Infective and diagnostic stage → encysted larvae in striated muscle",
     "Transmission → undercooked pork, wild animal meat",
-    "Adults → `4 weeks` in small intestine, females release live larvae into mucosa",
+    "Adults → 4 weeks in small intestine, females release live larvae into mucosa",
     "Larvae → mucosa, lymphatics, bloodstream, striated muscle",
-    "Encystment → `4 to 5 weeks`, viable for several years (nurse cell)",
+    "Encystment → 4 to 5 weeks, viable for several years (nurse cell)",
     "Humans → accidental, dead-end hosts",
     "Pigs → eat infected rodents or raw meat",
     "## IV. Clinical Manifestations",
-    "First → GI (nausea, diarrhea, vomiting, abdominal pain) at `1 to 2 days`",
-    "Classic → within `2 weeks`, up to `8 weeks`",
+    "First → GI (nausea, diarrhea, vomiting, abdominal pain) at 1 to 2 days",
+    "Classic → within 2 weeks, up to 8 weeks",
     "- Muscle pain, fever, facial and periorbital swelling, weakness, headache, chills, rash, cough",
     "Severity → number of worms eaten",
     "Mild → mistaken for flu, many asymptomatic",
@@ -6084,21 +6084,21 @@ window.QUIZ_WHY["PAR20|m2|exam"] = [["", "Adult cestodes are macroscopic.", "Adu
     "Criteria → compatible symptoms, positive lab test, recall of raw pork or game",
     "Blood test or muscle biopsy",
     "- Eosinophilia, raised CK",
-    "Stool → adults, female `3 mm`, male half",
+    "Stool → adults, female 3 mm, male half",
     "IgG ELISA → antigen-coated wells, conjugate, substrate, color = positive",
     "## VI. Treatment",
     "Bed rest and supportive care",
     "Corticosteroids → severe cases",
-    "Thiabendazole → adults in GIT, `25 mg/kg` 2x a day x `7 days`",
+    "Thiabendazole → adults in GIT, 25 mg/kg 2x a day x 7 days",
     "- No effect on migrating larvae, useless after 2 weeks",
     "- Hydroxylated in liver, urine, anti-inflammatory, nausea and giddiness",
     "Mebendazole → larvicidal, albendazole → shows promise",
     "Start as soon as possible",
     "## VII. Prevention",
     "Cook to safe temperature with a food thermometer, do not sample uncooked meat",
-    "Ground meat and wild game → `160 °F (71 °C)`",
-    "Whole cuts → `145 °F (63 °C)` + `3` minute rest",
-    "Poultry → `165 °F (74 °C)`",
+    "Ground meat and wild game → 160 °F (71 °C)",
+    "Whole cuts → 145 °F (63 °C) + 3 minute rest",
+    "Poultry → 165 °F (74 °C)",
     "## VIII. Epidemiology",
     "Raw or undercooked wild game or pork, even tasting",
     "Outbreaks → many people eat the same meat",
@@ -6114,7 +6114,7 @@ window.QUIZ_WHY["PAR20|m2|exam"] = [["", "Adult cestodes are macroscopic.", "Adu
       {q:"What is the diagnostic stage of Trichinella spiralis?",lvl:1,opts:["Eggs in stool","Microfilariae in blood","Encysted larvae in muscle","Rhabditiform larvae in stool"],a:2,r:"The **encysted larvae in striated muscle** are also the diagnostic stage. (Sec. II)",w:["No eggs are passed; the females are larviparous.","Microfilariae in blood are the diagnostic stage of filarial worms.","","Rhabditiform larvae in stool are diagnostic for Strongyloides."]},
       {q:"Which species is the one most commonly found in pigs?",lvl:1,opts:["T. nativa","T. nelsoni","T. britovi","T. spiralis"],a:3,r:"**T. spiralis** has a global distribution and is most commonly found in pigs. (Sec. I)",w:["T. nativa is found in Arctic bears.","T. nelsoni is found in African predators and scavengers.","T. britovi is found in carnivores of Europe and western Asia.",""]},
       {q:"Which Trichinella species is linked to Arctic bears?",lvl:1,opts:["T. spiralis","T. nativa","T. pseudospiralis","T. britovi"],a:1,r:"**T. nativa** is the Arctic bear species. (Sec. I)",w:["T. spiralis is the global pig species.","","T. pseudospiralis infects mammals and birds worldwide.","T. britovi infects carnivores of Europe and western Asia."]},
-      {q:"How long do adult T. spiralis worms live in the small intestine?",lvl:1,opts:["About 4 weeks","About 6 months","Several years","About 1 week"],a:0,r:"Adult worms have a lifespan of approximately `4 weeks` in the small intestine. (Sec. II)",w:["","Six months is far longer than the adult lifespan given.","Several years describes the encysted larvae, not the adults.","One week is too short; adults release larvae over about 4 weeks."]},
+      {q:"How long do adult T. spiralis worms live in the small intestine?",lvl:1,opts:["About 4 weeks","About 6 months","Several years","About 1 week"],a:0,r:"Adult worms have a lifespan of approximately 4 weeks in the small intestine. (Sec. II)",w:["","Six months is far longer than the adult lifespan given.","Several years describes the encysted larvae, not the adults.","One week is too short; adults release larvae over about 4 weeks."]},
       {q:"Within what time is encystment usually completed?",lvl:1,opts:["1 to 2 days","1 week","4 to 5 weeks","6 months"],a:2,r:"Encystment is usually completed **within 4 to 5 weeks**. (Sec. II)",w:["1 to 2 days is the onset of the GI symptoms.","One week is too early; larvae are still migrating.","","Six months is not the time given for encystment."]},
       {q:"How do newly released larvae reach the bloodstream?",lvl:1,opts:["Through the portal vein","By penetrating skin","Via the bile duct","Through the lymphatics"],a:3,r:"Larvae penetrate the intestinal mucosa and enter the **lymphatic circulation**, eventually reaching the bloodstream. (Sec. II)",w:["The trans names the lymphatic route, not the portal vein.","Trichinella is acquired by ingestion, not skin penetration.","The bile duct is not part of the larval route.",""]},
       {q:"What role do humans play in the T. spiralis cycle?",lvl:1,opts:["Accidental, dead-end host","Reservoir host","Paratenic host only","Vector of larvae"],a:0,r:"Humans are **accidental and dead-end hosts**; they do not maintain the natural cycle. (Sec. II)",w:["","Reservoirs maintain the cycle, which humans do not.","Humans carry both adult and larva, so they are not only a transport host.","No vector is involved; transmission is by eating meat."]},
@@ -6122,7 +6122,7 @@ window.QUIZ_WHY["PAR20|m2|exam"] = [["", "Adult cestodes are macroscopic.", "Adu
       {q:"Which is part of the classic trichinellosis picture?",lvl:1,opts:["Pruritus ani","Hematuria","Jaundice","Periorbital swelling"],a:3,r:"The classic set includes muscle pain, fever and **swelling of the face, particularly the eyes**. (Sec. IV)",w:["Pruritus ani is the hallmark of Enterobius.","Hematuria suggests Schistosoma haematobium.","Jaundice is not in the trans list.",""]},
       {q:"The severity of trichinellosis relates mainly to what?",lvl:1,opts:["Season of the year","Age of the patient","Number of worms eaten","Type of cooking oil"],a:2,r:"Symptoms relate to the **number of infectious worms** consumed in the meat. (Sec. IV)",w:["Season is not given as a factor.","The trans does not tie severity to age.","","Cooking oil has no bearing; the internal temperature does."]},
       {q:"How long is an adult female T. spiralis seen in a stool study?",lvl:1,opts:["About 3 mm","About 1 cm","About 10 cm","About 1.5 mm"],a:0,r:"Females are **about 3 mm long**, males about half that size. (Sec. V)",w:["","1 cm is far too large for this worm.","10 cm is closer to a large intestinal nematode.","About 1.5 mm is the male, half the female size."]},
-      {q:"What is the thiabendazole dose given in the trans?",lvl:1,opts:["100 mg 2x a day x 3 days","400 mg single dose","10 mg/kg once daily x 3 days","25 mg/kg 2x a day x 7 days"],a:3,r:"Thiabendazole: `25 mg/kg` body weight 2x a day for `7 days`. (Sec. VI)",w:["100 mg 2x a day x 3 days is the mebendazole regimen for intestinal worms.","A single 400 mg dose is the albendazole dose for intestinal worms, not this regimen.","This dose and duration are not given in the trans.",""]},
+      {q:"What is the thiabendazole dose given in the trans?",lvl:1,opts:["100 mg 2x a day x 3 days","400 mg single dose","10 mg/kg once daily x 3 days","25 mg/kg 2x a day x 7 days"],a:3,r:"Thiabendazole: 25 mg/kg body weight 2x a day for 7 days. (Sec. VI)",w:["100 mg 2x a day x 3 days is the mebendazole regimen for intestinal worms.","A single 400 mg dose is the albendazole dose for intestinal worms, not this regimen.","This dose and duration are not given in the trans.",""]},
       {q:"Which drug does the trans describe as larvicidal?",lvl:1,opts:["Thiabendazole","Mebendazole","Corticosteroid","Albendazole"],a:1,r:"**Mebendazole** is larvicidal. (Sec. VI)",w:["Thiabendazole expels adults and has no effect on migrating larvae.","","Corticosteroids reduce severity but do not kill larvae.","Albendazole is described only as showing promise."]},
       {q:"How is thiabendazole eliminated?",lvl:1,opts:["Hydrolyzed in plasma","Unchanged in bile","Hydroxylated, then urine","Exhaled through lungs"],a:2,r:"It is **hydroxylated** in the liver and excreted in urine. (Sec. VI)",w:["Plasma hydrolysis is not described.","The trans gives urine, not bile, as the route.","","Pulmonary excretion is not given."]},
       {q:"What minimum internal temperature does the USDA set for all wild game?",lvl:1,opts:["150 °F (66 °C)","160 °F (71 °C)","165 °F (74 °C)","145 °F (63 °C)"],a:1,r:"All wild game, whole cuts and ground: at least **160 °F (71 °C)**. (Sec. VII)",w:["150 °F is not a USDA figure in the trans.","","165 °F is for poultry.","145 °F is for whole cuts excluding poultry and wild game."]},
@@ -6221,7 +6221,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       title: "I. Angiostrongylus cantonensis: Overview",
       blocks: [
         {t:"note", label:"Source note", text:"References listed in the trans: notes from the discussion by Dr. John Vallado, and Batch 2028 Notes. Reference book for PAR20: Belizario and de Leon, Medical Parasitology in the Philippines (3rd ed). Trans legend mapped as brain icon (Must Know) to {MK}, notepad icon (Old Transes) to {OT}, book icon to {BK}; the star (Highlighted) does not appear on any line. The module title names Toxocara canis, but this trans has no Toxocara content (its outline and all 4 pages cover Angiostrongylus only), so no Toxocara section is written here."},
-        {t:"prose", text:"A. cantonensis was first identified in the cerebrospinal fluid of a patient (Sec. III). ~~Angiostrongylus cantonensis~~ is a **parasitic nematode** (roundworm) that causes **angiostrongyliasis**. It is the ==most common cause of eosinophilic meningitis== in **Southeast Asia and the Pacific Basin**. It was identified in `1964`."},
+        {t:"prose", text:"A. cantonensis was first identified in the cerebrospinal fluid of a patient (Sec. III). ~~Angiostrongylus cantonensis~~ is a **parasitic nematode** (roundworm) that causes **angiostrongyliasis**. It is the ==most common cause of eosinophilic meningitis== in **Southeast Asia and the Pacific Basin**. It was identified in 1964."},
         {t:"table", title:"The three host roles of A. cantonensis", head:["Host","Role","Why it matters"], widths:[22,30,48], pad:"snug", rows:[
           ["**Rats**","**Definitive host** (where adult worms mature)","Adults commonly reside in the ==pulmonary arteries== of rats, hence the nickname **\"rat lungworm\"**"],
           ["**Snails**","**Primary intermediate hosts**","Larvae develop in them until they are infective"],
@@ -6259,9 +6259,9 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       title: "III. History of Discovery",
       blocks: [
         {t:"table", title:"Timeline of discovery", head:["Year","Who","What"], widths:[12,26,62], pad:"snug", rows:[
-          ["`1944`","**Nomura and Lim**, Taiwan","First identified A. cantonensis in the **CSF of a patient with eosinophilic meningitis**; called it ~~Haemostrongylus rattii~~ and noted the patient's raw food may have been contaminated by rats. The paper was not translated from Japanese to English until `1964`."],
-          ["`1955`","**Mackerass and Sanders**","Identified the life cycle in rats: snails and slugs as **intermediate hosts**, and the path of transmission through the **blood, brain, and lungs** in rats"],
-          ["`1961`","**Rosen, Laigret, and Bories**","Epidemiological study of eosinophilic meningitis in humans; hypothesized the parasite was **carried by fish**"],
+          ["1944","**Nomura and Lim**, Taiwan","First identified A. cantonensis in the **CSF of a patient with eosinophilic meningitis**; called it ~~Haemostrongylus rattii~~ and noted the patient's raw food may have been contaminated by rats. The paper was not translated from Japanese to English until 1964."],
+          ["1955","**Mackerass and Sanders**","Identified the life cycle in rats: snails and slugs as **intermediate hosts**, and the path of transmission through the **blood, brain, and lungs** in rats"],
+          ["1961","**Rosen, Laigret, and Bories**","Epidemiological study of eosinophilic meningitis in humans; hypothesized the parasite was **carried by fish**"],
           ["After","**Alicata**","Noted raw fish was eaten by many people in Hawaii without consequence, while patients with meningitis had eaten ==raw snails or prawns== in the weeks before symptoms"]
         ]},
         {t:"note", label:"AI suggests", text:"The trans writes \"Nomura and Lim ... 1944\" and \"Mackerass and Sanders\". These names are usually cited as Nomura and Lin (Taiwan, 1945) and Mackerras and Sandars (1955). Not checked against the book; learn the trans version for the exam and treat the spellings as likely typos."},
@@ -6341,7 +6341,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       blocks: [
         {t:"head", text:"Incubation Period"},
         {t:"list", items:[
-          "Usually ==1 week to 1 month== after infection, and can be as long as `47 days`.",
+          "Usually ==1 week to 1 month== after infection, and can be as long as 47 days.",
           "The interval varies because the life cycle does not continue predictably in humans as it would in a rat."
         ]},
         {t:"note", label:"Source note", text:"The trans explains the variable interval by calling humans intermediate hosts; elsewhere it calls humans incidental hosts. Humans are incidental (accidental) hosts; the point is that the larvae do not follow the rat's predictable course."},
@@ -6353,7 +6353,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
           "**Females**: a ==\"barber pole\"== shape down the middle of the body, created by the **twisting together of the intestine and uterine tubules**."
         ]},
         {t:"table", title:"Male vs female A. cantonensis", head:["Feature","Male","Female"], rows:[
-          ["Length","`15.9-19 mm`","`21-25 mm`"],
+          ["Length","15.9-19 mm","21-25 mm"],
           ["Distinctive feature","Small copulatory bursa at the posterior","Barber pole pattern (intestine twisted with uterine tubules)"]
         ]},
         {t:"note", label:"Source note", text:"The trans spells it as barbed pole; the usual term for this striped pattern is barber pole."},
@@ -6404,8 +6404,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
           "Occasionally, worms found in the **CSF** or **surgically removed from the eye** can be identified to diagnose angiostrongyliasis."
         ]},
         {t:"key", label:"Eosinophilic meningitis is defined as {MK}", items:[
-          "`≥ 10` eosinophils per microlitre of CSF, or",
-          "`≥ 10%` eosinophils in the total CSF leukocyte count."
+          "≥ 10 eosinophils per microlitre of CSF, or",
+          "≥ 10% eosinophils in the total CSF leukocyte count."
         ]},
         {t:"note", label:"AI suggests", text:"The trans writes the unit as eosinophils per mL. The usual definition is 10 or more eosinophils per microlitre (per mm³) of CSF; per millilitre would be far too low a threshold. Not checked against the book."},
         {t:"flow", label:"Diagram 3", title:"Work-up of suspected angiostrongyliasis", nodes:[
@@ -6419,7 +6419,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"list", items:[
           "Should always be done in suspected meningitis, **except** for cases of **brain mass**, which should be ruled out first because it may cause a ==sudden herniation==.",
           "In eosinophilic meningitis, LP ==rarely produces worms== even when they are present in the CSF, because they tend to cling to the end of the nerves.",
-          "Larvae are present in the CSF in only `1.9-10%` of cases.",
+          "Larvae are present in the CSF in only 1.9-10% of cases.",
           "As the disease progresses, **intracranial pressure** and **eosinophil counts** should rise.",
           "Increased levels of eosinophils in the CSF is a ==trademark==. {MK}"
         ]},
@@ -6492,7 +6492,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
           "Rat = definitive host and main reservoir; snail = intermediate; human = incidental, no reproduction.",
           "Infection → raw snails, prawns, crabs, frogs, contaminated salad or water.",
           "Early GI symptoms, then fever, headache, neck stiffness, CN VII and VIII palsies.",
-          "CSF eosinophils `≥ 10` or `≥ 10%` → eosinophilic meningitis; larvae in only `1.9-10%`.",
+          "CSF eosinophils ≥ 10 or ≥ 10% → eosinophilic meningitis; larvae in only 1.9-10%.",
           "Rule out brain mass before LP; hemorrhagic tract on MRI is of diagnostic value.",
           "Albendazole is the drug of choice; steroids in severe disease; mebendazole plus prednisolone for 2 weeks.",
           "Repeat LP lowers intracranial pressure."
@@ -6509,9 +6509,9 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "Nematoda, Strongylida (hookworms, lungworms), Metastrongyloidea",
     "- A. costaricensis → intestinal angiostrongyliasis, Central and South America",
     "## III. History",
-    "`1944` Nomura and Lim → CSF of eosinophilic meningitis, Haemostrongylus rattii",
-    "`1955` Mackerass and Sanders → life cycle in rats, snails and slugs",
-    "`1961` Rosen et al. → fish hypothesis; Alicata → raw snails or prawns",
+    "1944 Nomura and Lim → CSF of eosinophilic meningitis, Haemostrongylus rattii",
+    "1955 Mackerass and Sanders → life cycle in rats, snails and slugs",
+    "1961 Rosen et al. → fish hypothesis; Alicata → raw snails or prawns",
     "## IV. Clinical",
     "GI pain, nausea, vomiting → fever, headache, neck stiffness, CN VII and VIII",
     "Severe → unconsciousness, ascending weakness, quadriparesis, areflexia, respiratory failure",
@@ -6521,8 +6521,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "Raw snails, unwashed salad, contaminated water; rats main reservoir",
     "Vectors → Achatina fulica (Pacific), Pila (Thailand, Malaysia), golden apple snail (China), prawns, crabs",
     "## VI. Incubation and Morphology",
-    "Incubation `1 week to 1 month`, up to `47 days`",
-    "No lips or buccal cavity; male bursa `15.9-19 mm`; female barber pole `21-25 mm`",
+    "Incubation 1 week to 1 month, up to 47 days",
+    "No lips or buccal cavity; male bursa 15.9-19 mm; female barber pole 21-25 mm",
     "## VII. Life Cycle",
     "Rat lungs → L1 in stool → snail L3 → rat meninges → pulmonary arteries",
     "- Human → meninges only, no lungs, worms die in CNS",
@@ -6532,7 +6532,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "MRI non-specific; hemorrhagic tract diagnostic; serology few labs, non-specific",
     "## IX. Management",
     "Anthelmintic plus steroid plus analgesic; albendazole DOC",
-    "- Mebendazole plus prednisolone `2 weeks`; repeat LP for ICP",
+    "- Mebendazole plus prednisolone 2 weeks; repeat LP for ICP",
     "## Commonly confused",
     "A. cantonensis vs A. costaricensis → CNS vs intestine",
     "Definitive vs incidental host → rat reproduces vs human dead end",
@@ -6747,8 +6747,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"head", text:"Adult worms"},
         {t:"list", items:[
           "Resemble **earthworms**: cylindrical and smooth.",
-          "**Females**: about `20-35 cm` long, longer and bigger than males.",
-          "**Males**: about `15-30 cm` long.",
+          "**Females**: about 20-35 cm long, longer and bigger than males.",
+          "**Males**: about 15-30 cm long.",
           "Occupy the lumen of the small intestine but ==DO NOT attach to the mucosa==."
         ]},
         {t:"figure", slot:"m5-f5", label:"Figure No. 5", caption:"Male and female Ascaris lumbricoides.", describes:"Line drawings: the male has a curved tail with cloacal aperture and penial setae; the female is straight with a female genital aperture, anus and tail. Both show mouth, excretory pore and lateral line."},
@@ -6801,8 +6801,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"head", text:"Treatment and prevention"},
         {t:"note", label:"Corrected", text:"In the trans this part is headed \"Laboratory Diagnosis\" a second time; its content is treatment and prevention."},
         {t:"table", title:"Albendazole vs mebendazole for ascariasis", head:["Drug","Dose"], widths:[34,66], pad:"snug", rows:[
-          ["**Albendazole**","`400 mg` single dose"],
-          ["**Mebendazole**","`500 mg` single dose, or `100 mg` BID for `3 days`"]
+          ["**Albendazole**","400 mg single dose"],
+          ["**Mebendazole**","500 mg single dose, or 100 mg BID for 3 days"]
         ]},
         {t:"list", items:[
           "**Sanitation (WASH)**: access to clean water, improved toilets, reduction of open defecation.",
@@ -6825,7 +6825,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ]},
         {t:"figure", slot:"m5-f9", label:"Figure No. 9", caption:"Trichuris trichiura.", describes:"Two adult whipworms showing the long, hair-thin anterior part and the thick posterior part."},
         {t:"table", title:"Male vs female Trichuris", head:["Feature","Male","Female"], widths:[26,37,37], pad:"snug", rows:[
-          ["**Length**","`30-45 mm`","`35-50 mm`, usually bigger"],
+          ["**Length**","30-45 mm","35-50 mm, usually bigger"],
           ["**Posterior end**","==Curved== (coiled), thicker","==Blunt=="]
         ]},
         {t:"list", items:["Both are slender anteriorly and thicker posteriorly, and embed the anterior portion in the mucosa of the large intestine, particularly the **cecum**."]},
@@ -6872,8 +6872,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ]},
         {t:"head", text:"Treatment and prevention"},
         {t:"table", title:"Anthelmintics for trichuriasis", head:["Drug","Role","Dose"], widths:[24,40,36], pad:"snug", rows:[
-          ["**Mebendazole**","==Preferred==","`100 mg` BID for `3 days`"],
-          ["**Albendazole**","Alternative","`400 mg` daily for `3 days`"],
+          ["**Mebendazole**","==Preferred==","100 mg BID for 3 days"],
+          ["**Albendazole**","Alternative","400 mg daily for 3 days"],
           ["**Ivermectin**","Sometimes used; less effective as monotherapy, ==must be combined== with mebendazole or albendazole","Not given in the trans"]
         ]},
         {t:"list", items:["**Prevention**: sanitation (WASH), health education, regular deworming programs especially for children."]},
@@ -6892,13 +6892,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ]},
         {t:"figure", slot:"m5-f14", label:"Figure No. 14", caption:"Enterobius vermicularis.", describes:"Two small whitish adult pinworms on a dark background."},
         {t:"table", title:"Male vs female Enterobius", head:["Feature","Female","Male"], widths:[26,37,37], pad:"snug", rows:[
-          ["**Length**","`8-13 mm`, generally bigger","`2-5 mm`"],
+          ["**Length**","8-13 mm, generally bigger","2-5 mm"],
           ["**Note**","Typically lays ==10,000 eggs per session==","==Dies soon after copulation=="]
         ]},
         {t:"list", items:["Adults are slender and whitish; take note of the ==cephalic alae== (wing-like cuticular expansions at the anterior end)."]},
         {t:"figure", slot:"m5-f15", label:"Figure No. 15", caption:"Adult Enterobius vermicularis.", describes:"Micrograph of an adult and a labelled close-up of the anterior end: cephalic alae, muscular portion, isthmus, bulbous portion of the esophagus, and intestine."},
         {t:"list", items:[
-          "**Eggs**: ==D-shaped with a flattened side==, `50-60 μm x 20-30 μm`.",
+          "**Eggs**: ==D-shaped with a flattened side==, 50-60 μm x 20-30 μm.",
           "Embryonate within hours under optimal conditions."
         ]},
         {t:"figure", slot:"m5-f16", label:"Figure No. 16", caption:"Enterobius vermicularis eggs.", describes:"Left, a gravid female packed with eggs; right, three colourless oval eggs flattened on one side with larvae inside."},
@@ -6963,13 +6963,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       blocks: [
         {t:"key", label:"Must remember", items:[
           "Nematodes → unsegmented, cuticle, complete gut, dioecious (Strongyloides parthenogenesis).",
-          "Ascaris → largest, small intestine, no attachment, `200,000` eggs/day, lung migration (Löffler).",
+          "Ascaris → largest, small intestine, no attachment, 200,000 eggs/day, lung migration (Löffler).",
           "Ascaris complications → obstruction, cholangitis, cholecystitis, pancreatitis.",
-          "Trichuris → barrel egg with bipolar plugs, cecum, rectal prolapse, mebendazole `100 mg` BID x `3 days`.",
+          "Trichuris → barrel egg with bipolar plugs, cecum, rectal prolapse, mebendazole 100 mg BID x 3 days.",
           "Trichuris diagnostic stage → unembryonated eggs.",
           "Enterobius → D-shaped egg, cephalic alae, nocturnal perianal pruritus.",
-          "Enterobius → tape test in the morning before bath, repeat dose in `2 weeks`, treat household.",
-          "Ascaris → albendazole `400 mg` single dose."
+          "Enterobius → tape test in the morning before bath, repeat dose in 2 weeks, treat household.",
+          "Ascaris → albendazole 400 mg single dose."
         ]}
       ]
     }
@@ -6993,9 +6993,9 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "Intestinal → pain, diarrhea, malabsorption, anemia by burden",
     "Tissue → elephantiasis, ocular, nodules, systemic inflammation",
     "## III. Ascaris lumbricoides",
-    "Largest common intestinal nematode, small intestine, `200,000` eggs/day",
+    "Largest common intestinal nematode, small intestine, 200,000 eggs/day",
     "- School-age children, open defecation, Philippines",
-    "Female `20-35 cm`, male `15-30 cm`, does not attach to mucosa",
+    "Female 20-35 cm, male 15-30 cm, does not attach to mucosa",
     "Egg thick-shelled, mammillated if corticated, unfertilized more oval",
     "Diagnostic → fertilized or unfertilized eggs, adults",
     "Infective → embryonated eggs",
@@ -7003,29 +7003,29 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "Migration phase → Löffler syndrome (cough, wheeze, infiltrates)",
     "Complications → obstruction, cholangitis, cholecystitis, pancreatitis (aberrant migration)",
     "Diagnosis → stool for eggs, adults in heavy infection",
-    "Albendazole `400 mg` single, mebendazole `500 mg` single or `100 mg` BID x `3 days`",
+    "Albendazole 400 mg single, mebendazole 500 mg single or 100 mg BID x 3 days",
     "- WASH, health education, regular deworming",
     "## IV. Trichuris trichiura",
     "Whipworm → thin anterior with mouth, thick posterior",
     "Embeds in cecum and colon, often with Ascaris",
-    "Male `30-45 mm` curved tail, female `35-50 mm` blunt",
+    "Male 30-45 mm curved tail, female 35-50 mm blunt",
     "Egg barrel-shaped, yellow-brown, bipolar plugs",
     "Diagnostic → unembryonated eggs, infective → embryonated eggs",
     "Damage proportional to burden → microbleeding, dysentery-like stools",
     "- Heavy → rectal prolapse, anemia, hypoalbuminemia, growth retardation, appendicitis",
     "Diagnosis → DFS, Kato-Katz, concentration, colonoscopy rarely",
-    "Mebendazole `100 mg` BID x `3 days` preferred, albendazole `400 mg` x `3 days`",
+    "Mebendazole 100 mg BID x 3 days preferred, albendazole 400 mg x 3 days",
     "- Ivermectin less effective alone, combine",
     "## V. Enterobius vermicularis",
     "Pinworm, children, daycare, crowded homes, autoinfection",
-    "Cephalic alae, female `8-13 mm`, male `2-5 mm` dies after copulation",
-    "Egg D-shaped, flattened side, `50-60 x 20-30 μm`",
-    "Diagnostic → eggs on perianal folds, infective in `4-6 hours`",
+    "Cephalic alae, female 8-13 mm, male 2-5 mm dies after copulation",
+    "Egg D-shaped, flattened side, 50-60 x 20-30 μm",
+    "Diagnostic → eggs on perianal folds, infective in 4-6 hours",
     "Adults in cecum, gravid females to perianal region at night",
     "Nocturnal perianal pruritus, sleep disturbance, enuresis",
     "- Complications → bacterial infection, appendicitis, vulvovaginitis",
     "Tape test (Graham) → morning before bath, best tool",
-    "Pyrantel pamoate, mebendazole, albendazole → repeat in `2 weeks`, treat household",
+    "Pyrantel pamoate, mebendazole, albendazole → repeat in 2 weeks, treat household",
     "## Commonly confused",
     "Ascaris vs Trichuris eggs → mammillated vs barrel with bipolar plugs",
     "Ascaris vs Trichuris habitat → small intestine lumen vs embedded in cecum",
@@ -7049,7 +7049,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       {q:"The infective stage of Ascaris is the:", lvl:1, opts:["Unfertilized egg","Embryonated egg","Filariform larva","Adult worm"], a:1, r:"**Embryonated eggs** are the infective stage. (Sec. III)", w:["Unfertilized eggs never develop.","","Filariform larvae belong to hookworm and Strongyloides.","Adults are a diagnostic stage."]},
       {q:"Trichuris eggs are best described as:", lvl:1, opts:["D-shaped with a flattened side","Round with a mammillated coat","Barrel-shaped, bipolar plugs","Spined at one end of the egg"], a:2, r:"Trichuris eggs are **barrel-shaped, yellow-brown, with bipolar plugs**. (Sec. IV)", w:["That is Enterobius.","That is a fertile Ascaris egg.","","A terminal spine is S. haematobium."]},
       {q:"The diagnostic stage of Trichuris is the:", lvl:1, opts:["Embryonated egg in soil","Adult in the perianal folds","Larva migrating in the lung","Unembryonated egg in feces"], a:3, r:"The diagnostic stage is **unembryonated eggs** passed in feces. (Sec. IV)", w:["The embryonated egg is the infective stage.","Perianal adults are Enterobius.","Trichuris has no lung migration.",""]},
-      {q:"The male Trichuris has which posterior end?", lvl:1, opts:["Curved","Blunt","Spiked","Bifid"], a:0, r:"The male is `30-45 mm` with a **curved** posterior end. (Sec. IV)", w:["","The blunt end is the female.","Not described for Trichuris.","Not described for Trichuris."]},
+      {q:"The male Trichuris has which posterior end?", lvl:1, opts:["Curved","Blunt","Spiked","Bifid"], a:0, r:"The male is 30-45 mm with a **curved** posterior end. (Sec. IV)", w:["","The blunt end is the female.","Not described for Trichuris.","Not described for Trichuris."]},
       {q:"Preferred drug for trichuriasis is:", lvl:1, opts:["Ivermectin given alone","Pyrantel pamoate single dose","Mebendazole BID for 3 days","Praziquantel single dose"], a:2, r:"**Mebendazole** 100 mg BID for 3 days is preferred. (Sec. IV)", w:["Ivermectin is less effective alone and must be combined.","Pyrantel is listed for Enterobius.","","Praziquantel is for flukes and tapeworms."]},
       {q:"Enterobius adults are recognized by their:", lvl:1, opts:["Bipolar plugs","Cephalic alae","Mammillations","Thin whip-like anterior"], a:1, r:"Take note of the **cephalic alae** of Enterobius. (Sec. V)", w:["Plugs are on Trichuris eggs.","","Mammillations are on Ascaris eggs.","The whip shape is Trichuris."]},
       {q:"The Enterobius egg is:", lvl:1, opts:["Barrel-shaped with plugs","Round with a thick bumpy coat","Operculated at one pole","D-shaped, flattened side"], a:3, r:"Enterobius eggs are **D-shaped with a flattened side**, 50-60 x 20-30 μm. (Sec. V)", w:["Barrel shape is Trichuris.","Round mammillated is Ascaris.","No operculum is described.",""]},
@@ -7206,7 +7206,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Size",
-       "A `2 mm` long intestinal worm; in a microscopic sense this is very huge"
+       "A 2 mm long intestinal worm; in a microscopic sense this is very huge"
       ]
      ]
     },
@@ -7221,7 +7221,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "Mostly in **tropical, subtropical** areas and **temperate** climate.",
-      "Affects `30-100 million` annually.",
+      "Affects 30-100 million annually.",
       "**Two unique life cycles**: the **free life cycle** exists outside the host, and the **parasitic life cycle** lives inside the host. Unfortunately, you have to understand the life cycle. Remember this worm ==doesn't have an intermediate host==.",
       "Caused by **direct contact with contaminated soil** and **recreational activities**.",
       "**Children** are highly affected due to bad sanitation, because what they usually touch, they put in their mouth."
@@ -7234,8 +7234,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "Relatively **uncommon in the US**, but **endemic** in the rural parts of the **Southeastern states** and the **Appalachian mountain** areas, with certain pockets with prevalence `4%`.",
-      "Usually found in tropical and subtropical countries, with prevalence up to `40%` in areas of **West Africa, the Caribbean, Southeast Asia**.",
+      "Relatively **uncommon in the US**, but **endemic** in the rural parts of the **Southeastern states** and the **Appalachian mountain** areas, with certain pockets with prevalence 4%.",
+      "Usually found in tropical and subtropical countries, with prevalence up to 40% in areas of **West Africa, the Caribbean, Southeast Asia**.",
       "Affects `>100 million` worldwide.",
       "==No sexual or racial disparities==; ==all age groups== can be affected."
      ]
@@ -7265,7 +7265,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "Size: `55x30 um`.",
+      "Size: 55x30 um.",
       "Shape: **oval, clear, thin-shelled**, similar to hookworm but ==smaller==.",
       "Eggs are laid in the **mucosa**, hatch into **rhabditiform larvae** that penetrate the **glandular epithelium** and pass into the lumen of the intestine and out the feces.",
       "Eggs are ==seldom seen in stools==."
@@ -7304,14 +7304,14 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Length",
-       "`0.7 mm`",
-       "`2.2 mm`",
-       "`1 mm`"
+       "0.7 mm",
+       "2.2 mm",
+       "1 mm"
       ],
       [
        "Oesophagus",
        "**Rhabditiform**",
-       "**Cylindrical** (`1/3` body length)",
+       "**Cylindrical** (1/3 body length)",
        "**Rhabditiform**"
       ],
       [
@@ -7355,7 +7355,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "`220 x 15 um`.",
+      "220 x 15 um.",
       "**Short buccal cavity**.",
       "==Diagnostic stage==.",
       "Appear in stools ==within 4 weeks of infection==. {MK}",
@@ -7378,7 +7378,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "items": [
       "Filariform larva with **notched tail**.",
       "==Infective stage==. One of the most important things is the infective stage, because if you know which stage in the life cycle is the infective stage, you would know the prevention.",
-      "Size: `600 x 20 um`."
+      "Size: 600 x 20 um."
      ]
     },
     {
@@ -7399,8 +7399,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Size",
-       "`220 x 15 um`",
-       "`600 x 20 um`"
+       "220 x 15 um",
+       "600 x 20 um"
       ],
       [
        "Key feature",
@@ -7805,7 +7805,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "Disseminated disease can be complicated by **translocation of enteric bacteria**, which travel on the larvae themselves or via **intestinal ulcers**.",
-      "**Mortality rate close to `80%`**, due to delayed diagnosis and the immunocompromised state of the host at this point."
+      "**Mortality rate close to 80%**, due to delayed diagnosis and the immunocompromised state of the host at this point."
      ]
     },
     {
@@ -7827,23 +7827,23 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Kidney",
-       "`54`"
+       "54"
       ],
       [
        "Liver",
-       "`3`"
+       "3"
       ],
       [
        "Lung",
-       "`1`"
+       "1"
       ],
       [
        "Heart",
-       "`3`"
+       "3"
       ],
       [
        "Stem cell",
-       "`7`"
+       "7"
       ]
      ],
      "widths": [
@@ -7920,7 +7920,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Sensitivity",
-       "In chronic infection, sensitivity is only `30%` but can increase to `75%` if `3` consecutive stool exams are done"
+       "In chronic infection, sensitivity is only 30% but can increase to 75% if 3 consecutive stool exams are done"
       ],
       [
        "Note",
@@ -7932,7 +7932,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "Larva recovery can be enhanced with more obscure methods: **Baermann funnel**, **agar plate**, **Harada-Mori filter paper**.",
-      "**String test**: performed to detect the presence of intestinal parasites; done if the stool reveals no results. The patient swallows a capsule with a string, waits for `4-6` hours, and the string is pulled; contents are analyzed.",
+      "**String test**: performed to detect the presence of intestinal parasites; done if the stool reveals no results. The patient swallows a capsule with a string, waits for 4-6 hours, and the string is pulled; contents are analyzed.",
       "Newer methods include **PCR**."
      ]
     },
@@ -7986,7 +7986,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Indicates",
-       "**Eosinophilia** common during acute infection, +/- in chronic infection (`75%`), ==usually absent in severe infection=="
+       "**Eosinophilia** common during acute infection, +/- in chronic infection (75%), ==usually absent in severe infection=="
       ]
      ]
     },
@@ -7998,7 +7998,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Sensitivity",
-       "==Most sensitive method== (`85-95%`); may be low in immunocompromised patients"
+       "==Most sensitive method== (85-95%); may be low in immunocompromised patients"
       ],
       [
        "Limitation",
@@ -8055,13 +8055,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Dose",
-       "`200 ug/kg` orally",
-       "`400 mg` orally 2x a day"
+       "200 ug/kg orally",
+       "400 mg orally 2x a day"
       ],
       [
        "Duration (key)",
-       "`1-2` days",
-       "`7` days"
+       "1-2 days",
+       "7 days"
       ],
       [
        "Other uses in the trans",
@@ -8121,7 +8121,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "Important cause of iron deficiency anemia (compare: **tapeworm** causes **B12 deficiency anemia**).",
       "Named **hookworm** because the anterior end (head) of the adult worm is bent.",
       "Belongs to the family **Ancylostomatidae**.",
-      "`2` important human species: ~~Ancylostoma duodenale~~ and ~~Necator americanus~~."
+      "2 important human species: ~~Ancylostoma duodenale~~ and ~~Necator americanus~~."
      ]
     },
     {
@@ -8136,7 +8136,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "History",
-       "**Dubini** in `1843` described the parasite; **Arthur Looss** in `1896` described pathogenesis and mode of infection"
+       "**Dubini** in 1843 described the parasite; **Arthur Looss** in 1896 described pathogenesis and mode of infection"
       ],
       [
        "Habitat",
@@ -8156,7 +8156,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "Globally `900 million` people infected: ~~Necator~~ `835 million`, ~~Ancylostoma~~ `135 million`.",
+      "Globally 900 million people infected: ~~Necator~~ 835 million, ~~Ancylostoma~~ 135 million.",
       "Prevalent in the tropics and subtropical countries: Asia, Africa, America, China, and Southern Europe.",
       "In India: prevalent in **Punjab, Uttar Pradesh and Bihar**.",
       "**Males and young adults** commonly affected.",
@@ -8173,7 +8173,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       "**Small, grayish-white and cylindrical**.",
       "**Anterior end**: bent dorsally (hence the name hookworm).",
       "**Oral aperture**: directed towards the dorsal surface.",
-      "**Buccal capsule**: has ==6 teeth== (`4` hook-like on the ventral surface and `2` knob-like on the dorsal surface).",
+      "**Buccal capsule**: has ==6 teeth== (4 hook-like on the ventral surface and 2 knob-like on the dorsal surface).",
       "The male worm differs from the female worm; the **head part** is used for differentiation."
      ]
     },
@@ -8188,8 +8188,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "Size",
-       "Smaller (`5-11 mm` long x `0.4 mm` wide)",
-       "Larger, longer than males (`9-13 mm` long x `0.6 mm` wide)"
+       "Smaller (5-11 mm long x 0.4 mm wide)",
+       "Larger, longer than males (9-13 mm long x 0.6 mm wide)"
       ],
       [
        "Posterior end (key)",
@@ -8206,7 +8206,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "note",
      "label": "AI suggests",
-     "text": "The trans table prints the female size as an equals sign between 9 and 13; the likely reading is `9-13 mm`."
+     "text": "The trans table prints the female size as an equals sign between 9 and 13; the likely reading is 9-13 mm."
     },
     {
      "t": "head",
@@ -8217,9 +8217,9 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "items": [
       "Found **only in the male**. Function: it holds onto the female during copulation (mating).",
       "Has **three lobes**: one dorsal and two lateral.",
-      "Each lobe is supported by **chitinous rays**, about `13` in total: `3` rays in the dorsal lobe and `10` in the two lateral lobes.",
+      "Each lobe is supported by **chitinous rays**, about 13 in total: 3 rays in the dorsal lobe and 10 in the two lateral lobes.",
       "The **dorsal ray** is split at its tip, and each branch is split into three (**tripartite**).",
-      "Lifespan of the adult worm in the human intestine, as the lecturer gave it: about `3 to 4` weeks, or `1` month.",
+      "Lifespan of the adult worm in the human intestine, as the lecturer gave it: about 3 to 4 weeks, or 1 month.",
       "The slide compares the male and female worms, mainly their posterior (dorsal) ends. The male end has the bursa."
      ]
     },
@@ -8253,7 +8253,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Size",
-       "About `65 um` long x `40 um` wide"
+       "About 65 um long x 40 um wide"
       ],
       [
        "Color",
@@ -8265,7 +8265,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Contents",
-       "Segmented ovum with `4` **blastomeres** (cells made by early division of the ovum)"
+       "Segmented ovum with 4 **blastomeres** (cells made by early division of the ovum)"
       ],
       [
        "Clear space",
@@ -8283,8 +8283,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "The egg floats in saturated salt solution, the basis of the **salt flotation method**.",
-      "A single female lays about `25,000 to 30,000` eggs per day. \"Just imagine how many that is.\"",
-      "Eggs appear in the feces `4 to 7` weeks after infection.",
+      "A single female lays about 25,000 to 30,000 eggs per day. \"Just imagine how many that is.\"",
+      "Eggs appear in the feces 4 to 7 weeks after infection.",
       "On the slide picture, the blastomeres are the segmented ovum, and the clear space separates them from the shell."
      ]
     },
@@ -8363,14 +8363,14 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "ord": true,
      "items": [
-      "**Eggs in feces**: eggs with segmented ova (`4` blastomeres) are passed in the feces of an infected person.",
-      "**Hatching in soil**: a **rhabditiform larva** (the early, feeding, non-infective larva) hatches from each egg within `24 to 48` hours.",
-      "**Molting in soil**: the larva molts on the `3rd` and `5th` day and becomes the **filariform larva**, about `500 to 700 um` long, ==the infective form==.",
-      "**Skin penetration**: it goes through **unbroken skin**, usually ==between the toes==, on the dorsum of the foot and on the medial side of the sole. The filariform larva stays infective for up to `6` weeks (about `1 to 1.5` months). People at risk: people who **walk barefoot** on soil that has filariform larvae, and **farm workers**, in whom larvae get in through the skin of the hands, especially in those who do not wear gloves.",
+      "**Eggs in feces**: eggs with segmented ova (4 blastomeres) are passed in the feces of an infected person.",
+      "**Hatching in soil**: a **rhabditiform larva** (the early, feeding, non-infective larva) hatches from each egg within 24 to 48 hours.",
+      "**Molting in soil**: the larva molts on the 3rd and 5th day and becomes the **filariform larva**, about 500 to 700 um long, ==the infective form==.",
+      "**Skin penetration**: it goes through **unbroken skin**, usually ==between the toes==, on the dorsum of the foot and on the medial side of the sole. The filariform larva stays infective for up to 6 weeks (about 1 to 1.5 months). People at risk: people who **walk barefoot** on soil that has filariform larvae, and **farm workers**, in whom larvae get in through the skin of the hands, especially in those who do not wear gloves.",
       "**Migration**: subcutaneous tissue, lymphatics and circulation, right side of the heart, pulmonary capillaries, larvae break into the alveoli, bronchial tree, pharynx. Recall: this works like ~~Strongyloides stercoralis~~. The larva irritates the pharynx and gets swallowed.",
       "**Third molt**: happens on the way to the esophagus.",
       "**Fourth molt**: the larva settles in the small intestine, molts a fourth time, becomes an adult worm and attaches by its mouth parts.",
-      "**Maturation**: after about `6` weeks (`1.5` months) the worms are sexually mature. After fertilization the female starts laying eggs, the eggs pass out in feces and the cycle repeats."
+      "**Maturation**: after about 6 weeks (1.5 months) the worms are sexually mature. After fertilization the female starts laying eggs, the eggs pass out in feces and the cycle repeats."
      ]
     },
     {
@@ -8462,7 +8462,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Course",
-       "Intense itching and burning, then erythema and edema, worse with scratching; open wounds and secondary bacterial infection; papular and vesicular eruptions that go away in `1 to 2` weeks",
+       "Intense itching and burning, then erythema and edema, worse with scratching; open wounds and secondary bacterial infection; papular and vesicular eruptions that go away in 1 to 2 weeks",
        "Reddish, itchy papules along the path the worm took (\"You can see where the parasite passed.\")"
       ],
       [
@@ -8514,7 +8514,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "**Lung lesions**: present as **bronchitis and bronchopneumonia** (with cough, from irritation of the alveoli). On workup, anemia is usually present.",
-      "**Defining anemia** (lecturer's pearl): \"The magic number is `10` and `12`.\" The hemoglobin threshold is ==lower in females== because of regular monthly blood loss (menstruation)."
+      "**Defining anemia** (lecturer's pearl): \"The magic number is 10 and 12.\" The hemoglobin threshold is ==lower in females== because of regular monthly blood loss (menstruation)."
      ]
     },
     {
@@ -8571,7 +8571,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "Adults **attach to the mucosa** of the small intestines.",
-      "The adult worm of ~~A. duodenale~~ sucks more blood (`0.2 ml/day`) than ~~N. americanus~~.",
+      "The adult worm of ~~A. duodenale~~ sucks more blood (0.2 ml/day) than ~~N. americanus~~.",
       "Worms migrate to another site, leaving **small bleeding points**.",
       "Worm secretions possess **anticoagulant activity**, so bleeding from the sites continues for some time.",
       "These lead to **iron deficiency anemia** of the microcytic, hypochromic type.",
@@ -8608,15 +8608,15 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "items": [
       "**Stool examination**: to find the adult worm or characteristic hookworm eggs.",
       "**Stool concentration**: required to detect ==light infections==.",
-      "**Larva**: seen if stool is kept at room temperature after `24` hours (not preserved), because larvae are easily killed. These ==may resemble Strongyloides larvae==.",
-      "**Adult female hookworm**: produces `2500 to 5000` eggs/day. The **stool egg count** indicates the number of adult hookworms present and the severity of infection.",
+      "**Larva**: seen if stool is kept at room temperature after 24 hours (not preserved), because larvae are easily killed. These ==may resemble Strongyloides larvae==.",
+      "**Adult female hookworm**: produces 2500 to 5000 eggs/day. The **stool egg count** indicates the number of adult hookworms present and the severity of infection.",
       "**Duodenal contents**: reveal eggs or adult worms."
      ]
     },
     {
      "t": "note",
      "label": "AI suggests",
-     "text": "The trans gives two daily egg outputs for the adult female: about `25,000 to 30,000` eggs per day (Section VIII) and `2500 to 5000` eggs/day here. Both are kept as written; confirm the figure for each species in Belizario and de Leon."
+     "text": "The trans gives two daily egg outputs for the adult female: about 25,000 to 30,000 eggs per day (Section VIII) and 2500 to 5000 eggs/day here. Both are kept as written; confirm the figure for each species in Belizario and de Leon."
     },
     {
      "t": "head",
@@ -8661,7 +8661,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Method",
-       "Takes place in `5-7` days"
+       "Takes place in 5-7 days"
       ],
       [
        "Technique",
@@ -8739,8 +8739,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Buccal capsule (key)",
-       "Large and oval; `2` pairs of claw-like teeth on the ventral surface and `1` pair of teeth on the dorsal surface",
-       "Small and round; `1` pair of chitinous plates on the ventral surface and `1` pair of plates on the dorsal surface"
+       "Large and oval; 2 pairs of claw-like teeth on the ventral surface and 1 pair of teeth on the dorsal surface",
+       "Small and round; 1 pair of chitinous plates on the ventral surface and 1 pair of plates on the dorsal surface"
       ],
       [
        "Anterior end",
@@ -8754,8 +8754,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Copulatory bursa",
-       "Dorsal ray single and bifurcated; each bifurcation divides again into three rays; `13` rays total. Shallow cleft, tips tridigitate",
-       "Dorsal ray split from its base; each bifurcation divides again into two; `12` rays total. Deep cleft, bifid tips, spicules fused and barbed"
+       "Dorsal ray single and bifurcated; each bifurcation divides again into three rays; 13 rays total. Shallow cleft, tips tridigitate",
+       "Dorsal ray split from its base; each bifurcation divides again into two; 12 rays total. Deep cleft, bifid tips, spicules fused and barbed"
       ],
       [
        "Vulva",
@@ -8764,7 +8764,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Blood loss",
-       "More blood (`0.2 ml/day`)",
+       "More blood (0.2 ml/day)",
        "Less blood"
       ]
      ],
@@ -8813,15 +8813,15 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "rows": [
       [
        "**Mebendazole**",
-       "`100 mg` twice a day for `3` days"
+       "100 mg twice a day for 3 days"
       ],
       [
        "**Albendazole**",
-       "`400 mg` single dose"
+       "400 mg single dose"
       ],
       [
        "**Pyrantel pamoate**",
-       "`11 mg/kg` for `3` days"
+       "11 mg/kg for 3 days"
       ],
       [
        "**Oral iron**",
@@ -8988,14 +8988,14 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "- Infective stage → third stage (filariform) larva penetrating skin",
   "- Diagnostic stage → first stage (rhabditiform) larva in feces",
   "Cosmopolitan → moist, warm areas of low hygiene",
-  "- Prevalence up to `40%` in West Africa, the Caribbean, Southeast Asia",
+  "- Prevalence up to 40% in West Africa, the Caribbean, Southeast Asia",
   "- No sexual or racial disparities, all age groups",
   "## II. Strongyloides Morphology",
-  "Egg → `55x30 um`, like hookworm but smaller, seldom seen in stools",
-  "Parasitic female → `2.2 mm`, cylindrical oesophagus (`1/3` body length)",
-  "Male → `0.7 mm`, posterior end curved ventrally with spicules",
-  "Rhabditiform larva → `220 x 15 um`, short buccal cavity, in stools within 4 weeks",
-  "Filariform larva → `600 x 20 um`, notched tail",
+  "Egg → 55x30 um, like hookworm but smaller, seldom seen in stools",
+  "Parasitic female → 2.2 mm, cylindrical oesophagus (1/3 body length)",
+  "Male → 0.7 mm, posterior end curved ventrally with spicules",
+  "Rhabditiform larva → 220 x 15 um, short buccal cavity, in stools within 4 weeks",
+  "Filariform larva → 600 x 20 um, notched tail",
   "## III. Strongyloides Life Cycle",
   "Parasitic cycle → parthenogenesis, free-living cycle → sexual reproduction",
   "Skin → vena cava → right heart → lungs (3rd molt) → alveoli → swallowed → small intestine",
@@ -9006,54 +9006,54 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "## IV. Strongyloides Clinical Presentation",
   "Acute → leg itching, cough and wheeze, low-grade fever, epigastric discomfort",
   "Chronic → may be asymptomatic, vague pain worse after eating, larva currens, chronic urticaria",
-  "- Alarming weight loss → unintentional loss of `10%` within 6 months",
+  "- Alarming weight loss → unintentional loss of 10% within 6 months",
   "Severe → hemoptysis, stiff neck, petechiae and purpura on trunk",
   "Risk factors → steroids, chemo, TNF modulators, HIV, HTLV1, ESRD, DM, malignancy",
   "## V. Complications and Transplant",
   "Hyperinfection → accelerated cycle, excessive worm burden",
   "Disseminated → CNS (meningitis), heart (myocarditis), bacteremia",
-  "- Mortality close to `80%`",
-  "Transplant → reported most in kidney recipients (n=`54`)",
+  "- Mortality close to 80%",
+  "Transplant → reported most in kidney recipients (n=54)",
   "## VI. Transmission and Diagnosis",
   "Definitive diagnosis → microscopic ID of larvae in stool",
-  "Wet mount sensitivity → `30%`, rises to `75%` with `3` consecutive exams",
+  "Wet mount sensitivity → 30%, rises to 75% with 3 consecutive exams",
   "Baermann → larvae cannot swim against gravity",
-  "String test → swallowed capsule, pulled after `4-6` hours",
-  "ELISA → most sensitive (`85-95%`), cross-reacts, past vs present unknown",
+  "String test → swallowed capsule, pulled after 4-6 hours",
+  "ELISA → most sensitive (85-95%), cross-reacts, past vs present unknown",
   "Eosinophilia → common acute, absent in severe infection",
   "## VII. Histology, Treatment, Prevention",
   "Larvae in lamina propria of proximal small intestine → villous atrophy, ulcers, fibrosis",
-  "**Ivermectin** → `200 ug/kg` orally for `1-2` days",
-  "**Albendazole** → `400 mg` twice a day for `7` days",
+  "**Ivermectin** → 200 ug/kg orally for 1-2 days",
+  "**Albendazole** → 400 mg twice a day for 7 days",
   "Prevention → sanitation, permanent shoes, screening before transplantation",
   "## VIII. Ancylostoma duodenale",
   "Hookworm → bent anterior end, family Ancylostomatidae",
-  "Globally `900 million` infected → Necator `835 million`, Ancylostoma `135 million`",
-  "Buccal capsule → `6` teeth (`4` ventral hook-like, `2` dorsal knob-like)",
-  "Male → copulatory bursa, `13` rays, tripartite dorsal ray",
-  "Egg → `65 um` x `40 um`, 4 blastomeres, clear space, floats in saturated salt",
+  "Globally 900 million infected → Necator 835 million, Ancylostoma 135 million",
+  "Buccal capsule → 6 teeth (4 ventral hook-like, 2 dorsal knob-like)",
+  "Male → copulatory bursa, 13 rays, tripartite dorsal ray",
+  "Egg → 65 um x 40 um, 4 blastomeres, clear space, floats in saturated salt",
   "## IX. Hookworm Life Cycle",
-  "Rhabditiform larva hatches in `24 to 48` hours → molts on day 3 and 5 to filariform",
-  "Filariform larva → `500 to 700 um`, infective up to `6` weeks",
-  "Enters between the toes → lungs → swallowed → mature in about `6` weeks",
+  "Rhabditiform larva hatches in 24 to 48 hours → molts on day 3 and 5 to filariform",
+  "Filariform larva → 500 to 700 um, infective up to 6 weeks",
+  "Enters between the toes → lungs → swallowed → mature in about 6 weeks",
   "## X. Hookworm Clinical Manifestations",
   "Ground itch → at the entry site, more common with ~~Necator americanus~~",
   "Creeping eruption → animal hookworms between stratum germinativum and corneum",
   "Lung lesions → bronchitis, bronchopneumonia",
   "Adult worms → bleeding points, anticoagulant, microcytic hypochromic anemia",
-  "- ~~A. duodenale~~ → `0.2 ml/day` blood",
+  "- ~~A. duodenale~~ → 0.2 ml/day blood",
   "Stool → reddish to black (melena)",
   "## XI. Hookworm Laboratory Diagnosis",
   "Stool concentration → light infections",
   "Stool egg count → number of adults and severity",
-  "Occult blood test → persistent unexplained anemia, meat-free diet for `3` days",
-  "Stool culture → filariform larva (L3) in `5-7` days, agar plate most sensitive",
+  "Occult blood test → persistent unexplained anemia, meat-free diet for 3 days",
+  "Stool culture → filariform larva (L3) in 5-7 days, agar plate most sensitive",
   "Chest x-ray → patchy infiltration of lungs",
   "## XII. Necator americanus, Treatment, Prevention",
-  "~~Necator americanus~~ → new world hookworm, cutting plates, `12` bursal rays",
-  "**Mebendazole** → `100 mg` twice a day for `3` days",
-  "**Albendazole** → `400 mg` single dose",
-  "**Pyrantel pamoate** → `11 mg/kg` for `3` days",
+  "~~Necator americanus~~ → new world hookworm, cutting plates, 12 bursal rays",
+  "**Mebendazole** → 100 mg twice a day for 3 days",
+  "**Albendazole** → 400 mg single dose",
+  "**Pyrantel pamoate** → 11 mg/kg for 3 days",
   "Human vaccine trials → Ancylostoma secreted proteins (ASP)",
   "## Commonly confused",
   "Rhabditiform vs filariform larva → short buccal cavity, diagnostic vs notched tail, infective",
@@ -9061,8 +9061,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "Ancylostoma vs Necator → teeth vs cutting plates",
   "Ground itch vs creeping eruption → entry site vs wandering track",
   "Larva currens vs creeping eruption → Strongyloides perianal rash vs animal hookworm track",
-  "Ivermectin vs albendazole for Strongyloides → `1-2` days vs `7` days",
-  "Albendazole for Strongyloides vs hookworm → `7` days vs single dose"
+  "Ivermectin vs albendazole for Strongyloides → 1-2 days vs 7 days",
+  "Albendazole for Strongyloides vs hookworm → 7 days vs single dose"
  ],
  "quiz": [
   {
@@ -10785,32 +10785,32 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "rows": [
      [
       "Egg",
-      "`55x30 um`",
+      "55x30 um",
       "Seldom in stool"
      ],
      [
       "Rhabditiform larva",
-      "`220 x 15 um`",
+      "220 x 15 um",
       "Short buccal cavity, diagnostic"
      ],
      [
       "Filariform larva",
-      "`600 x 20 um`",
+      "600 x 20 um",
       "Notched tail, infective"
      ],
      [
       "Parasitic female",
-      "`2.2 mm`",
+      "2.2 mm",
       "Cylindrical oesophagus"
      ],
      [
       "Free-living female",
-      "`1 mm`",
+      "1 mm",
       "Rhabditiform oesophagus"
      ],
      [
       "Male",
-      "`0.7 mm`",
+      "0.7 mm",
       "Spicules"
      ]
     ]
@@ -10831,7 +10831,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      [
       "Wet mount",
       "Direct exam",
-      "`30%`, `75%` with 3 exams"
+      "30%, 75% with 3 exams"
      ],
      [
       "Baermann, agar plate, Harada-Mori",
@@ -10884,7 +10884,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      ],
      [
       "Stool culture",
-      "L3 in `5-7` days"
+      "L3 in 5-7 days"
      ],
      [
       "Chest x-ray",
@@ -10903,27 +10903,27 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      [
       "Strongyloidiasis",
       "**Ivermectin**",
-      "`200 ug/kg` for `1-2` days"
+      "200 ug/kg for 1-2 days"
      ],
      [
       "Strongyloidiasis",
       "**Albendazole**",
-      "`400 mg` twice a day for `7` days"
+      "400 mg twice a day for 7 days"
      ],
      [
       "Hookworm",
       "**Mebendazole**",
-      "`100 mg` twice a day for `3` days"
+      "100 mg twice a day for 3 days"
      ],
      [
       "Hookworm",
       "**Albendazole**",
-      "`400 mg` single dose"
+      "400 mg single dose"
      ],
      [
       "Hookworm",
       "**Pyrantel pamoate**",
-      "`11 mg/kg` for `3` days"
+      "11 mg/kg for 3 days"
      ]
     ]
    }
@@ -11010,7 +11010,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"figure", slot:"m9-f6", label:"Figure No. 6", caption:"Adult female and male Wuchereria.", describes:"Labelled drawings: the female (left) with mouth, pharynx, oesophagus, nerve ring, gonopore, intestine, ovary, vulva, uterus and anus; the shorter male (right) with testes, copulatory spicules, anal musculature and papillae at the curled tail."},
         {t:"list", items:[
           "Resembles typical nematodes: adults are **long, slender, and threadlike**.",
-          "**Sexual dimorphism**: females are larger than males (females about `80-100 mm`; males about `40 mm` {OT}).",
+          "**Sexual dimorphism**: females are larger than males (females about 80-100 mm; males about 40 mm {OT}).",
           "Gravid females produce **sheathed microfilariae**, which migrate into the peripheral blood circulation {OT}."
         ]},
         {t:"head", text:"Microfilaria: the diagnostic stage"},
@@ -11018,7 +11018,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"figure", slot:"m9-f7", label:"Figure No. 7", caption:"Wuchereria diagnostic hallmark: nuclei do not go to the tip of the tail.", describes:"Stained sheathed microfilaria coiled in graceful curves among red cells, an arrow marking the tail tip that is free of nuclei."},
         {t:"list", items:[
           "**Sheathed**.",
-          "Approximately `240-300 µm` in length.",
+          "Approximately 240-300 µm in length.",
           "**Gently curved** (graceful curves).",
           "Nuclei **evenly distributed** throughout the body.",
           "==Diagnostic hallmark: the tail tip is free of nuclei== (nuclei do not extend to the tip of the tail {OT}), distinguishing it from ~~Brugia malayi~~, which has **two terminal nuclei** separated from the rest {OT}."
@@ -11185,7 +11185,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
           ["**Distribution**","West and Central Africa"],
           ["**Vector**","~~Culicoides~~ (biting midges)"],
           ["**Habitat**","Dermis, skin"],
-          ["**Microfilariae**","Unsheathed; about `180-240 µm`; found in the skin; ==nuclei extend to the tip of the tail==; ==hooked tail=="],
+          ["**Microfilariae**","Unsheathed; about 180-240 µm; found in the skin; ==nuclei extend to the tip of the tail==; ==hooked tail=="],
           ["**Clinical**","Pruritus, chronic dermatitis, skin discoloration (the rest of the line is not legible in the trans)"],
           ["**Diagnosis**","Skin snip"]
         ]},
@@ -11332,7 +11332,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       blocks: [
         {t:"key", label:"Must remember", items:[
           "Infective for man → **L3**; infective for vector and diagnostic in man → **microfilaria**.",
-          "W. bancrofti → about 90% of lymphatic filariasis, tail tip free of nuclei, nocturnal, night smear `10 PM-2 AM`.",
+          "W. bancrofti → about 90% of lymphatic filariasis, tail tip free of nuclei, nocturnal, night smear 10 PM-2 AM.",
           "Hydrocele → unique to W. bancrofti; chyluria and TPE also.",
           "B. malayi → 2 terminal nuclei with a gap, nocturnal or subperiodic, Mansonia, legs.",
           "B. timori → larger, Anopheles, Timor.",
@@ -11357,9 +11357,9 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "Diagnostic in man and infective to mosquito → microfilaria; infective to man → L3",
     "Vectors → Anopheles, Mansonia, Culex, Aedes; Mansonia is not Mansonella",
     "## III. W. bancrofti",
-    "About `90%` of lymphatic filariasis; Philippines endemic",
-    "Female `80-100 mm`, male `40 mm`; microfilaria sheathed `240-300 µm`, graceful curves",
-    "- Tail tip free of nuclei; nocturnal; PBS `10 PM-2 AM`",
+    "About 90% of lymphatic filariasis; Philippines endemic",
+    "Female 80-100 mm, male 40 mm; microfilaria sheathed 240-300 µm, graceful curves",
+    "- Tail tip free of nuclei; nocturnal; PBS 10 PM-2 AM",
     "Asymptomatic → adenolymphangitis → lymphedema, elephantiasis, hydrocele, chyluria; TPE",
     "## IV. Brugia",
     "B. malayi → Mansonia, 2 separated terminal nuclei, nocturnal or subperiodic, lower limbs",
@@ -11373,20 +11373,20 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     "- Unsheathed, tail tip free of nuclei, skin snip, OV16 serology",
     "Onchocercomata → onchodermatitis → keratitis, uveitis, chorioretinitis → river blindness",
     "## VII. M. streptocerca",
-    "Culicoides, dermis, unsheathed `180-240 µm`, hooked tail, nuclei to the tip, skin snip",
+    "Culicoides, dermis, unsheathed 180-240 µm, hooked tail, nuclei to the tip, skin snip",
     "## VIII. Serous cavity filariae",
     "M. perstans and M. ozzardi → midges (ozzardi also blackflies), no periodicity",
     "- Perstans blunt tail with nuclei; ozzardi hooked tail without nuclei",
     "## IX. Zoonotic",
     "D. immitis → dog heartworm, human lung nodule; D. repens → skin or eye nodule",
     "## X. Laboratory",
-    "CBC eosinophilia and IgE; timed PBS (diurnal `10 AM-2 PM`); Knott's; membrane filtration; skin snip",
+    "CBC eosinophilia and IgE; timed PBS (diurnal 10 AM-2 PM); Knott's; membrane filtration; skin snip",
     "- Antigen for W. bancrofti only; antibody cannot diagnose recent infection; PCR preferred, scarce",
     "## XI. Treatment",
     "DEC → microfilariae and adults; ivermectin → microfilaricidal; albendazole → combinations; doxycycline → Wolbachia",
     "WHO → DEC+ALB; IVM+ALB with oncho; IDA; ALB twice yearly with Loa",
     "## XII. Prevention",
-    "MDA, surveillance, transmission monitoring, case management, MMDP; `44` endemic provinces",
+    "MDA, surveillance, transmission monitoring, case management, MMDP; 44 endemic provinces",
     "## Commonly confused",
     "Mansonia vs Mansonella → mosquito vs worm",
     "W. bancrofti vs B. malayi → no tail nuclei vs 2 terminal nuclei",
@@ -13625,7 +13625,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -13637,7 +13637,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -13706,7 +13706,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -13718,7 +13718,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -13743,7 +13743,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -13752,7 +13752,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -13792,7 +13792,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -13825,7 +13825,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -13909,7 +13909,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -13937,7 +13937,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -13993,7 +13993,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -14055,11 +14055,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -14094,7 +14094,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -14153,7 +14153,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -14165,10 +14165,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -14398,7 +14398,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -14421,7 +14421,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -14439,14 +14439,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -14553,7 +14553,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -16468,7 +16468,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){

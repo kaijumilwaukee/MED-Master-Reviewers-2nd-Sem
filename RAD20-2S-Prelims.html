@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -3993,12 +3993,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   sections: [
     {id: "m1-s1", title: "I. Introduction, History and Basic Physics", blocks: [
       {t:"note", label:"Source note", text:"References listed by the trans: notes from the discussion by Dr. Raul Limos. Reference book for RAD20: Brant and Helms' Fundamentals of Diagnostic Radiology, 6th ed (2024). The trans legend maps as follows: brain icon (Must Know) to the MUST KNOW pill, notepad icon (Old Transes) to the OLD TRANS pill, book icon to the BOOK pill, star (Highlighted) to the HIGH YIELD pill."},
-      {t:"prose", text:"**X-rays** were discovered by the German physicist **Wilhelm Conrad Roentgen**, who received the **first Nobel Prize in Physics in 1901** for the discovery. The trans opening line states the year of discovery as 1985; the Historical Review in the same trans gives the correct year, `1895`."},
-      {t:"note", label:"AI suggests", text:"The trans opening writes \"Discovered in 1985 by German physicist Sir Wilhelm Conrad Roentgen\". The year is `1895` (stated correctly in the trans Historical Review; the Nobel Prize followed in 1901). Roentgen's name is also spelled Wilhelm Konrad Roentgen in the trans."},
+      {t:"prose", text:"**X-rays** were discovered by the German physicist **Wilhelm Conrad Roentgen**, who received the **first Nobel Prize in Physics in 1901** for the discovery. The trans opening line states the year of discovery as 1985; the Historical Review in the same trans gives the correct year, 1895."},
+      {t:"note", label:"AI suggests", text:"The trans opening writes \"Discovered in 1985 by German physicist Sir Wilhelm Conrad Roentgen\". The year is 1895 (stated correctly in the trans Historical Review; the Nobel Prize followed in 1901). Roentgen's name is also spelled Wilhelm Konrad Roentgen in the trans."},
       {t:"figure", slot:"m1-f1", label:"Figure No. 1", caption:"Discovery of fluorescence: Roentgen at his cathode ray tube.", describes:"An illustration of Roentgen in his laboratory with the tube and a glowing screen. Look at the screen: it fluoresced even though the tube was covered, which is how the new rays were noticed."},
       {t:"head", text:"Historical review", lvl:1},
       {t:"list", items:[
-        "Wilhelm Konrad Roentgen discovered X-rays in `1895` using a **Hittorf-Crookes type light-proof cathode ray tube**.",
+        "Wilhelm Konrad Roentgen discovered X-rays in 1895 using a **Hittorf-Crookes type light-proof cathode ray tube**.",
         "Roentgen discovered that **fluorescence** would occur despite the placement of certain material between the tube and the phosphorescent surface.",
         "The **bones of the fingers and hand** were revealed when the hand was interposed between the tube and the screen.",
         "Roentgen called these new rays **X-rays** and noted that they would also affect a **photographic plate encased in a light-tight cassette**."
@@ -4011,13 +4011,13 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"list", items:[
         "X-rays are classified as **electromagnetic radiation**: wavelike fluctuations of electric and magnetic fields set up in space by oscillating electrons.",
         "Electromagnetic radiation consists of energy in small packets called **photons**.",
-        "The **speed of X-rays** is constant and equal to the **speed of light**, `3 x 10^8 m/s`.",
-        "The wavelength of X-rays is extremely short. In ordinary radiography their useful range extends from about `0.1 Å` to `0.5 Å`."
+        "The **speed of X-rays** is constant and equal to the **speed of light**, 3 x 10^8 m/s.",
+        "The wavelength of X-rays is extremely short. In ordinary radiography their useful range extends from about 0.1 Å to 0.5 Å."
       ]},
       {t:"figure", slot:"m1-f3", label:"Figure No. 3", caption:"Electromagnetic spectrum, from short wavelength and high frequency (left) to long wavelength and low frequency (right).", describes:"The wave at the top lengthens from left to right while energy increases toward the left. Find X-rays near gamma rays at the short end; visible light sits in the middle band shown as a rainbow."},
       {t:"list", items:[
-        "These ultra short wavelengths are associated with frequencies from `3 x 10^19` to `6 x 10^18 Hz`.",
-        "`c = f x wavelength`: as **wavelength decreases**, **frequency increases** and so does the **energy**.",
+        "These ultra short wavelengths are associated with frequencies from 3 x 10^19 to 6 x 10^18 Hz.",
+        "c = f x wavelength: as **wavelength decreases**, **frequency increases** and so does the **energy**.",
         "Shortest to longest wavelength: **gamma rays**, then **X-rays**, then **ultraviolet rays**."
       ]},
       {t:"note", label:"AI explains", text:"Because the speed c is fixed, frequency and wavelength are inversely related. Photon energy is proportional to frequency, so a shorter wavelength photon carries more energy and penetrates more: this is why X-rays and gamma rays are ionizing while visible light is not."},
@@ -4027,7 +4027,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"list", items:[
         "X-rays travel in **straight lines**.",
         "X-rays are **electrically neutral**.",
-        "X-rays are **polyenergetic and heterogenous**; the useful energy range in conventional radiography is about `20-120 kVp`.",
+        "X-rays are **polyenergetic and heterogenous**; the useful energy range in conventional radiography is about 20-120 kVp.",
         "X-rays are **highly penetrating invisible rays**.",
         "X-rays **cannot be deflected** by an electric or magnetic field.",
         "X-rays **cannot be focused by a lens**.",
@@ -4097,7 +4097,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ]},
       {t:"list", items:[
         "The electron beam is focused from the cathode to the anode target by the **focusing cup**.",
-        "The distance between the filament and the X-ray target is `1 cm`.",
+        "The distance between the filament and the X-ray target is 1 cm.",
         "The velocity of the electron is raised from zero to **half the speed of light**."
       ]},
       {t:"note", label:"AI suggests", text:"The trans writes \"Power is sent to x-ray two via cables\" and \"filament on catholic side\"; the likely reading is the **X-ray tube** and the **cathode** side. The trans also gives the electron velocity here as half the speed of light, while Section XI gives about 80 percent of the speed of light at 80 kVp; electron speed depends on the kVp used."},
@@ -4105,12 +4105,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"prose", text:"A **projectile electron** interacts with the **orbital electron** of the target atom. This interaction converts the electron's kinetic energy into **thermal energy** (heat) and **electromagnetic energy** in the form of **infrared radiation** (also heat) and **X-rays**."},
       {t:"note", label:"AI suggests", text:"The trans writes \"infrared registration\"; the term is **infrared radiation**."},
       {t:"head", text:"Tube interactions", lvl:2},
-      {t:"list", items:["**Heat** `99%`", "**X-rays** `1%`: characteristic and Bremsstrahlung X-rays"]},
+      {t:"list", items:["**Heat** 99%", "**X-rays** 1%: characteristic and Bremsstrahlung X-rays"]},
       {t:"case", label:"Why?", prompt:"Why is an X-ray of the arm black at its edges but white over the bone?", answer:"At the edges the beam passes only through air, so much remnant radiation blackens the film; over bone most X-rays are absorbed.", rationale:"Remnant X-rays expose the film. Air absorbs almost none, soft tissue some (gray), bone most (white)."}
     ]},
     {id: "m1-s5", title: "V. Heat", blocks: [
       {t:"list", items:[
-        "Most of the kinetic energy of the projectile electron is converted to heat, `99%`.",
+        "Most of the kinetic energy of the projectile electron is converted to heat, 99%.",
         "Projectile electrons interact with the **outer shell electrons** of the target atoms but **do not transfer enough energy** to the outer shell electrons to ionize them.",
         "Outer shell electrons are simply raised to an **excited**, higher energy level."
       ]},
@@ -4182,7 +4182,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         "A **high potential difference** is applied across the tube, which gives the filament a very high **negative** charge (cathode) and the target an equally high **positive** charge (anode).",
         "The resulting strong electric field causes the **space charge electrons** to rush at an extremely high speed through the tube from cathode to anode.",
         "This electron stream is expressed in **milliamperes (mA)**, while the total charge transferred in the process is in **mAs**.",
-        "The speed of the electrons at `80 kVp` is about `80 percent` of the speed of light."
+        "The speed of the electrons at 80 kVp is about 80 percent of the speed of light."
       ]},
       {t:"note", label:"AI explains", text:"mA controls how many electrons leave the filament per second (beam quantity); kVp controls how hard they are pulled across the tube (photon energy, beam quality). mAs is mA multiplied by exposure time in seconds."},
       {t:"case", label:"Why?", prompt:"Why does heating the filament release electrons?", answer:"Heat gives outer orbital electrons enough energy to escape the tungsten, a process called thermionic emission.", rationale:"The freed electrons gather as a space charge until the kVp pulls them toward the anode."}
@@ -4190,7 +4190,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     {id: "m1-s8", title: "VIII. Stopping of High Speed Electrons: Bremsstrahlung and Characteristic Radiation", blocks: [
       {t:"list", items:[
         "When the fast electrons enter the target of the X-ray tube, their kinetic energy changes to **heat, light and X-rays**.",
-        "X-ray tube efficiency is such that at `80 kVp` only about `0.6 percent` of this energy is converted to X-rays, while the remaining `99.4 percent` appears as heat."
+        "X-ray tube efficiency is such that at 80 kVp only about 0.6 percent of this energy is converted to X-rays, while the remaining 99.4 percent appears as heat."
       ]},
       {t:"head", text:"Electron interactions with target atoms", lvl:1},
       {t:"head", text:"1) Bremsstrahlung radiation (Brems radiation)", lvl:2},
@@ -4220,10 +4220,10 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"table", title:"Bremsstrahlung vs characteristic radiation", head:["Feature","Bremsstrahlung radiation","Characteristic radiation"], rows:[
         ["Cause","**Deceleration** of electrons by the strongly positive electric fields of nuclei in target atoms","Ejection of an **inner shell electron** and filling of the hole by an outer electron"],
         ["Energy spectrum (key)","**Polyenergetic**: continuous range of energies and wavelengths","Limited, **discrete** energies and wavelengths"],
-        ["Share of emitted X-rays at 80 to 100 kV","About `90 percent`","About `10 percent`"],
-        ["Threshold with tungsten","None stated","**None** produced below `60 kV` tube potential"]
+        ["Share of emitted X-rays at 80 to 100 kV","About 90 percent","About 10 percent"],
+        ["Threshold with tungsten","None stated","**None** produced below 60 kV tube potential"]
       ]},
-      {t:"note", label:"AI suggests", text:"The trans gives no characteristic radiation below `60 kV` with a tungsten target. The tungsten K-shell binding energy shown in Figure No. 23 is `69` keV, so useful K-characteristic X-rays appear only once the tube potential exceeds about 69 kV; check the cut-off with the lecturer if it is asked."},
+      {t:"note", label:"AI suggests", text:"The trans gives no characteristic radiation below 60 kV with a tungsten target. The tungsten K-shell binding energy shown in Figure No. 23 is 69 keV, so useful K-characteristic X-rays appear only once the tube potential exceeds about 69 kV; check the cut-off with the lecturer if it is asked."},
       {t:"case", label:"Why?", prompt:"Why is Bremsstrahlung a continuous spectrum while characteristic radiation is discrete?", answer:"An electron can lose any amount of energy when braked by the nucleus, but the energy between two shells is fixed for a given element.", rationale:"Brems depends on how close the electron passes the nucleus (any value); characteristic X-rays equal the difference in shell binding energies, which is characteristic of the target element."}
     ]},
     {id: "m1-s9", title: "IX. Interactions of Ionizing Radiation with Matter", blocks: [
@@ -4286,8 +4286,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ]},
       {t:"note", label:"AI suggests", text:"The trans writes \"proceed in a diffraction direction\"; the photon proceeds in a **deflected direction**."},
       {t:"head", text:"Pair production", lvl:1},
-      {t:"prose", text:"Skipped by Doc. **Pair production** is a process in which a **high-energy photon** interacts with the field of a **nucleus** to produce an **electron-positron pair**. It requires a photon energy greater than `1.022 MeV`, the combined rest mass energy of an electron and a positron (`2 x 511 keV`). The interaction is only possible near a nucleus, to satisfy conservation of momentum, and the nucleus absorbs a small amount of recoil energy."},
-      {t:"prose", text:"In medical X-ray imaging, pair production **does not occur**, because diagnostic X-rays have energies of about `10-150 keV`, far below the `1.022 MeV` threshold. The dominant interactions in this range are the **photoelectric effect** and **Compton scattering**. In high-energy **radiotherapy**, where megavoltage X-rays (e.g. `10 MV`) are used, pair production becomes a significant interaction mechanism."},
+      {t:"prose", text:"Skipped by Doc. **Pair production** is a process in which a **high-energy photon** interacts with the field of a **nucleus** to produce an **electron-positron pair**. It requires a photon energy greater than 1.022 MeV, the combined rest mass energy of an electron and a positron (2 x 511 keV). The interaction is only possible near a nucleus, to satisfy conservation of momentum, and the nucleus absorbs a small amount of recoil energy."},
+      {t:"prose", text:"In medical X-ray imaging, pair production **does not occur**, because diagnostic X-rays have energies of about 10-150 keV, far below the 1.022 MeV threshold. The dominant interactions in this range are the **photoelectric effect** and **Compton scattering**. In high-energy **radiotherapy**, where megavoltage X-rays (e.g. 10 MV) are used, pair production becomes a significant interaction mechanism."},
       {t:"figrow", figs:[
         {slot:"m1-f20", label:"Figure No. 20", caption:"Pair production and annihilation reaction: a 1.02 MeV photon near the nucleus becomes a positron and a negatron; the positron annihilates with a free electron into two 0.51 MeV photons.", describes:"Follow the photon to the nucleus, the split into positron and negatron, then the annihilation giving two photons in opposite directions."},
         {slot:"m1-f21", label:"Figure No. 21", caption:"Photons and X-ray linkages: photon interaction with an atom.", describes:"An illustration of photons striking an atom's orbiting electrons."}
@@ -4301,7 +4301,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         ["**Photoelectric**","Inner shell (K or L)","**Completely absorbed**; photoelectron and characteristic X-ray","Dominant in diagnostic range"],
         ["**Coherent (unmodified)**","Orbital electron set into vibration","Scattered, **no change** in energy","Very low energy photons"],
         ["**Compton (modified)**","Loosely bound outer shell","Scattered with **less energy**; recoil electron","Dominant in diagnostic range; causes fog"],
-        ["**Pair production**","None; nuclear field","Becomes an electron-positron pair","Does not occur; radiotherapy above `1.022 MeV`"]
+        ["**Pair production**","None; nuclear field","Becomes an electron-positron pair","Does not occur; radiotherapy above 1.022 MeV"]
       ], widths:[22,24,30,24], pad:"snug", minW:560, noFolders:true},
       {t:"head", text:"Special properties of X-rays", lvl:1},
       {t:"list", items:[
@@ -4344,7 +4344,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ]},
       {t:"prose", text:"The projectile electron gives the inner shell enough energy to remove its electron, which produces the characteristic X-ray radiation."},
       {t:"table", title:"Tungsten electron shells", fromFig:"Figure No. 23", head:["Shell","Number of electrons","Approximate binding energy (keV)"], rows:[
-        ["K","`2`","`69`"],["L","`8`","`12`"],["M","`18`","`3`"],["N","`32`","`1`"],["O","`12`","`0.1`"],["P","`2`","Not given"]
+        ["K","2","69"],["L","8","12"],["M","18","3"],["N","32","1"],["O","12","0.1"],["P","2","Not given"]
       ], widths:[20,40,40], align:["center","center","center"], pad:"tight", noFolders:true, caption:"Binding energy falls steeply from the K shell outward."},
       {t:"list", items:[
         "Only the **K-shell interactions**, the **K-characteristic X-rays of tungsten**, are useful for imaging or diagnostic X-ray. {MK}",
@@ -4375,7 +4375,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"head", text:"Electromagnetic waves", lvl:1},
       {t:"list", items:[
         "They travel through space in a wave motion along a **straight line**.",
-        "They travel at the **speed of light in vacuum**, `3 x 10^8 m/sec` or `186,000 miles/second`.",
+        "They travel at the **speed of light in vacuum**, 3 x 10^8 m/sec or 186,000 miles/second.",
         "As they travel they give off an electric field at **right angles** to the path of propagation and a **magnetic field at right angles to both**."
       ]},
       {t:"head", text:"Definition of X-rays", lvl:1},
@@ -4383,8 +4383,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {t:"head", text:"Physical properties", lvl:1},
       {t:"prose", text:"Skipped by Doc."},
       {t:"list", items:[
-        "X-rays belong to the family of electromagnetic radiation with a wavelength between `10 Å` and `0.01 Å`.",
-        "They travel with the same speed as visible light (`186,000 miles per second`, written 1,86,000 miles per second in the trans).",
+        "X-rays belong to the family of electromagnetic radiation with a wavelength between 10 Å and 0.01 Å.",
+        "They travel with the same speed as visible light (186,000 miles per second, written 1,86,000 miles per second in the trans).",
         "They are **invisible** and cannot be seen or smelt; they remain undetected by the human senses.",
         "They **cannot be reflected, refracted or deflected** by a magnet or electric field, as they do not possess any charge.",
         "X-rays are **pure energy with no mass**, and they transfer energy from place to place in the form of **quanta (photons)**.",
@@ -4464,14 +4464,14 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     ]},
     {id: "m1-s14", title: "XIV. Final Review", blocks: [
       {t:"key", label:"Must remember", items:[
-        "Roentgen discovered X-rays in `1895` with a Hittorf-Crookes tube and won the first Nobel Prize in Physics in `1901`.",
+        "Roentgen discovered X-rays in 1895 with a Hittorf-Crookes tube and won the first Nobel Prize in Physics in 1901.",
         "Radiolucent (air, fat) → black; intermediate (soft tissue) → gray; radiopaque (bone, metal, contrast) → white.",
         "X-ray tube: 5 essential parts; cathode = filament + focusing cup, anode = tungsten target + copper stem.",
-        "Tube output → `99%` heat (excitation of outer shell electrons) and `1%` X-rays.",
+        "Tube output → 99% heat (excitation of outer shell electrons) and 1% X-rays.",
         "Thermionic emission releases thermions from the heated filament; mA = electron stream, kVp = accelerating voltage.",
-        "Bremsstrahlung → braking by the nucleus, continuous, about `90%`; characteristic → inner shell removal, discrete, about `10%`.",
-        "Only K-characteristic X-rays of tungsten (K binding `69` keV) are useful for imaging.",
-        "Photoelectric → total absorption, better contrast, more dose; Compton → scatter, fog, less contrast; pair production needs over `1.022 MeV`."
+        "Bremsstrahlung → braking by the nucleus, continuous, about 90%; characteristic → inner shell removal, discrete, about 10%.",
+        "Only K-characteristic X-rays of tungsten (K binding 69 keV) are useful for imaging.",
+        "Photoelectric → total absorption, better contrast, more dose; Compton → scatter, fog, less contrast; pair production needs over 1.022 MeV."
       ]}
     ]}
   ],
@@ -4481,17 +4481,17 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "- Hittorf-Crookes type light-proof cathode ray tube",
     "- Fluorescence occurred despite material between the tube and the screen",
     "- Bones of the hand were revealed, and a photographic plate in a light-tight cassette was affected",
-    "First Nobel Prize in Physics → `1901`",
+    "First Nobel Prize in Physics → 1901",
     "## II. Nature of X-rays",
     "X-rays → electromagnetic radiation carried as photons",
-    "- Speed = speed of light = `3 x 10^8 m/s`",
-    "- Useful wavelength in radiography → `0.1-0.5 Å`",
-    "- Frequency → `3 x 10^19` to `6 x 10^18 Hz`",
+    "- Speed = speed of light = 3 x 10^8 m/s",
+    "- Useful wavelength in radiography → 0.1-0.5 Å",
+    "- Frequency → 3 x 10^19 to 6 x 10^18 Hz",
     "Shorter wavelength → higher frequency → higher energy",
     "Shortest to longest → gamma rays, X-rays, ultraviolet",
     "## III. Properties, Radiolucency and Radiopacity",
     "Straight lines, electrically neutral, not deflected by fields, not focused by lens",
-    "Polyenergetic and heterogenous → `20-120 kVp` in conventional radiography",
+    "Polyenergetic and heterogenous → 20-120 kVp in conventional radiography",
     "Blacken film and make fluorescent materials glow → fluoroscopy",
     "Radiolucency → easily penetrated → black",
     "Radiopacity → absorbed in great measure → white",
@@ -4500,9 +4500,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "## IV. X-rays, Density and Production",
     "Higher atomic number → more X-rays absorbed",
     "Remnant X-rays → penetrate the part and form the image",
-    "Electrons must strike a target with sufficient energy → under `1%` becomes X-rays",
-    "Filament to target distance → `1 cm`",
-    "Tube interactions → heat `99%`, X-rays `1%`",
+    "Electrons must strike a target with sufficient energy → under 1% becomes X-rays",
+    "Filament to target distance → 1 cm",
+    "Tube interactions → heat 99%, X-rays 1%",
     "## V. Heat",
     "Heat → excitation, not ionization, of outer shell electrons",
     "- Electrons drop back and emit infrared radiation",
@@ -4515,13 +4515,13 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "Obtain free electrons → speed them up → focus → stop them in the target",
     "Thermionic emission → heated filament releases thermions into a space charge",
     "Electron stream in mA, total charge in mAs",
-    "At `80 kVp` electrons reach about `80 percent` of the speed of light",
+    "At 80 kVp electrons reach about 80 percent of the speed of light",
     "## VIII. Bremsstrahlung and Characteristic Radiation",
-    "At `80 kVp` → `0.6 percent` X-rays, `99.4 percent` heat",
-    "Bremsstrahlung → deceleration by the nuclear field, polyenergetic, about `90 percent`",
+    "At 80 kVp → 0.6 percent X-rays, 99.4 percent heat",
+    "Bremsstrahlung → deceleration by the nuclear field, polyenergetic, about 90 percent",
     "- Higher atomic number targets produce more Brems",
-    "Characteristic → inner shell hole filled by outer electron, discrete, about `10 percent`",
-    "- None below `60 kV` with tungsten (trans)",
+    "Characteristic → inner shell hole filled by outer electron, discrete, about 10 percent",
+    "- None below 60 kV with tungsten (trans)",
     "## IX. Interactions with Matter",
     "Attenuation → absorption, scattered and secondary radiation, inverse square law",
     "Secondary radiation → characteristic radiation from atoms that absorbed photons",
@@ -4530,7 +4530,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "- Cascade → successive holes filled, characteristic photons sum to the K binding energy",
     "Coherent → very low energy, no change in energy, only direction",
     "Compton → outer electron ejected as recoil electron, scattered photon causes fog",
-    "Pair production → over `1.022 MeV`, electron-positron pair, radiotherapy only",
+    "Pair production → over 1.022 MeV, electron-positron pair, radiotherapy only",
     "Ionization of air → quantitative measurement of radiation",
     "## X. General Terms",
     "Increased density → whiter on film, darker on fluoroscopy",
@@ -4538,12 +4538,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "Hyperlucency = decreased density, radiopacity = increased density",
     "## XI. Characteristic and Bremsstrahlung at the Atom",
     "Characteristic → needs total removal of an inner shell electron, excitation is not enough",
-    "Tungsten K shell → `2` electrons, `69` keV",
+    "Tungsten K shell → 2 electrons, 69 keV",
     "Only K-characteristic X-rays of tungsten are useful in diagnosis",
     "Bremsstrahlung → interaction with the nucleus, slowed-down radiation",
     "## XII. Properties of EM Waves and X-rays",
-    "EM waves → electric and magnetic fields at right angles, `186,000 miles/second`",
-    "X-rays → weightless pure energy, no charge, wavelength `10` to `0.01 Å`",
+    "EM waves → electric and magnetic fields at right angles, 186,000 miles/second",
+    "X-rays → weightless pure energy, no charge, wavelength 10 to 0.01 Å",
     "Two spectra → continuous (Brems) and characteristic (line)",
     "Chemical → methylene blue bleached, sodium platinocyanide green to brown",
     "Biological → excitation causes damage, somatic and genetic effects",
@@ -4574,7 +4574,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
      "1859"
     ],
     "a": 2,
-    "r": "Roentgen discovered X-rays in `1895`; the Nobel Prize followed in 1901. The trans opening misprints 1985. (Sec. I)",
+    "r": "Roentgen discovered X-rays in 1895; the Nobel Prize followed in 1901. The trans opening misprints 1985. (Sec. I)",
     "w": [
      "1985 is the trans misprint, ninety years too late.",
      "1901 is the year of his Nobel Prize, not the discovery.",
@@ -5799,9 +5799,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ["## Anode"],["Tungsten target","Stops electrons, high atomic number"],["Copper stem","Removes heat"],
       ["## Envelope"],["Glass envelope","Vacuum prevents slowing of electrons and filament oxidation"]]},
     {title:"Target interactions", head:["Process","Electron meets","Output"], rows:[
-      ["Heat","Outer shell electron, excitation","Infrared, `99%`"],["Bremsstrahlung","Nucleus","Continuous X-rays, about `90%`"],["Characteristic","Inner shell electron, removal","Discrete X-rays, about `10%`"]]},
+      ["Heat","Outer shell electron, excitation","Infrared, 99%"],["Bremsstrahlung","Nucleus","Continuous X-rays, about 90%"],["Characteristic","Inner shell electron, removal","Discrete X-rays, about 10%"]]},
     {title:"Photon interactions in the patient", head:["Interaction","Electron","Result"], rows:[
-      ["Photoelectric","Inner shell, K or L","Total absorption, better contrast, more dose"],["Coherent","Orbital, vibrated","Direction change only"],["Compton","Outer shell","Scatter with less energy, fog"],["Pair production","Nuclear field","Positron and negatron, over `1.022 MeV`"]]},
+      ["Photoelectric","Inner shell, K or L","Total absorption, better contrast, more dose"],["Coherent","Orbital, vibrated","Direction change only"],["Compton","Outer shell","Scatter with less energy, fog"],["Pair production","Nuclear field","Positron and negatron, over 1.022 MeV"]]},
     {title:"Density terms", head:["Term","Film","Fluoroscopy"], rows:[
       ["Increased density, radiopacity","Whiter","Darker"],["Decreased density, hyperlucency","Blacker","Lighter"]]}
   ]
@@ -5828,11 +5828,11 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "1950s → 2D grayscale imaging",
   "1965 → real-time imaging",
   "## II. Physics of Ultrasound Waves",
-  "Audible sound → `20 Hz – 20,000 Hz`, ultrasound → `> 20 kHz`",
-  "Diagnostic ultrasound → `2.5 to 14 MHz`",
+  "Audible sound → 20 Hz – 20,000 Hz, ultrasound → `> 20 kHz`",
+  "Diagnostic ultrasound → 2.5 to 14 MHz",
   "Sound waves are **longitudinal** → compression and rarefaction, no transverse motion",
-  "Average velocity in soft tissue → `1,540 m/s`",
-  "`3.5 MHz` → wavelength about `0.44 mm` (λ = c/f)",
+  "Average velocity in soft tissue → 1,540 m/s",
+  "3.5 MHz → wavelength about 0.44 mm (λ = c/f)",
   "Crossing into a new medium → frequency constant, velocity and wavelength change",
   "**Specular echoes** → large smooth surfaces (organ capsule, diaphragm), intense and angle-dependent",
   "**Scattered echoes** → small irregular objects (small vessels, parenchyma), weaker and less angle-dependent",
@@ -5841,7 +5841,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "Ultrasound is **tomographic** (cross sections) and a **soft-tissue modality**",
   "- No useful images of or through bone or gas (lung, bowel)",
   "Three strengths → real time, no ionizing radiation, blood flow imaging (Doppler)",
-  "Transducer → both transmitter and receiver, receiving over `99%` of the time",
+  "Transducer → both transmitter and receiver, receiving over 99% of the time",
   "Only reflected waves (echoes) are sensed, refracted and absorbed energy is lost",
   "Beam intensity falls with distance → divergence, absorption, scatter, reflection",
   "Strongest echoes → beam perpendicular to the structure",
@@ -5858,10 +5858,10 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "X-rays → electromagnetic wave, no medium, made by accelerating electric charges",
   "- Velocity relatively constant, similar to radio and light",
   "## VI. The Ultrasound Machine and Transducer",
-  "Distance to a boundary → speed of sound (`1,540 m/s`, `5,005 ft/s`) × echo return time (millionths of a second)",
+  "Distance to a boundary → speed of sound (1,540 m/s, 5,005 ft/s) × echo return time (millionths of a second)",
   "Machine parts → transducer probe, CPU, pulse controls, display, keyboard/cursor, disk storage, printer",
   "Transducer pulse controls → change amplitude, frequency and duration of pulses",
-  "**Piezoelectric effect** → Pierre and Jacques Curie, `1880`",
+  "**Piezoelectric effect** → Pierre and Jacques Curie, 1880",
   "- Current in → crystal changes shape → sound out",
   "- Sound in → crystal emits current",
   "Probe also has a sound-absorbing backing and an acoustic lens",
@@ -5870,13 +5870,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "Higher frequency → better resolution, less penetration (thyroid, testes, superficial vessels)",
   "Lower frequency → better penetration, worse resolution (abdomen, aorta)",
   "Hold the probe like a pencil",
-  "**Linear** → `7–18 MHz` (up to `24 MHz`), superficial structures",
+  "**Linear** → 7–18 MHz (up to 24 MHz), superficial structures",
   "**Convex (curved)** → lower frequency, abdomen",
   "- Large convex → better visualization of the target organ",
   "- Small convex → similar to sector probe, baby's head",
-  "`3 - 3.5 MHz` → renal, aorta, gallbladder, abdominal trauma, cardiac, transabdominal gynecologic",
-  "`5 MHz` → pediatric abdominal exam and trauma, transvaginal, testicular",
-  "`7.5 MHz` → vascular, foreign body, transvaginal, testicular",
+  "3 - 3.5 MHz → renal, aorta, gallbladder, abdominal trauma, cardiac, transabdominal gynecologic",
+  "5 MHz → pediatric abdominal exam and trauma, transvaginal, testicular",
+  "7.5 MHz → vascular, foreign body, transvaginal, testicular",
   "Transducer types → linear array, mechanical sector, curved linear array",
   "Echo processing order → amplification, demodulation, enveloping, processing",
   "## VIII. Scan Orientation",
@@ -5889,8 +5889,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
   "Ascites → anechoic fluid in the peritoneal cavity",
   "Neonatal hydrocephalus (coronal) → dilated anechoic frontal horns of the lateral ventricles",
   "- Choroid plexus and falx cerebri are echogenic",
-  "**Conus medullaris** → hypoechoic, normally ends at `L1–L2`",
-  "- Below `L2` → low-lying conus, tethered cord syndrome",
+  "**Conus medullaris** → hypoechoic, normally ends at L1–L2",
+  "- Below L2 → low-lying conus, tethered cord syndrome",
   "- Indication → newborns with sacral dimples or hair tufts",
   "Renal cortex → hypoechoic to the right lobe of the liver, calyces anechoic",
   "Gallstone → hyperechoic with posterior acoustic shadow",
@@ -6027,8 +6027,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "list",
      "items": [
       "The speed of sound varies depending on the medium or material through which it travels.",
-      "Average propagation velocity (c) in soft tissue: `1,540 m/s`.",
-      "Standard example: a system operating at a standard frequency (f) of `3.5 MHz` corresponds to a wavelength (λ) of approximately `0.44 mm` (λ = c/f).",
+      "Average propagation velocity (c) in soft tissue: 1,540 m/s.",
+      "Standard example: a system operating at a standard frequency (f) of 3.5 MHz corresponds to a wavelength (λ) of approximately 0.44 mm (λ = c/f).",
       "When a wave passes from one medium to another, the **frequency is constant**; since c changes, so must the wavelength."
      ]
     },
@@ -6354,7 +6354,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       [
        "Velocity",
        "Depends on the medium through which it propagates",
-       "Relatively constant: `299, 792.456.2 m/s` (as written in the trans)"
+       "Relatively constant: 299, 792.456.2 m/s (as written in the trans)"
       ],
       [
        "Similar waves",
@@ -6367,7 +6367,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "note",
      "label": "AI suggests",
-     "text": "The X-ray velocity in Table No. 1 looks garbled. The speed of light in vacuum is `299,792,458 m/s` (about `3 × 10⁸ m/s`); read the trans figure as that value."
+     "text": "The X-ray velocity in Table No. 1 looks garbled. The speed of light in vacuum is 299,792,458 m/s (about 3 × 10⁸ m/s); read the trans figure as that value."
     },
     {
      "t": "case",
@@ -6528,7 +6528,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "Speed of ultrasound: average `1540 m/s`, but depends on tissue.",
+      "Speed of ultrasound: average 1540 m/s, but depends on tissue.",
       "**Acoustic impedance**: density of tissue multiplied by velocity of sound; harder substances (like **bone**) usually have higher acoustic impedance than substances like water or fat."
      ]
     },
@@ -7286,14 +7286,14 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
      "t": "key",
      "label": "Must remember",
      "items": [
-      "Average speed of sound in soft tissue → `1,540 m/s`, so `3.5 MHz` gives λ about `0.44 mm`.",
-      "Ultrasound `> 20 kHz`, diagnostic range `2.5 to 14 MHz`.",
+      "Average speed of sound in soft tissue → 1,540 m/s, so 3.5 MHz gives λ about 0.44 mm.",
+      "Ultrasound `> 20 kHz, diagnostic range 2.5 to 14 MHz`.",
       "Higher frequency → better resolution, less penetration, lower frequency → the reverse.",
       "**Anechoic** = fluid (black), hyperechoic = bright, hypoechoic = gray.",
       "Bright object (stone, rib) → acoustic shadow, fluid → acoustic enhancement behind it.",
       "Piezoelectric effect → **Pierre and Jacques Curie**, 1880, same crystal sends and receives.",
       "Transverse image left = patient's right, longitudinal image left = cephalad.",
-      "Conus medullaris normally at `L1–L2`, below `L2` suggests tethered cord."
+      "Conus medullaris normally at L1–L2, below L2 suggests tethered cord."
      ]
     }
    ]
@@ -8893,10 +8893,10 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"Late 1990s: multidetector CT", sub:"Detectors split into multiple thin rows along the z axis, several sections at once"}
       ], caption:"Each step made scanning faster: whole organ systems in one breath hold, then thin sections."},
       {t:"list", items:[
-        "In `1917`, **Johann Radon**, a mathematician (the trans says \"an Australian mathematician\"; Austrian is the likely reading), presented an ==algorithm for creating an image from a set of measured projection data==. This is the mathematics every CT reconstruction still rests on.",
-        "The **first CT machine used for clinical purpose** was developed by the late **Sir Godfrey Hounsfield** and installed at **Atkinson Morley Hospital, London** in the early 1970s. The Skipped by doc box gives the year as `1972`.",
+        "In 1917, **Johann Radon**, a mathematician (the trans says \"an Australian mathematician\"; Austrian is the likely reading), presented an ==algorithm for creating an image from a set of measured projection data==. This is the mathematics every CT reconstruction still rests on.",
+        "The **first CT machine used for clinical purpose** was developed by the late **Sir Godfrey Hounsfield** and installed at **Atkinson Morley Hospital, London** in the early 1970s. The Skipped by doc box gives the year as 1972.",
         "Over the decades CT machines became faster as the **processing power of computers improved**.",
-        "In the late 1980s, **slip ring technology** enabled **continuous revolution** of the x-ray unit. This reduced the acquisition time per axial image to `1 second` and allowed **helical data** to be acquired, so whole organ systems could be scanned continuously during a **single breath hold**.",
+        "In the late 1980s, **slip ring technology** enabled **continuous revolution** of the x-ray unit. This reduced the acquisition time per axial image to 1 second and allowed **helical data** to be acquired, so whole organ systems could be scanned continuously during a **single breath hold**.",
         "In the late 1990s, detectors were split into **multiple thin rows along the z axis** to acquire multiple sections simultaneously: **multidetector CT** (MDCT). This decreased acquisition time further and made thin sections possible."
       ]},
       {t:"note", label:"AI suggests", text:"The trans calls Johann Radon \"an Australian mathematician\". Radon was an **Austrian** mathematician; the likely intended word is Austrian. Not checked against Brant and Helms."},
@@ -8914,7 +8914,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ]},
       {t:"prose", text:"The trans lists five parts: **gantry**, **x-ray tube**, **x-ray detectors**, **filter** and **collimator**. Read Figure No. 2 from the tube outward: the beam leaves the tube, is shaped by the filter and collimator, passes through the patient and lands on the detectors."},
       {t:"table", title:"Parts of the CT machine and what each does", head:["Part","What it is","Job in image making"], widths:[18,40,42], pad:"snug", rows:[
-        ["**Gantry**","The ==major component== of the CT system: a movable frame that contains the x-ray tube, filter and detector and revolves around the patient. The opening the patient passes through is the **gantry aperture**, diameter `50 to 85 cm`.","Acquires information at different angles and projections. **Slip ring** technology eliminated the cables and allows continuous rotation of gantry components."],
+        ["**Gantry**","The ==major component== of the CT system: a movable frame that contains the x-ray tube, filter and detector and revolves around the patient. The opening the patient passes through is the **gantry aperture**, diameter 50 to 85 cm.","Acquires information at different angles and projections. **Slip ring** technology eliminated the cables and allows continuous rotation of gantry components."],
         ["**X-ray tube**","Three main parts: **anode**, **cathode**, **filament**.","When the filament is heated, electrons are ejected from its surface and move toward the anode, producing the x-ray beam."],
         ["**Filter**","Made of **aluminium** or **Teflon**.","Provides equal photon distribution across the beam and reduces overall patient dose by removing ==softer radiation==."],
         ["**Collimator**","Narrows and widens the beam.","Important for reducing radiation dose and improving image quality by reducing ==scatter==; it determines the **section thickness** used in the procedure."],
@@ -8947,10 +8947,10 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"Value assigned per voxel", sub:"CT number, compared with water on a standard scale"},
         {t:"Voxel shown as a pixel", sub:"Each number becomes a shade of grey"}
       ], caption:"A voxel is the 3D block of tissue; a pixel is its 2D picture element on screen."},
-      {t:"prose", text:"How the image is produced: the CT slice is subdivided into a matrix of `1024 by 1024` elements, or **transverse voxels**. Each **voxel** (volume element) has been traversed by numerous x-ray photons, and the intensity of transmitted radiation is measured by the detectors. From this intensity the density or attenuation is calculated, specific values are assigned to each voxel, and the view is converted into corresponding images of **picture elements**, or **pixels**. Multidetector CT acquires more data for this process."},
-      {t:"note", label:"AI suggests", text:"The trans gives a `1024 by 1024` matrix. Many CT texts quote a standard `512 by 512` display matrix, with larger matrices on some systems. Keep the trans number; it was not checked against Brant and Helms."},
+      {t:"prose", text:"How the image is produced: the CT slice is subdivided into a matrix of 1024 by 1024 elements, or **transverse voxels**. Each **voxel** (volume element) has been traversed by numerous x-ray photons, and the intensity of transmitted radiation is measured by the detectors. From this intensity the density or attenuation is calculated, specific values are assigned to each voxel, and the view is converted into corresponding images of **picture elements**, or **pixels**. Multidetector CT acquires more data for this process."},
+      {t:"note", label:"AI suggests", text:"The trans gives a 1024 by 1024 matrix. Many CT texts quote a standard 512 by 512 display matrix, with larger matrices on some systems. Keep the trans number; it was not checked against Brant and Helms."},
       {t:"head", text:"CT number and the Hounsfield scale"},
-      {t:"prose", text:"A CT image is composed of thousands of tiny squares (**pixels**), each of which the computer assigns a **CT number** from `-1000` to `+1000`, measured in **Hounsfield units** (HU), named after Sir Godfrey Hounsfield. The CT number varies with the **density** of tissue: it is the measure of ==how much of the x-ray beam is absorbed==."},
+      {t:"prose", text:"A CT image is composed of thousands of tiny squares (**pixels**), each of which the computer assigns a **CT number** from -1000 to +1000, measured in **Hounsfield units** (HU), named after Sir Godfrey Hounsfield. The CT number varies with the **density** of tissue: it is the measure of ==how much of the x-ray beam is absorbed==."},
       {t:"table", title:"Hyperdense vs hypodense on CT", head:["Feature","Hyperdense","Hypodense"], rows:[
         ["Substance","Dense","Less dense"],
         ["X-ray absorption","Absorbs more x-ray","Absorbs few x-ray"],
@@ -8958,25 +8958,25 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ["Attenuation","Increased","Decreased"],
         ["Display","Whiter densities","Black densities"]
       ]},
-      {t:"prose", text:"Each pixel's CT number is the **average of the attenuation values** within that part, compared with the attenuation value of **water** on a standard scale. On this scale ==water has a value of zero==. The range is about `2,000` HU wide, or up to `4,000` on some scales. Each number represents a shade of grey, with `+1,000` as white and `-1,000` as black."},
+      {t:"prose", text:"Each pixel's CT number is the **average of the attenuation values** within that part, compared with the attenuation value of **water** on a standard scale. On this scale ==water has a value of zero==. The range is about 2,000 HU wide, or up to 4,000 on some scales. Each number represents a shade of grey, with +1,000 as white and -1,000 as black."},
       {t:"prose", text:"Tissues denser than water have **positive** values and tissues less dense have **negative** values. By convention, low-density tissues are assigned darker colours (**hypodense**) and high-density structures brighter colours (**hyperdense**)."},
-      {t:"prose", text:"In the Hounsfield scale, after Sir Godfrey Newbold Hounsfield, water is arbitrarily assigned `0` HU. All other CT values are computed by the formula `HU = 1000 × (μtissue − μH2O) / μH2O`, where μ is the linear attenuation coefficient. Plug in water and the result is 0; plug in air (μ near 0) and the result is about `-1000`."},
+      {t:"prose", text:"In the Hounsfield scale, after Sir Godfrey Newbold Hounsfield, water is arbitrarily assigned 0 HU. All other CT values are computed by the formula HU = 1000 × (μtissue − μH2O) / μH2O, where μ is the linear attenuation coefficient. Plug in water and the result is 0; plug in air (μ near 0) and the result is about -1000."},
       {t:"figrow", figs:[
         {slot:"m3-f4", label:"Figure No. 4", caption:"CT numbers along the Hounsfield line, air at -1000 to bone at +1000.", describes:"A horizontal Hounsfield line from -1000 to +1000 marked air, lung, fat, water, soft tissue and bone, with a small table: bone +400 to +1000, soft tissue +40 to +80, water 0, fat -60 to -100, lung -400 to -600, air -1000. The same drawing appears again as Figure No. 18 (book Fig. 1.4, the Hounsfield scale of CT numbers), so it is shown once here."},
         {slot:"m3-f16", label:"Figure No. 16", caption:"Simplified Hounsfield scale with grey bar: air, fat, water, soft tissue, iodinated contrast, cortical bone; simple fluid, acute blood and trabecular bone below.", describes:"Black slide titled Hounsfield Scale (HU) simplified. A grey gradient bar runs from black to white. Above: air (-1000), fat (-100), water (0), soft tissue (30 to 45), iodinated contrast (100 to 500), cortical bone (greater than 1000). Below: simple fluid (-10 to 20), acute blood (60 to 90), trabecular bone (300 to 800)."}
       ]},
       {t:"note", label:"Source note", text:"Figure No. 18 in the trans is the same Hounsfield scale drawing as Figure No. 4 (book Fig. 1.4); it is shown once, as Figure No. 4, so the topic is not displayed twice."},
-      {t:"note", label:"Skipped by doc", text:"The HU values for each pixel reflect the **electron density** of the imaged tissue at that location and are converted into a digital image by assigning a grey-scale intensity to each value: the higher the number, the brighter the pixel. Because fat is less dense than water, with an HU value in the `-30 to -70` range, fat always appears darker than water."},
+      {t:"note", label:"Skipped by doc", text:"The HU values for each pixel reflect the **electron density** of the imaged tissue at that location and are converted into a digital image by assigning a grey-scale intensity to each value: the higher the number, the brighter the pixel. Because fat is less dense than water, with an HU value in the -30 to -70 range, fat always appears darker than water."},
       {t:"table", title:"Table No. 1 · Hounsfield unit and tissue", head:["Hounsfield unit","Tissue"], widths:[32,68], align:["center","left"], pad:"snug", noFolders:true, rows:[
         ["`> 1000`","Bone, calcium, metal"],
-        ["`100 to 600`","Iodinated CT contrast"],
-        ["`30 to 500`","Punctate calcifications"],
-        ["`60 to 100`","Intracranial hemorrhage"],
-        ["`35`","Gray matter"],
-        ["`25`","White matter"],
-        ["`20 to 40`","Muscle, soft tissue"],
-        ["`0`","Water"],
-        ["`-30 to -70`","Fat"],
+        ["100 to 600","Iodinated CT contrast"],
+        ["30 to 500","Punctate calcifications"],
+        ["60 to 100","Intracranial hemorrhage"],
+        ["35","Gray matter"],
+        ["25","White matter"],
+        ["20 to 40","Muscle, soft tissue"],
+        ["0","Water"],
+        ["-30 to -70","Fat"],
         ["`< -1,000`","Air"]
       ], caption:"Approximate values for tissues on head CT. Gray matter sits above white matter, and hemorrhage above both."},
       {t:"prose", text:"The increased attenuation of a **parenchymal hematoma** over normal intravascular blood is attributed to the high density of the ==**globin** (not the heme) component of the retracted clot==. Unenhanced CT remains the **primary screening exam for intracranial hemorrhage**."},
@@ -8984,7 +8984,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {slot:"m3-f17", label:"Figure No. 17", caption:"Liver and spleen on CT: the liver (about 50 HU) is brighter than the spleen (about 40 HU).", describes:"Two axial abdominal CT images with regions of interest placed on liver and spleen showing their HU values."},
         {slot:"m3-f19", label:"Figure No. 19", caption:"CT number ranges in Hounsfield units beside an axial head CT.", describes:"Axial non-contrast head CT with a side table of CT number ranges for bone, white matter, muscle, gray matter, hemorrhage, CSF (water), fat and air."}
       ]},
-      {t:"prose", text:"The machine can read Hounsfield units directly on the CT console. For example, the **liver is around 50 HU** while the **spleen is about 40 HU**, which is why the liver appears brighter. A structure measuring around `6` HU has more **fluid** content than solid structures."},
+      {t:"prose", text:"The machine can read Hounsfield units directly on the CT console. For example, the **liver is around 50 HU** while the **spleen is about 40 HU**, which is why the liver appears brighter. A structure measuring around 6 HU has more **fluid** content than solid structures."},
       {t:"scale", label:"Diagram 3", title:"What we need to know (Figure No. 19 ranges)", stops:["Air: very black, below -300 HU (to -1,000)","Water and CSF: black, near 0 HU","Brain: gray, 35 to 50 HU","Blood: white, 60 to 80 HU","Bone and contrast: very white, +500 to +3,000 HU"], from:"Black (low HU)", to:"White (high HU)", caption:"Doc's summary: air very black, water always zero, blood 60 to 80, bone or contrast +500 up to +3,000."},
       {t:"head", text:"Why gray and white matter look different"},
       {t:"table", title:"Gray matter vs white matter on CT", head:["Feature","Gray matter","White matter"], rows:[
@@ -9024,7 +9024,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ["**Partial voluming**","Different tissue densities within a single voxel are averaged","A small black object within a larger white space looks like a shade of grey"]
       ]},
       {t:"head", text:"Windowing (window level and window width)"},
-      {t:"prose", text:"The computer recognizes a range of about `2000` CT numbers, but the human eye cannot accurately distinguish 2000 shades of grey. To allow interpretation, only a limited number of HU are displayed: a clinically useful grey scale is achieved by setting the **window level** (WL) and **window width** (WW) to a suitable range for the tissue being studied. Many tissues have similar densities, so windowing spreads all the grey shades across a preset window. This process is called **windowing**."},
+      {t:"prose", text:"The computer recognizes a range of about 2000 CT numbers, but the human eye cannot accurately distinguish 2000 shades of grey. To allow interpretation, only a limited number of HU are displayed: a clinically useful grey scale is achieved by setting the **window level** (WL) and **window width** (WW) to a suitable range for the tissue being studied. Many tissues have similar densities, so windowing spreads all the grey shades across a preset window. This process is called **windowing**."},
       {t:"table", title:"Window level vs window width", head:["Feature","Window level (WL)","Window width (WW)"], rows:[
         ["Also called","Window center","Width"],
         ["Definition (key)","The central HU (midpoint) of the numbers within the window","The range of HU displayed as shades of grey"],
@@ -9039,15 +9039,15 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ]},
       {t:"prose", text:"Chest example: a **WW of 350 and WL of +40** images the **mediastinum** (soft tissue, Fig. 1.5a), while an optimal **WW of 1500 and WL of -600** assesses the **lung fields** (mostly air, Fig. 1.5b). Adjusting the window on the exact same slice lets the radiologist view either one."},
       {t:"table", title:"Window examples from the trans", head:["Window","Width (W)","Level (L)"], align:["left","center","center"], widths:[46,27,27], pad:"tight", rows:[
-        ["Soft tissue abdomen","`350`","`50`"],
-        ["Mediastinum (chest)","`350`","`+40`"],
-        ["Lung","`1600` (`1500` in the chest example)","`-600`"],
-        ["Bone","`2000`","`500`"],
-        ["Brain","`70`","`30`"],
-        ["Stroke","`30` (`40` in the worked example)","`30` (`40` in the worked example)"],
-        ["Blood","`180`","`80`"]
+        ["Soft tissue abdomen","350","50"],
+        ["Mediastinum (chest)","350","+40"],
+        ["Lung","1600 (1500 in the chest example)","-600"],
+        ["Bone","2000","500"],
+        ["Brain","70","30"],
+        ["Stroke","30 (40 in the worked example)","30 (40 in the worked example)"],
+        ["Blood","180","80"]
       ], caption:"Wide windows for tissues with large HU differences (lung, bone); narrow windows for subtle differences (brain, stroke)."},
-      {t:"prose", text:"Worked example: a typical **stroke window** is ==WW 40 and WL 40==. A total range of 40 HU is displayed, centred on 40 HU, so the actual range displayed is `20 to 60` HU. Altering the window reduces the range of HU displayed, which maximizes the pickup rate of different pathologies. To find any window's range: WL minus half the WW, to WL plus half the WW."},
+      {t:"prose", text:"Worked example: a typical **stroke window** is ==WW 40 and WL 40==. A total range of 40 HU is displayed, centred on 40 HU, so the actual range displayed is 20 to 60 HU. Altering the window reduces the range of HU displayed, which maximizes the pickup rate of different pathologies. To find any window's range: WL minus half the WW, to WL plus half the WW."},
       {t:"note", label:"AI suggests", text:"The trans gives the stroke window two ways: \"W 30 / L 30\" in the window list and \"WW 40 and WL 40\" in the worked example. Both are narrow windows near gray matter density; the worked example (WW 40, WL 40, range 20 to 60 HU) is the one with the arithmetic shown. Not checked against Brant and Helms."},
       {t:"head", text:"Head CT windows", lvl:2},
       {t:"figrow", figs:[
@@ -9066,7 +9066,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ["Method","Step and shoot: tube rotates around a stationary patient, then the patient is moved to the next location","Continuous patient transport through the gantry while the tube rotates and acquires data","Spiral CT combined with multiple detector rows"],
         ["Power to tube","Via cord","Via slip ring","Via slip ring"],
         ["Scan time (key)","More (interscan delay)","Reduced (no interscan delay)","Further reduced; single breath hold"],
-        ["Other","Data acquisition phase and patient positioning phase","First introduced for clinical use in early 1990s","`64`, `128` or `256` channels at once; thinner collimation gives higher spatial resolution"]
+        ["Other","Data acquisition phase and patient positioning phase","First introduced for clinical use in early 1990s","64, 128 or 256 channels at once; thinner collimation gives higher spatial resolution"]
       ]},
       {t:"figrow", figs:[
         {slot:"m3-f11", label:"Figure No. 11", caption:"Conventional CT: separate slices, one at a time.", describes:"Patient lying on a table with vertical lines showing separate, individually acquired axial slices."},
@@ -9108,13 +9108,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         ["Biological effect","Not taken into account","Taken into account"]
       ]},
       {t:"table", title:"Typical doses of common radiological examinations", head:["Diagnostic procedure","Typical effective dose (mSv)","Equivalent no. of CXR","Approx. equivalent period of background radiation"], widths:[28,22,20,30], minW:540, align:["left","center","center","center"], pad:"tight", noFolders:true, fromFig:"Figure No. 30", rows:[
-        ["CXR","`0.02`","`1`","`3 days`"],
-        ["CT head","`2.0`","`100`","`10 months`"],
-        ["CT chest","`8`","`400`","`3.6 years`"],
-        ["CT abdomen/pelvis","`10`","`500`","`4.5 years`"]
+        ["CXR","0.02","1","3 days"],
+        ["CT head","2.0","100","10 months"],
+        ["CT chest","8","400","3.6 years"],
+        ["CT abdomen/pelvis","10","500","4.5 years"]
       ], foot:["UK average background radiation = 2.2 mSv per year; regional averages range from 1.5 to 7.5 mSv per year.","mSv, millisievert; CXR, chest x-ray."]},
       {t:"note", label:"Source note", text:"Figure No. 30 is a picture of a table (Table 1.1, Radiation doses, from Royal College of Radiologists 2003, Making the best use of a department of clinical radiology, 5th edn). It is typed out above in our usual design because it is not a verified Brant and Helms table; the picture is not kept."},
-      {t:"prose", text:"Although CT accounts for only `4%` of x-ray examinations, it contributes ==more than 20% of the radiation dose to the population by medical x-rays==. One CT chest equals about 400 chest x-rays."},
+      {t:"prose", text:"Although CT accounts for only 4% of x-ray examinations, it contributes ==more than 20% of the radiation dose to the population by medical x-rays==. One CT chest equals about 400 chest x-rays."},
       {t:"head", text:"Ionizing radiation and mechanisms of damage"},
       {t:"figure", slot:"m3-f5", label:"Figure No. 5", caption:"Ionizing radiation ejects an electron from its orbit, leaving a charged (ionized) atom.", describes:"Drawing of an atom with orbiting electrons; incoming radiation knocks one electron out of its orbit, leaving a vacancy."},
       {t:"prose", text:"**Ionizing radiation** has enough energy to detach electrons from atoms and molecules: during an interaction it can remove **tightly bound electrons** from the orbit of an atom, causing the atom to become **charged or ionized**."},
@@ -9125,7 +9125,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
         {t:"DNA, RNA, protein damaged", sub:"Radicals or direct hits on the molecules"},
         {t:"Tissue damage", sub:"Normal function affected, e.g. chromosome break and aberration", tone:"danger"}
       ], caption:"Direct action hits the molecule itself; indirect action works through free radicals made from water."},
-      {t:"prose", text:"Radiation causes biological damage to cells through **indirect or direct action**. **Free radicals** are unpaired electrons that are chemically reactive. Because the human body consists of about `70%` water, ==most radiation damage is caused through water, especially by OH radicals==, which then interact with DNA, RNA or protein molecules."},
+      {t:"prose", text:"Radiation causes biological damage to cells through **indirect or direct action**. **Free radicals** are unpaired electrons that are chemically reactive. Because the human body consists of about 70% water, ==most radiation damage is caused through water, especially by OH radicals==, which then interact with DNA, RNA or protein molecules."},
       {t:"ai", title:"Foundation", items:[{p:"From the trans: none of this paragraph; AI refresher of a 1st year concept."},{p:"A free radical is an atom or molecule with an unpaired electron in its outer shell, which makes it grab electrons from nearby molecules. Radiolysis of water (H2O split by radiation) yields the hydroxyl radical (OH), the most damaging one. When it takes electrons from DNA, strands break; mis-repaired breaks become chromosome aberrations (1st year biochemistry and cell biology)."}]},
       {t:"head", text:"Deterministic vs stochastic effects"},
       {t:"prose", text:"Biological effects of radiation are of two types: **stochastic effects**, further classified into **somatic** and **genetic** effects, and **deterministic effects**."},
@@ -9173,7 +9173,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ]},
       {t:"note", label:"Source note", text:"The trans writes \"iohexo\"; the agent is **iohexol**."},
       {t:"table", title:"Oral, intravenous and air contrast", head:["Contrast","Agent","How and why"], widths:[16,26,58], pad:"snug", rows:[
-        ["**Oral**","Dilute barium or iodine-based preparation","Bowel is routinely opacified in almost all abdomen and pelvis CT because its attenuation is similar to surrounding structures and pathology may be obscured. Drunk `24 hours` before (distal GI tract) and `1 hour` before (proximal GI tract)."],
+        ["**Oral**","Dilute barium or iodine-based preparation","Bowel is routinely opacified in almost all abdomen and pelvis CT because its attenuation is similar to surrounding structures and pathology may be obscured. Drunk 24 hours before (distal GI tract) and 1 hour before (proximal GI tract)."],
         ["**Intravenous**","Usually iodine-based","Opacifies the vascular tree in different phases depending on rate and volume of injection and timing of acquisition; excreted by the kidneys into the ureters and bladder."],
         ["**Air**","Air","A **negative contrast** agent, e.g. imaging of the large bowel in CT colonography."]
       ]},
@@ -9194,7 +9194,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       {t:"table", title:"Special CT techniques", head:["Technique","How it works","What it shows"], widths:[22,40,38], pad:"snug", rows:[
         ["**CT angiography**","High resolution helical acquisition with IV iodinated contrast; images in arterial, venous and/or equilibrium phases","Both intraluminal and extraluminal structure; detects **intimal calcification** and **mural thrombosis**"],
         ["**Cardiac CT**","Data acquisition synchronised with the cardiac cycle","**Coronary CT angiography**: coronary arteries and occlusions. **Coronary CT calcium scan**: calcium deposits in coronary arteries (increased risk of MI)"],
-        ["**Virtual colonoscopy / CT colonography**","Introduced in `1994`; non-invasive, thin section helical CT data generate an image of the colon","Colonic polyps, the internal density of a detected lesion, and extra colonic abdominal pathology"]
+        ["**Virtual colonoscopy / CT colonography**","Introduced in 1994; non-invasive, thin section helical CT data generate an image of the colon","Colonic polyps, the internal density of a detected lesion, and extra colonic abdominal pathology"]
       ]},
       {t:"figrow", figs:[
         {slot:"m3-f31", label:"Figure No. 31", caption:"CT angiography of the head and neck vessels.", describes:"3D and sagittal reconstructions showing contrast-filled carotid and vertebral arteries."},
@@ -9596,12 +9596,12 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "The body has many atoms that can act as good MR nuclei (`1H`, `13C`, `19F`, `23Na`). The hydrogen nucleus is one of them: it is not only positively charged but also has magnetic spin, and MRI uses this magnetic spin property of hydrogen protons to elicit images."
+     "text": "The body has many atoms that can act as good MR nuclei (1H, 13C, 19F, 23Na). The hydrogen nucleus is one of them: it is not only positively charged but also has magnetic spin, and MRI uses this magnetic spin property of hydrogen protons to elicit images."
     },
     {
      "t": "note",
      "label": "Corrected · Book",
-     "text": "The trans writes `13Cl` in the MRI Principle list; the nucleus meant is carbon-13 (`13C`), as the trans itself lists later (Why the fuss about hydrogen). Chlorine is not one of the MR nuclei named. {BK}"
+     "text": "The trans writes 13Cl in the MRI Principle list; the nucleus meant is carbon-13 (13C), as the trans itself lists later (Why the fuss about hydrogen). Chlorine is not one of the MR nuclei named. {BK}"
     },
     {
      "t": "head",
@@ -9623,7 +9623,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "The adult human body is about **53% water**, and water is about 11% hydrogen by mass but about **67% hydrogen by atomic percent**. So most of the **mass** of the body is oxygen, but most of the **atoms** are hydrogen. The average 70 kg adult contains about `3 x 10^27` atoms, of which ==67% are hydrogen atoms==. We are magnets because of these large amounts of hydrogen."
+     "text": "The adult human body is about **53% water**, and water is about 11% hydrogen by mass but about **67% hydrogen by atomic percent**. So most of the **mass** of the body is oxygen, but most of the **atoms** are hydrogen. The average 70 kg adult contains about 3 x 10^27 atoms, of which ==67% are hydrogen atoms==. We are magnets because of these large amounts of hydrogen."
     },
     {
      "t": "head",
@@ -9631,7 +9631,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     },
     {
      "t": "prose",
-     "text": "A nucleus needs two properties to be imaged: **spin** and **charge**. Nuclei are made of protons and neutrons; both have spin ½, and protons carry charge. Pairs of spins tend to cancel, so only atoms with an **odd** number of protons or neutrons have spin. Good MR nuclei are `1H`, `13C`, `19F`, `23Na`, `31P`."
+     "text": "A nucleus needs two properties to be imaged: **spin** and **charge**. Nuclei are made of protons and neutrons; both have spin ½, and protons carry charge. Pairs of spins tend to cancel, so only atoms with an **odd** number of protons or neutrons have spin. Good MR nuclei are 1H, 13C, 19F, 23Na, 31P."
     },
     {
      "t": "prose",
@@ -10047,8 +10047,8 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       ],
       [
        "Definition",
-       "Time to recover `63%` of the longitudinal magnetization (recover to 63%)",
-       "Time for `63%` of the protons to become dephased, owing to interactions among nearby protons (63% of protons dephased; transverse signal decays to 37%)"
+       "Time to recover 63% of the longitudinal magnetization (recover to 63%)",
+       "Time for 63% of the protons to become dephased, owing to interactions among nearby protons (63% of protons dephased; transverse signal decays to 37%)"
       ]
      ]
     },
@@ -11238,7 +11238,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       [
        "Strength",
        "Excellent depiction of **bone marrow edema**, which may be the only sign of an **occult fracture**; not affected by field inhomogeneities, so more efficient fat nulling than conventional fat saturation",
-       "Heavily T2 weighted with CSF suppression; improves conspicuity of lesions next to CSF spaces; one of the cornerstones of brain MRI protocols since `1992`"
+       "Heavily T2 weighted with CSF suppression; improves conspicuity of lesions next to CSF spaces; one of the cornerstones of brain MRI protocols since 1992"
       ],
       [
        "Main region",
@@ -11275,7 +11275,7 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     {
      "t": "list",
      "items": [
-      "First described in `1992`; one of the cornerstones of brain MR protocols.",
+      "First described in 1992; one of the cornerstones of brain MR protocols.",
       "An IR sequence with a long TR and TE and a **TI tailored to null CSF**.",
       "Negative signals are recorded as positive signals of the same strength, so the nulled tissue stays dark and all other tissues have higher signal intensities.",
       "Most pathologic processes show increased SI on T2WI, but lesions close to the **brain parenchyma and CSF interface** may be poorly seen on conventional SE or FSE T2WI.",
@@ -15089,7 +15089,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -15101,7 +15101,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -15170,7 +15170,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -15182,7 +15182,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -15207,7 +15207,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -15216,7 +15216,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -15256,7 +15256,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -15289,7 +15289,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -15373,7 +15373,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -15401,7 +15401,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -15457,7 +15457,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -15519,11 +15519,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -15558,7 +15558,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -15617,7 +15617,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -15629,10 +15629,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -15862,7 +15862,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -15885,7 +15885,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -15903,14 +15903,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -16017,7 +16017,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -17975,7 +17975,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){

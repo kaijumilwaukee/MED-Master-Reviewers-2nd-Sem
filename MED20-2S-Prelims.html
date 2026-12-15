@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -3994,14 +3994,14 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"Intercostal retractions","sub":"skin drawn in between ribs"}],"rule":"Once accessory muscles are retracting, it is a sign of dyspnea"},
 {"t":"note","label":"Doc said","text":"During history taking, check the patient for signs of dyspnea, for example checking the neck for **supraclavicular retractions**. {OT}"},
 {"t":"head","text":"Epidemiology: prevalence and healthcare burden"},
-{"t":"table","title":"Burden of dyspnea","head":["Setting","Figure","Meaning"],"rows":[["In-patients","Up to `50%`","Experience dyspnea during hospitalization"],
-["Ambulatory patients","Up to `25%`","Report dyspnea in out-patient settings"],
-["Community","`9-13%`, rising to `37%`","General population rate, rises up to `37%` in adults aged `≥70` years"],
-["Emergency room","`3-4 million` annual visits","Frequent primary driver of emergency department presentations"]],"caption":"Dyspnea is a very common clinical symptom in every setting."},
+{"t":"table","title":"Burden of dyspnea","head":["Setting","Figure","Meaning"],"rows":[["In-patients","Up to 50%","Experience dyspnea during hospitalization"],
+["Ambulatory patients","Up to 25%","Report dyspnea in out-patient settings"],
+["Community","9-13%, rising to 37%","General population rate, rises up to 37% in adults aged ≥70 years"],
+["Emergency room","3-4 million annual visits","Frequent primary driver of emergency department presentations"]],"caption":"Dyspnea is a very common clinical symptom in every setting."},
 {"t":"head","text":"Prognostic significance and etiology"},
 {"t":"list","items":["**Stronger COPD predictor:** the degree of dyspnea may better predict COPD outcomes ==than FEV1==.","**GOLD guidelines:** formal dyspnea measures are integrated into GOLD COPD severity assessments.","**Cardiopulmonary impact:** dyspnea predicts clinical outcomes across other chronic heart and lung diseases."]},
 {"t":"note","label":"Doc said","text":"A patient with COPD who comes to the ER several times has worsening dyspnea; this is a better predictor than ordering a pulmonary function test to check the FEV1."},
-{"t":"prose","text":"**FEV1** (forced expiratory volume in 1 second) is the amount of air you are able to expire in `1 sec`. For example, when you inhale `500` and exhale `450`, the machine measures how much of the `450` was expired in the first second. It is used to measure and determine patients with **asthma** and **COPD**."},
+{"t":"prose","text":"**FEV1** (forced expiratory volume in 1 second) is the amount of air you are able to expire in 1 sec. For example, when you inhale 500 and exhale 450, the machine measures how much of the 450 was expired in the first second. It is used to measure and determine patients with **asthma** and **COPD**."},
 {"t":"list","items":["**Diverse underlying causes:** dyspnea arises from pulmonary, cardiac, and neurologic conditions, so careful symptom evaluation alongside diagnostic testing is essential.","**COVID-19 and post-COVID:** increased clinical focus because of higher incidence during the SARS-CoV-2 pandemic. Dyspnea is a manifestation of COVID-19, and even patients with post-COVID syndrome still had difficulty of breathing and fatigability."]},
 {"t":"case","label":"Question","prompt":"True or false: Dyspnea is caused by lung problems only.","answer":"FALSE","rationale":"Dyspnea arises from pulmonary, cardiac, and neurologic conditions."}]},
 {"id":"m1-s2","title":"II. Mechanisms and Assessment of Dyspnea","blocks":[{"t":"head","text":"Mechanisms underlying dyspnea"},
@@ -4031,14 +4031,14 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"Affective distress","sub":"how distressing or unpleasant it feels"},
 {"t":"Symptom impact or burden","sub":"how it affects daily function and quality of life"}]},
 {"t":"prose","text":"A number of emerging tools have been developed for formal dyspnea assessment. The **GOLD criteria** advocate a dyspnea assessment tool such as the **Modified Medical Research Council (mMRC) Dyspnea Scale** (Harrison Table 39-1) to assess symptom and impact burden in COPD."},
-{"t":"table","title":"Table No. 1 · Modified Medical Research Council Dyspnea Scale (mMRC)","head":["Grade","Description"],"rows":[["`0`","Not troubled by breathlessness, except with strenuous exercise"],
-["`1`","Shortness of breath walking on level ground or with walking up a slight hill"],
-["`2`","Walks slower than people of similar age on level ground due to breathlessness, or has to stop to rest when walking at own pace on level ground"],
-["`3`","Stops to rest after walking `100m` or after walking a few minutes on level ground"],
-["`4`","Too breathless to leave the house, or breathless with activities of daily living (eg dressing or undressing)"]],"caption":"High yield: the grade climbs as the activity that triggers breathlessness becomes smaller. {HL}"},
-{"t":"note","label":"Doc said","text":"Grade 1: before the patient could walk `1km`, now gets tired at only `500m`. Grade 4: the patient no longer enjoys going to the mall or the park and just wants to stay at home."}]},
+{"t":"table","title":"Table No. 1 · Modified Medical Research Council Dyspnea Scale (mMRC)","head":["Grade","Description"],"rows":[["0","Not troubled by breathlessness, except with strenuous exercise"],
+["1","Shortness of breath walking on level ground or with walking up a slight hill"],
+["2","Walks slower than people of similar age on level ground due to breathlessness, or has to stop to rest when walking at own pace on level ground"],
+["3","Stops to rest after walking 100m or after walking a few minutes on level ground"],
+["4","Too breathless to leave the house, or breathless with activities of daily living (eg dressing or undressing)"]],"caption":"High yield: the grade climbs as the activity that triggers breathlessness becomes smaller. {HL}"},
+{"t":"note","label":"Doc said","text":"Grade 1: before the patient could walk 1km, now gets tired at only 500m. Grade 4: the patient no longer enjoys going to the mall or the park and just wants to stay at home."}]},
 {"id":"m1-s3","title":"III. Differential Diagnosis of Dyspnea","blocks":[{"t":"head","text":"Chronic dyspnea"},
-{"t":"list","items":["**Chronic dyspnea:** symptoms lasting longer than `1 month`, arising from different underlying conditions.","`85%` are attributable to **pulmonary** or **cardiac** conditions.","`⅓` of patients may have **multifactorial** reasons, with an increasing number suffering dyspnea as part of post-COVID symptoms (Chap. 205)."]},
+{"t":"list","items":["**Chronic dyspnea:** symptoms lasting longer than 1 month, arising from different underlying conditions.","85% are attributable to **pulmonary** or **cardiac** conditions.","⅓ of patients may have **multifactorial** reasons, with an increasing number suffering dyspnea as part of post-COVID symptoms (Chap. 205)."]},
 {"t":"table","title":"Causes of dyspnea by system","head":["System","Category","Example"],"rows":[["## Respiratory system"],
 ["Respiratory","Airways diseases","**Asthma** (reversible) and **COPD** (irreversible)"],
 ["Respiratory","Parenchymal diseases","Interstitial lung diseases"],
@@ -4062,13 +4062,13 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 ["Other","Anemia, deconditioning, psychological, metabolic disturbances, GERD and aspiration. Exertional breathlessness, poor fitness, anxiety","Variable. Metaboreceptors (anemia, poor fitness), chemoreceptors, sensitivity to hypercapnia","Hematocrit for anemia; metabolic panel, thyroid hormone testing; upper GI endoscopy or esophageal pH probe for GERD"]],"fromFig":"Table No. 2","caption":"WOB, work of breathing; OVD, obstructive ventilatory defect; RVD, restrictive ventilatory defect; LHC, left heart catheterization."},
 {"t":"figure","slot":"m1-t2","label":"Table No. 2 (source image)","caption":"Harrison Table 37-2, the original differential diagnosis grid.","describes":"Seven-column grid: system, type of process, example disease, presenting symptoms, physical findings, mechanisms, initial diagnostic studies, with footnotes on ILD differentials and CT angiography for thromboembolic disease."},
 {"t":"head","text":"How to determine hypoxemia {OT}"},
-{"t":"list","items":["**Pulse oximeter** and **Arterial Blood Gas (ABG)** test.","Normal **PaO2** is `80-100`; anything lower is ==hypoxemia==. Also look at the O2 saturation level.","If PaO2 is low but O2 saturation is `≥ 90`, it is still acceptable.","In **chronic lung conditions**, do not aim for `100%` oxygenation: an O2 sat of `90%` and PO2 of at least `60 mmHg` is acceptable."]}]},
+{"t":"list","items":["**Pulse oximeter** and **Arterial Blood Gas (ABG)** test.","Normal **PaO2** is 80-100; anything lower is ==hypoxemia==. Also look at the O2 saturation level.","If PaO2 is low but O2 saturation is ≥ 90, it is still acceptable.","In **chronic lung conditions**, do not aim for 100% oxygenation: an O2 sat of 90% and PO2 of at least 60 mmHg is acceptable."]}]},
 {"id":"m1-s4","title":"IV. Clinical Assessment: History and Physical Examination","blocks":[{"t":"head","text":"Starting the approach"},
-{"t":"prose","text":"You may initially give **supplemental oxygen** to patients presenting with dyspnea, but it must be carefully regulated, especially in **chronic lung conditions**: excessive oxygen can ==reduce the respiratory drive==, leading to **hypoventilation** (slower or inadequate breathing) and potentially worsening respiratory failure. Usually you start with `1L`, unless the patient is hypoxemic and cyanotic, in which case you can increase."},
+{"t":"prose","text":"You may initially give **supplemental oxygen** to patients presenting with dyspnea, but it must be carefully regulated, especially in **chronic lung conditions**: excessive oxygen can ==reduce the respiratory drive==, leading to **hypoventilation** (slower or inadequate breathing) and potentially worsening respiratory failure. Usually you start with 1L, unless the patient is hypoxemic and cyanotic, in which case you can increase."},
 {"t":"columns","head":["Known prior condition","No prior known cause"],"cols":[["Prior pulmonary, cardiac or neuromuscular condition (myasthenia gravis, DM, coronary artery disease, COPD, Guillain-Barré syndrome) with worsening dyspnea","Evaluate whether the known condition has **progressed** or a new process has developed"],
 ["No asthma, MI, or COPD","Determine the underlying etiology","Management may vary dramatically based on the predisposing condition"]],"caption":"Initial history and PE remain fundamental; initial testing follows from them and may prompt subspecialty referral (pulmonary, cardiology, neurology)."},
 {"t":"head","text":"History"},
-{"t":"list","items":["Descriptors may point toward an etiology. `80-85%` of diagnosis depends on the history.","Ask patients, in their own words, what the discomfort feels like, and whether it happens particularly at night, on standing, lying, or sitting.","Ask the effect of position, infections, and environmental stimuli (use **OLDCART**), to tell whether the condition has progressed or a new process has developed.","Elicit risk factors for drug-induced or occupational lung disease and for coronary artery disease (hypertension, diabetes, smoking, family history, age, gender)."]},
+{"t":"list","items":["Descriptors may point toward an etiology. 80-85% of diagnosis depends on the history.","Ask patients, in their own words, what the discomfort feels like, and whether it happens particularly at night, on standing, lying, or sitting.","Ask the effect of position, infections, and environmental stimuli (use **OLDCART**), to tell whether the condition has progressed or a new process has developed.","Elicit risk factors for drug-induced or occupational lung disease and for coronary artery disease (hypertension, diabetes, smoking, family history, age, gender)."]},
 {"t":"table","title":"Clinical indicators in the history","head":["Descriptor","Points to"],"rows":[["**Chest tightness**","Bronchoconstriction; common in asthma or COPD"],
 ["Inability to take a deep breath","Dynamic hyperinflation from COPD"],
 ["**Orthopnea**: dyspnea lying flat, needs pillows, relieved by sitting or standing","CHF; mechanical impairment of the diaphragm in obesity; asthma triggered by esophageal reflux (GERD)"],
@@ -4078,7 +4078,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 ["**Platypnea**: dyspnea upright, relieved supine","Left atrial myxoma or hepatopulmonary syndrome"]],"caption":"Platypnea is the reverse of orthopnea: worse upright, better supine."},
 {"t":"note","label":"Why intermittent in PE","text":"Pulmonary embolism can be acute and episodic because when the clot is physiologically dissolved, the patient is relieved even without medication."},
 {"t":"head","text":"Physical examination"},
-{"t":"list","items":["`10-15%` of diagnosis depends on the PE.","**Inability to speak in full sentences:** a problem with the controller or ventilatory pump.","**Increased work of breathing** (supraclavicular retractions, accessory muscle use, **tripod position**): ventilatory pump problem, increased airway resistance, or stiff lungs and chest wall."]},
+{"t":"list","items":["10-15% of diagnosis depends on the PE.","**Inability to speak in full sentences:** a problem with the controller or ventilatory pump.","**Increased work of breathing** (supraclavicular retractions, accessory muscle use, **tripod position**): ventilatory pump problem, increased airway resistance, or stiff lungs and chest wall."]},
 {"t":"checks","title":"Conditions with pulsus paradoxus","items":[{"t":"COPD, asthma"},
 {"t":"Cardiac tamponade"},
 {"t":"Constrictive pericarditis"},
@@ -4141,11 +4141,11 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"head","text":"Distinguishing cardiovascular from respiratory dyspnea: CPET"},
 {"t":"table","head":["Feature","Cardiac","Pulmonary"],"rows":[["Heart rate at peak","`>85%` of predicted maximum","Not the limit"],
 ["Ventilation at peak","Not the limit","Achieves predicted maximal ventilation"],
-["Gas exchange","Early anaerobic threshold","Increased dead space or hypoxemia (sat below `90%`)"],
+["Gas exchange","Early anaerobic threshold","Increased dead space or hypoxemia (sat below 90%)"],
 ["Other (key)","BP excessive or drops, O2 pulse falls, ischemic ECG changes","Develops bronchospasm (wheezing, hypoxemia)"]],"caption":"CPET determines which system limits exercise. O2 pulse is O2 consumption/heart rate, an indicator of stroke volume."}]},
 {"id":"m1-s7","title":"VII. Treatment of Dyspnea","blocks":[{"t":"list","ord":true,"items":["First goal: correct the underlying problem responsible for the symptom. Administration of **oxygen** is the first thing to do.","In asthma or COPD, besides oxygen, reverse the bronchospasm with **Salbutamol** (short-acting beta-agonist) by nebulization for a faster effect.","**Supplemental O2.**","**COPD:** ==pulmonary rehabilitation== improves dyspnea, exercise capacity, and rates of hospitalization."]}]},
 {"id":"m1-s8","title":"VIII. Edema: Body Water, Starling Forces and Causes","blocks":[{"t":"prose","text":"**Edema** is excess interstitial fluid. It can occur in the lungs or in other parts of the body."},
-{"t":"figtext","fig":{"slot":"m1-f5","label":"Figure No. 5","caption":"Total body water distribution.","describes":"TBW split into intracellular two thirds and extracellular one third; the ECF split into plasma one quarter and interstitial fluid three quarters."},"head":"Total body water","paras":["**TBW = ECF + ICF.** About `2/3` is intracellular and `1/3` extracellular.","The ECF splits into `1/4` **plasma** and `3/4` **interstitial fluid** (`75%`)."]},
+{"t":"figtext","fig":{"slot":"m1-f5","label":"Figure No. 5","caption":"Total body water distribution.","describes":"TBW split into intracellular two thirds and extracellular one third; the ECF split into plasma one quarter and interstitial fluid three quarters."},"head":"Total body water","paras":["**TBW = ECF + ICF.** About 2/3 is intracellular and 1/3 extracellular.","The ECF splits into 1/4 **plasma** and 3/4 **interstitial fluid** (75%)."]},
 {"t":"head","text":"Capillary exchange and Starling forces"},
 {"t":"list","items":["**Arterial end:** high hydrostatic pressure, so fluid goes OUT.","**Venular end:** high oncotic pressure, so fluid comes IN.","Interstitial fluid returns largely through the ~~lymphatic system~~. Normally balanced, so intravascular and interstitial volumes stay constant: whatever goes out also comes back in.","Movement is greatest at the arterial end and falls toward the venular end."]},
 {"t":"figure","slot":"m1-f7","label":"Figure No. 7","caption":"Starling equation.","describes":"Net filtration equals the capillary hydrostatic pressure minus interstitial hydrostatic pressure, minus the plasma oncotic pressure minus interstitial oncotic pressure, scaled by permeability."},
@@ -4168,7 +4168,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"table","head":["Feature","A: ↓ cardiac output","B: ↓ systemic vascular resistance"],"rows":[["Conditions (key)","Decreased ECF volume, low-output heart failure, pericardial tamponade, constrictive pericarditis, decreased oncotic pressure and/or increased capillary permeability","High-output cardiac failure, sepsis, cirrhosis, arteriovenous fistula, pregnancy, arterial vasodilators"],
 ["Result","↓ effective arterial volume","↓ effective arterial volume"]],"fromFig":"Figure No. 6"},
 {"t":"head","text":"Renal factors and RAAS"},
-{"t":"prose","text":"Reduced EAV → diminished renal blood flow → ~~juxtaglomerular cells~~ increase **renin** release. Doc compared this to acute kidney injury: decreased blood pressure means decreased blood supply to the kidney. Renin is a `40,000 Da` enzyme that acts on **angiotensinogen** (an α2-globulin made in the liver) to form **angiotensin I** (decapeptide), converted to **angiotensin II** (octapeptide)."},
+{"t":"prose","text":"Reduced EAV → diminished renal blood flow → ~~juxtaglomerular cells~~ increase **renin** release. Doc compared this to acute kidney injury: decreased blood pressure means decreased blood supply to the kidney. Renin is a 40,000 Da enzyme that acts on **angiotensinogen** (an α2-globulin made in the liver) to form **angiotensin I** (decapeptide), converted to **angiotensin II** (octapeptide)."},
 {"t":"prose","text":"**Angiotensin II** is a generalized vasoconstrictor. It acts on the ~~efferent arteriole~~, lowering hydrostatic pressure in the ~~peritubular capillaries~~ and raising the filtration fraction, so salt and water reabsorption increases."},
 {"t":"flow","title":"RAAS cascade to edema","nodes":[{"t":"↓ Effective arterial volume"},
 {"t":"↓ Renal blood flow"},
@@ -4180,7 +4180,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"head","text":"Other neurohormonal mediators"},
 {"t":"table","title":"Neurohormones in edema","head":["Mediator","Source and trigger","Action","Result"],"rows":[["**Arginine vasopressin (AVP)**","Posterior pituitary, ↑ intracellular osmolarity; in HF a nonosmotic stimulus (↓ EAV, ↓ left atrial compliance)","V2 receptors: ↑ free water reabsorption in distal tubules and collecting ducts","↑ total body water; fails to fall when osmolality falls → edema and ==hyponatremia=="],
 ["**Endothelin-1**","Endothelial cells; ↑ in plasma in severe HF","Potent peptide vasoconstrictor","Renal vasoconstriction → ↓ renal flow → Na retention → edema"],
-["**ANP**","Atrial distention; `3,000 Da`, stored in atrial myocytes","Binds natriuretic receptor-A, promotes Na and water excretion","Counter-regulatory, opposes RAAS"],
+["**ANP**","Atrial distention; 3,000 Da, stored in atrial myocytes","Binds natriuretic receptor-A, promotes Na and water excretion","Counter-regulatory, opposes RAAS"],
 ["**BNP**","↑ ventricular diastolic pressure; from ventricular myocytes (preprohormone BNP)","Binds natriuretic receptor-A","Elevated, but not enough to prevent edema"]]}]},
 {"id":"m1-s10","title":"X. Clinical Causes of Generalized Edema","blocks":[{"t":"head","text":"Recognizing edema"},
 {"t":"list","items":["**Weight gain of several kg** usually precedes overt generalized edema; patients complain of tight shoes from fluid retention.","**Anasarca:** gross, generalized edema. **Ascites:** fluid in the peritoneal cavity. **Hydrothorax:** fluid in the pleural cavity.","**Pitting edema:** an indentation that persists after pressure. Subtle signs: the stethoscope bell leaves a rim, a ring fits tighter, shoes are tight in the evening, facial and periorbital puffiness on awakening."]},
@@ -4247,24 +4247,24 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"head","text":"Cardiogenic vs noncardiogenic: how to tell"},
 {"t":"list","items":["Often difficult to distinguish.","**Echocardiography:** systolic and diastolic dysfunction (chamber enlargement, especially LV), valvular lesions.","**ECG:** ST elevation and evolving Q waves → acute MI.","**BNP** substantially elevated → supports heart failure.","**PAC** measures **PCWP**: ==high pressure = cardiogenic==, normal pressure = noncardiogenic."]},
 {"t":"head","text":"Support oxygenation"},
-{"t":"list","items":["Goal O2 sat `>92%`; `>98` may be detrimental. Oxygen therapy is essential.","**High-flow nasal cannula** is preferred over **BiPAP** for non-CS hypoxemic failure.","Correct infection, acidemia, anemia, acute kidney dysfunction."]},
+{"t":"list","items":["Goal O2 sat `>92%; >98` may be detrimental. Oxygen therapy is essential.","**High-flow nasal cannula** is preferred over **BiPAP** for non-CS hypoxemic failure.","Correct infection, acidemia, anemia, acute kidney dysfunction."]},
 {"t":"case","label":"Question","prompt":"You think the pulmonary edema is caused by, or has, an ongoing infection and you will give antibiotics. Before giving them, what should you ask the patient?","answer":"Ask whether the patient has taken antibiotics in the past (very important), because you cannot give the same antibiotic again, and when the antibiotic was last taken."},
 {"t":"head","text":"Positive-pressure ventilation and renal replacement"},
-{"t":"list","items":["If O2 is inadequate: **noninvasive ventilation (NIV)** by face or nasal mask, or intubation. NIV rests the muscles and improves oxygenation.","**Mechanical ventilation + PEEP:** decreases preload and afterload, redistributes lung water from intra-alveolar to extra-alveolar, increases lung volume and avoids atelectasis.","**Renal replacement therapy (RRT):** refractory volume overload, acidosis pH `<7.15-7.25`, hypoxemia, hyperkalemia. Normal pH `7.35-7.45`. If hypotensive, **CRRT** is better tolerated than hemodialysis."]},
+{"t":"list","items":["If O2 is inadequate: **noninvasive ventilation (NIV)** by face or nasal mask, or intubation. NIV rests the muscles and improves oxygenation.","**Mechanical ventilation + PEEP:** decreases preload and afterload, redistributes lung water from intra-alveolar to extra-alveolar, increases lung volume and avoids atelectasis.","**Renal replacement therapy (RRT):** refractory volume overload, acidosis pH `<7.15-7.25, hypoxemia, hyperkalemia. Normal pH 7.35-7.45`. If hypotensive, **CRRT** is better tolerated than hemodialysis."]},
 {"t":"case","label":"Question","prompt":"When is NIV contraindicated, and what is the next step?","answer":"In facial lesions and when the patient cannot tolerate the mask (suffocation). Next step: intubation."},
 {"t":"head","text":"Reduction of preload and other drugs"},
-{"t":"table","title":"Drugs in acute pulmonary edema","head":["Drug","Dose and role","Key point"],"rows":[["**Loop diuretics** (furosemide, bumetanide, torsemide)","Initial `≤0.5 mg/kg`; `1 mg/kg` if renal insufficiency, chronic diuretic use, hypervolemia; combinations or infusion help","Effective even in hypoalbuminemia and hyponatremia. **Furosemide** is a venodilator that reduces preload before diuresis: ==drug of choice=="],
-["**Nitroglycerin** (and isosorbide dinitrate)","**Sublingual nitroglycerin** `0.4 mg ×3 every 5 min`, first line for acute cardiogenic edema; if persistent IV `5-10 mcg/min`","Venodilator and coronary vasodilator, rapid onset; side effect: **headache**"],
-["**Nitroprusside**","`0.1-5 mcg/kg/min`","Potent venous and arterial vasodilator; IV only, needs an arterial line"],
-["**Morphine**","`2-4 mg` IV bolus","Transient venodilator, reduces preload, relieves dyspnea and anxiety, but registry trials showed ==increased mortality=="],
+{"t":"table","title":"Drugs in acute pulmonary edema","head":["Drug","Dose and role","Key point"],"rows":[["**Loop diuretics** (furosemide, bumetanide, torsemide)","Initial ≤0.5 mg/kg; 1 mg/kg if renal insufficiency, chronic diuretic use, hypervolemia; combinations or infusion help","Effective even in hypoalbuminemia and hyponatremia. **Furosemide** is a venodilator that reduces preload before diuresis: ==drug of choice=="],
+["**Nitroglycerin** (and isosorbide dinitrate)","**Sublingual nitroglycerin** 0.4 mg ×3 every 5 min, first line for acute cardiogenic edema; if persistent IV 5-10 mcg/min","Venodilator and coronary vasodilator, rapid onset; side effect: **headache**"],
+["**Nitroprusside**","0.1-5 mcg/kg/min","Potent venous and arterial vasodilator; IV only, needs an arterial line"],
+["**Morphine**","2-4 mg IV bolus","Transient venodilator, reduces preload, relieves dyspnea and anxiety, but registry trials showed ==increased mortality=="],
 ["**ACE inhibitors**","Low dose short-acting, then increase oral","Reduce afterload and preload; for hypertensive patients; reduce mortality in acute MI with HF"],
 ["**Nesiritide**","IV BNP","Arterial and venous vasodilator with diuretic properties for refractory cases; not in ischemia or MI"],
 ["**Dopamine, dobutamine**","Inotropes","Potent inotropes"],
-["**Milrinone**","`50mcg/kg` then `0.25-0.75 mcg/kg/min`","Inodilator: contractility plus vasodilation"],
+["**Milrinone**","50mcg/kg then 0.25-0.75 mcg/kg/min","Inodilator: contractility plus vasodilation"],
 ["**Digitalis**","Rarely used now","Rate control in AF or flutter with LV dysfunction"]]},
 {"t":"list","items":["**Physical:** sitting position with legs dangling reduces venous return if nonhypotensive.","**IABP** (intraaortic balloon counterpulsation): helpful in rare acute mitral regurgitation, not typically for CS.","**Treat tachyarrhythmia:** tachycardia limits LV filling; may need cardioversion, or an AV sequential pacemaker if LV function is reduced."]},
 {"t":"head","text":"Special considerations"},
-{"t":"list","items":["**Iatrogenic cardiogenic shock:** vasodilators lower BP, and in combination may cause hypotension, coronary hypoperfusion and shock. Hypertensive patients tolerate them best; normotensive patients get low doses, single agents in sequence, close monitoring.","**Acute coronary syndromes:** acute STEMI with pulmonary edema has mortality `20-40%`; early **primary PCI** is the method of choice, or fibrinolytic.","**Takotsubo:** acute reversible HF with LV apical ballooning, triggered by physical or emotional stress; most recover, prognosis similar to or worse than MI.","**ECMO:** acute severe noncardiogenic edema with a reversible cause, highly selected, temporizing, survival `50-60%`, usually venovenous, bridge to transplant.","**Reexpansion pulmonary edema:** after removal of pleural air or fluid; hypotension and oliguria; ==diuretics and preload reduction contraindicated==, give volume repletion and oxygenation.","**High altitude pulmonary edema:** prevent with dexamethasone, CCB, inhaled beta-2 (LABA) agonists; treat with descent, bed rest, oxygen, inhaled NO; nifedipine may also be effective."]},
+{"t":"list","items":["**Iatrogenic cardiogenic shock:** vasodilators lower BP, and in combination may cause hypotension, coronary hypoperfusion and shock. Hypertensive patients tolerate them best; normotensive patients get low doses, single agents in sequence, close monitoring.","**Acute coronary syndromes:** acute STEMI with pulmonary edema has mortality 20-40%; early **primary PCI** is the method of choice, or fibrinolytic.","**Takotsubo:** acute reversible HF with LV apical ballooning, triggered by physical or emotional stress; most recover, prognosis similar to or worse than MI.","**ECMO:** acute severe noncardiogenic edema with a reversible cause, highly selected, temporizing, survival 50-60%, usually venovenous, bridge to transplant.","**Reexpansion pulmonary edema:** after removal of pleural air or fluid; hypotension and oliguria; ==diuretics and preload reduction contraindicated==, give volume repletion and oxygenation.","**High altitude pulmonary edema:** prevent with dexamethasone, CCB, inhaled beta-2 (LABA) agonists; treat with descent, bed rest, oxygen, inhaled NO; nifedipine may also be effective."]},
 {"t":"head","text":"Upper airway obstruction"},
 {"t":"prose","text":"In pulmonary edema from **upper airway obstruction**, recognizing the obstruction is key: treat the cause, not just the edema. Relieve or bypass it (endotracheal intubation, tracheostomy, or another definitive airway), support oxygenation and ventilation while securing the airway, and ==avoid diuretics and preload reduction== as primary treatment, since this is obstructive, not cardiogenic."}]},
 {"id":"m1-s13","title":"XIII. Cardiogenic vs Noncardiogenic Pulmonary Edema and the CXR","blocks":[{"t":"table","head":["Feature","Cardiogenic","Noncardiogenic"],"rows":[["Hydrostatic pressure (key)","**Increased**; fluid exits at an increased rate → interstitial and alveolar edema","**Normal**"],
@@ -4290,30 +4290,30 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"t":"figure","slot":"m1-f12","label":"Figure No. 12","caption":"Noncardiogenic pulmonary edema.","describes":"Normal heart size with uniform bilateral alveolar infiltrates and sharp costophrenic angles."},
 {"t":"head","text":"Mechanisms of fluid accumulation"},
 {"t":"list","items":["**Edema:** the balance of hydrostatic and oncotic forces within the pulmonary capillaries.","**Hydrostatic pressure** favors movement from the capillary into the interstitium.","**Oncotic pressure** favors movement into the vessel; protein concentration and disruption of the endothelial barrier move fluid into lung tissue."]}]},
-{"id":"m1-s14","title":"XIV. Final Review","blocks":[{"t":"key","label":"Must remember","items":["Dyspnea is subjective and self-reported; signs of increased work of breathing are what the clinician sees.","`80-85%` of the diagnosis comes from the history, `10-15%` from the PE.","mMRC grade 3 → stops after `100m`; grade 4 → too breathless to leave the house.","Chronic lung disease target → O2 sat `90%`, PO2 at least `60 mmHg`; excess O2 lowers the respiratory drive.","Generalized edema: albumin `<3.0 g/dL` → cirrhosis, malnutrition or nephrotic syndrome; otherwise look for heart failure.","Cardiogenic edema → high PCWP, big heart, Kerley B lines; noncardiogenic → normal PCWP, normal heart, uniform infiltrates.","Furosemide is the drug of choice; reexpansion edema is the exception where diuretics are contraindicated.","CTR `≤50%` is normal and is valid only on a PA film."]}]}],"summary":["## I. Dyspnea: Definition and Epidemiology","**Dyspnea** → subjective breathing discomfort, must be self-reported","- Signs of increased work of breathing → tachypnea, accessory muscle use, intercostal retraction","In-patients → up to `50%`, ambulatory up to `25%`","Community → `9-13%`, up to `37%` at `≥70` years","Degree of dyspnea → better COPD outcome predictor than FEV1","## II. Mechanisms and Assessment","Chemoreceptor stimuli (hypoxemia, hypercapnia, acidemia) → air hunger","Mechanoreceptor stimuli (airway resistance, compliance) → chest tightness","Efferent-afferent mismatch → core mechanism","Three domains → sensory-perceptual, affective distress, impact or burden","**mMRC** → grade `0` strenuous only to grade `4` housebound","## III. Differential Diagnosis","Chronic dyspnea → longer than `1 month`, `85%` pulmonary or cardiac","**Anemia** → dyspnea despite oxygen, low carrying capacity","Normal PaO2 → `80-100`","## IV. Clinical Assessment","**Orthopnea** → CHF, obesity, GERD-triggered asthma","**Platypnea** → left atrial myxoma, hepatopulmonary syndrome","Pulsus paradoxus → asthma, COPD, tamponade, constrictive pericarditis","Start O2 at `1L` unless hypoxemic and cyanotic","## V. Approach and Algorithm","Walking oximetry → unmasks exertional desaturation","Phase 1 → CXR, spirometry, ECG, CBC and BMP","Phase 2 → CT or CTPA, lung volumes, DLCO, MIP/MEP, echo","- True restriction → TLC `<80%` predicted","- Isolated low DLCO → pulmonary vascular disease or early ILD","Phase 3 → **CPET**, gold standard for the limiting system","## VI. Diagnostic Studies","Upper zone vascular prominence → pulmonary venous hypertension","AP film → magnified heart","Blunted CP angle → pleural effusion or adhesions","PE suspected → **CTPA**, not routine CT","**Methacholine** → bronchoprovocation for asthma with normal spirometry","CPET cardiac → HR `>85%` predicted, early anaerobic threshold","CPET pulmonary → reaches maximal ventilation, sat below `90%`, bronchospasm","## VII. Treatment of Dyspnea","Oxygen first, then correct the cause","**Salbutamol** nebulized → reverses bronchospasm","COPD → pulmonary rehabilitation","## VIII. Edema Basics","TBW → `2/3` ICF, `1/3` ECF","ECF → `1/4` plasma, `3/4` interstitial","Capillary hydrostatic pressure pushes out, plasma oncotic pressure pulls in","Causes → pressure, protein, permeability, lymphatics","## IX. Underfilling and RAAS","Underfilling → renal Na and water retention → edema","Renin → `40,000 Da`, acts on angiotensinogen","Angiotensin II → efferent arteriole constriction, ↑ filtration fraction","Aldosterone → ↑ Na reabsorption, ↑ K excretion","AVP → V2 receptors, edema plus hyponatremia","ANP `3,000 Da` and BNP → natriuresis, oppose RAAS","## X. Generalized Edema","Heart failure → dependent edema, BNP/NT-proBNP","Acute glomerulonephritis → primary Na retention, normal or increased cardiac output","Nephrotic → protein `>= 3.5 g/day`, albumin `<3.0 g/dL`","Cirrhosis → ascites first, peripheral edema late","NSAIDs, cyclosporine → renal vasoconstriction","Refeeding edema → insulin increases tubular Na reabsorption","## XI. Localized Edema and Approach","Lymphatic obstruction → filariasis, node resection, intractable","Myxedema → nonpitting, hyaluronic acid","SVC obstruction → face, neck, upper extremities","## XII. Pulmonary Edema Management","Goal O2 sat `>92%`","PCWP high → cardiogenic","**Furosemide** → venodilator, drug of choice","Nitroglycerin `0.4 mg` sublingual ×3 every `5 min`","Morphine `2-4 mg` IV → increased mortality in registries","RRT → pH `<7.15-7.25`, CRRT if hypotensive","STEMI with edema → mortality `20-40%`, primary PCI","## XIII. Cardiogenic vs Noncardiogenic CXR","Cardiogenic → cardiomegaly, Kerley B lines, cephalization, effusions","Noncardiogenic → normal heart, uniform infiltrates, sharp CP angles","## Commonly confused","Orthopnea vs platypnea → worse lying flat vs worse upright","Chest tightness vs chest pain → bronchospasm vs possible cardiac cause","Heart failure edema vs nephrotic edema → evening legs vs morning face","Acute glomerulonephritis vs heart failure → cardiac output normal or high vs low","PA vs AP film → true heart size vs magnified heart"],"quiz":[{"key":"exam","label":"Recall and Understanding","items":[{"q":"Which organization's definition of dyspnea does the trans cite?","lvl":1,"opts":["American Thoracic Society","American Heart Association","World Health Organization","Global Initiative for Asthma"],"a":0,"r":"The **American Thoracic Society** definition is cited. (Sec. I)"},
+{"id":"m1-s14","title":"XIV. Final Review","blocks":[{"t":"key","label":"Must remember","items":["Dyspnea is subjective and self-reported; signs of increased work of breathing are what the clinician sees.","80-85% of the diagnosis comes from the history, 10-15% from the PE.","mMRC grade 3 → stops after 100m; grade 4 → too breathless to leave the house.","Chronic lung disease target → O2 sat 90%, PO2 at least 60 mmHg; excess O2 lowers the respiratory drive.","Generalized edema: albumin `<3.0 g/dL` → cirrhosis, malnutrition or nephrotic syndrome; otherwise look for heart failure.","Cardiogenic edema → high PCWP, big heart, Kerley B lines; noncardiogenic → normal PCWP, normal heart, uniform infiltrates.","Furosemide is the drug of choice; reexpansion edema is the exception where diuretics are contraindicated.","CTR ≤50% is normal and is valid only on a PA film."]}]}],"summary":["## I. Dyspnea: Definition and Epidemiology","**Dyspnea** → subjective breathing discomfort, must be self-reported","- Signs of increased work of breathing → tachypnea, accessory muscle use, intercostal retraction","In-patients → up to 50%, ambulatory up to 25%","Community → 9-13%, up to 37% at ≥70 years","Degree of dyspnea → better COPD outcome predictor than FEV1","## II. Mechanisms and Assessment","Chemoreceptor stimuli (hypoxemia, hypercapnia, acidemia) → air hunger","Mechanoreceptor stimuli (airway resistance, compliance) → chest tightness","Efferent-afferent mismatch → core mechanism","Three domains → sensory-perceptual, affective distress, impact or burden","**mMRC** → grade 0 strenuous only to grade 4 housebound","## III. Differential Diagnosis","Chronic dyspnea → longer than 1 month, 85% pulmonary or cardiac","**Anemia** → dyspnea despite oxygen, low carrying capacity","Normal PaO2 → 80-100","## IV. Clinical Assessment","**Orthopnea** → CHF, obesity, GERD-triggered asthma","**Platypnea** → left atrial myxoma, hepatopulmonary syndrome","Pulsus paradoxus → asthma, COPD, tamponade, constrictive pericarditis","Start O2 at 1L unless hypoxemic and cyanotic","## V. Approach and Algorithm","Walking oximetry → unmasks exertional desaturation","Phase 1 → CXR, spirometry, ECG, CBC and BMP","Phase 2 → CT or CTPA, lung volumes, DLCO, MIP/MEP, echo","- True restriction → TLC `<80%` predicted","- Isolated low DLCO → pulmonary vascular disease or early ILD","Phase 3 → **CPET**, gold standard for the limiting system","## VI. Diagnostic Studies","Upper zone vascular prominence → pulmonary venous hypertension","AP film → magnified heart","Blunted CP angle → pleural effusion or adhesions","PE suspected → **CTPA**, not routine CT","**Methacholine** → bronchoprovocation for asthma with normal spirometry","CPET cardiac → HR `>85%` predicted, early anaerobic threshold","CPET pulmonary → reaches maximal ventilation, sat below 90%, bronchospasm","## VII. Treatment of Dyspnea","Oxygen first, then correct the cause","**Salbutamol** nebulized → reverses bronchospasm","COPD → pulmonary rehabilitation","## VIII. Edema Basics","TBW → 2/3 ICF, 1/3 ECF","ECF → 1/4 plasma, 3/4 interstitial","Capillary hydrostatic pressure pushes out, plasma oncotic pressure pulls in","Causes → pressure, protein, permeability, lymphatics","## IX. Underfilling and RAAS","Underfilling → renal Na and water retention → edema","Renin → 40,000 Da, acts on angiotensinogen","Angiotensin II → efferent arteriole constriction, ↑ filtration fraction","Aldosterone → ↑ Na reabsorption, ↑ K excretion","AVP → V2 receptors, edema plus hyponatremia","ANP 3,000 Da and BNP → natriuresis, oppose RAAS","## X. Generalized Edema","Heart failure → dependent edema, BNP/NT-proBNP","Acute glomerulonephritis → primary Na retention, normal or increased cardiac output","Nephrotic → protein `>= 3.5 g/day, albumin <3.0 g/dL`","Cirrhosis → ascites first, peripheral edema late","NSAIDs, cyclosporine → renal vasoconstriction","Refeeding edema → insulin increases tubular Na reabsorption","## XI. Localized Edema and Approach","Lymphatic obstruction → filariasis, node resection, intractable","Myxedema → nonpitting, hyaluronic acid","SVC obstruction → face, neck, upper extremities","## XII. Pulmonary Edema Management","Goal O2 sat `>92%`","PCWP high → cardiogenic","**Furosemide** → venodilator, drug of choice","Nitroglycerin 0.4 mg sublingual ×3 every 5 min","Morphine 2-4 mg IV → increased mortality in registries","RRT → pH `<7.15-7.25`, CRRT if hypotensive","STEMI with edema → mortality 20-40%, primary PCI","## XIII. Cardiogenic vs Noncardiogenic CXR","Cardiogenic → cardiomegaly, Kerley B lines, cephalization, effusions","Noncardiogenic → normal heart, uniform infiltrates, sharp CP angles","## Commonly confused","Orthopnea vs platypnea → worse lying flat vs worse upright","Chest tightness vs chest pain → bronchospasm vs possible cardiac cause","Heart failure edema vs nephrotic edema → evening legs vs morning face","Acute glomerulonephritis vs heart failure → cardiac output normal or high vs low","PA vs AP film → true heart size vs magnified heart"],"quiz":[{"key":"exam","label":"Recall and Understanding","items":[{"q":"Which organization's definition of dyspnea does the trans cite?","lvl":1,"opts":["American Thoracic Society","American Heart Association","World Health Organization","Global Initiative for Asthma"],"a":0,"r":"The **American Thoracic Society** definition is cited. (Sec. I)"},
 {"q":"Why must dyspnea be self-reported?","lvl":2,"opts":["It is seen only on chest X-ray","It is a subjective symptom","It is measured only by ABG","It appears only during exercise"],"a":1,"r":"Dyspnea is a **symptom**, perceived only by the person, so it must be self-reported. (Sec. I)"},
-{"q":"Up to what share of in-patients experience dyspnea during hospitalization?","lvl":1,"opts":["`25%`","`37%`","`50%`","`85%`"],"a":2,"r":"Up to `50%` of in-patients; `25%` is ambulatory and `37%` is adults `≥70`. (Sec. I)"},
+{"q":"Up to what share of in-patients experience dyspnea during hospitalization?","lvl":1,"opts":["25%","37%","50%","85%"],"a":2,"r":"Up to 50% of in-patients; 25% is ambulatory and 37% is adults ≥70. (Sec. I)"},
 {"q":"Which better predicts COPD outcomes according to the trans?","lvl":1,"opts":["Chest X-ray hyperinflation","Serum bicarbonate","Resting heart rate","Degree of dyspnea"],"a":3,"r":"The **degree of dyspnea** may predict COPD outcomes better than FEV1. (Sec. I)"},
 {"q":"Which sensation follows stimulation of chemoreceptors by hypercapnia?","lvl":2,"opts":["Air hunger","Chest tightness","Pleuritic pain","Increased work of breathing"],"a":0,"r":"Chemoreceptor stimuli drive **air hunger**; mechanoreceptors give chest tightness. (Sec. II)"},
 {"q":"Chest tightness in bronchospasm is largely mediated by which receptors?","lvl":2,"opts":["Central chemoreceptors","Vagal irritant receptors","Pulmonary vascular receptors","Metaboreceptors"],"a":1,"r":"Chest tightness is mediated by **vagal irritant receptors**. (Sec. II)"},
 {"q":"What does the mismatch theory of dyspnea compare?","lvl":2,"opts":["Oxygen supply and tissue oxygen demand","Cardiac output and venous return","Efferent output and afferent feedback","Ventilation and perfusion"],"a":2,"r":"Dyspnea arises from a mismatch between **efferent** messages and **afferent** signals. (Sec. II)"},
 {"q":"Which is NOT one of the three core measurable domains of dyspnea?","lvl":1,"opts":["Sensory-perceptual experience","Affective distress","Symptom impact or burden","Arterial oxygen tension"],"a":3,"r":"The three domains are sensory-perceptual, affective distress and impact or burden. (Sec. II)"},
-{"q":"A patient stops to rest after walking `100m` on level ground. What is the mMRC grade?","lvl":1,"opts":["Grade 1","Grade 2","Grade 3","Grade 4"],"a":2,"r":"Stopping after `100m` is grade `3` on the mMRC. (Sec. II)"},
-{"q":"Chronic dyspnea is defined as symptoms lasting longer than:","lvl":1,"opts":["`1 month`","`1 week`","`3 months`","`6 months`"],"a":0,"r":"Chronic dyspnea lasts longer than `1 month`. (Sec. III)"},
+{"q":"A patient stops to rest after walking 100m on level ground. What is the mMRC grade?","lvl":1,"opts":["Grade 1","Grade 2","Grade 3","Grade 4"],"a":2,"r":"Stopping after 100m is grade 3 on the mMRC. (Sec. II)"},
+{"q":"Chronic dyspnea is defined as symptoms lasting longer than:","lvl":1,"opts":["1 month","1 week","3 months","6 months"],"a":0,"r":"Chronic dyspnea lasts longer than 1 month. (Sec. III)"},
 {"q":"Why does anemia cause dyspnea even with oxygen given?","lvl":2,"opts":["Oxygen worsens the V/Q mismatch further","Low hemoglobin limits carrying capacity","Anemia stiffens the chest wall","Anemia blocks chemoreceptors"],"a":1,"r":"Reduced **hemoglobin** lowers oxygen-carrying capacity regardless of supply. (Sec. III)"},
 {"q":"Which is an irreversible airways disease?","lvl":1,"opts":["Asthma","Kyphoscoliosis","COPD","Pulmonary hypertension"],"a":2,"r":"**COPD** is irreversible, asthma reversible. (Sec. III)"},
 {"q":"Platypnea is most associated with:","lvl":1,"opts":["Hepatopulmonary syndrome","Congestive heart failure","Mechanical impairment of diaphragm in obesity","GERD-triggered asthma"],"a":0,"r":"Platypnea points to **left atrial myxoma** or **hepatopulmonary syndrome**; the others cause orthopnea. (Sec. IV)"},
-{"q":"What share of the diagnosis of dyspnea depends on the history?","lvl":1,"opts":["`10-15%`","`50%`","`85%` only","`80-85%`"],"a":3,"r":"`80-85%` from history, `10-15%` from PE. (Sec. IV)"},
+{"q":"What share of the diagnosis of dyspnea depends on the history?","lvl":1,"opts":["10-15%","50%","85% only","80-85%"],"a":3,"r":"80-85% from history, 10-15% from PE. (Sec. IV)"},
 {"q":"Why is excessive oxygen risky in chronic lung disease?","lvl":2,"opts":["It causes pulmonary fibrosis at once","It reduces the respiratory drive","It raises hemoglobin","It triggers bronchospasm"],"a":1,"r":"Excess O2 can **reduce the respiratory drive**, causing hypoventilation. (Sec. IV)"},
 {"q":"Which is NOT a condition with pulsus paradoxus in the trans?","lvl":1,"opts":["Cardiac tamponade","Pneumothorax (collapsed lung)","Tricuspid atresia","Pulmonary embolism"],"a":3,"r":"The trans list: COPD, asthma, tamponade, constrictive pericarditis, restrictive cardiomyopathy, tricuspid atresia, pneumothorax. (Sec. IV)"},
 {"q":"Why is walking oximetry added at the bedside?","lvl":2,"opts":["It replaces formal spirometry testing","It reveals desaturation hidden at rest","It measures diffusion capacity","It confirms heart failure"],"a":1,"r":"Resting SpO2 can be normal; **exertional desaturation** unmasks gas exchange problems. (Sec. V)"},
-{"q":"What lung volume finding confirms true restriction?","lvl":1,"opts":["FEV1/FVC below 70%","Raised residual volume on plethysmography","TLC below `80%` predicted","Low peak flow"],"a":2,"r":"True restriction needs **TLC `<80%` predicted**. (Sec. V)"},
+{"q":"What lung volume finding confirms true restriction?","lvl":1,"opts":["FEV1/FVC below 70%","Raised residual volume on plethysmography","TLC below 80% predicted","Low peak flow"],"a":2,"r":"True restriction needs **TLC `<80%` predicted**. (Sec. V)"},
 {"q":"An isolated drop in DLCO with normal spirometry is a red flag for:","lvl":2,"opts":["Pulmonary vascular disease","Asthma","Vocal cord dysfunction with stridor","Kyphoscoliosis"],"a":0,"r":"Isolated low **DLCO** suggests pulmonary vascular disease or early ILD. (Sec. V)"},
 {"q":"Upper zone vascular prominence on CXR suggests:","lvl":1,"opts":["Pulmonary arterial hypertension","Emphysema","Interstitial fibrosis","Pulmonary venous hypertension"],"a":3,"r":"Upper zone prominence → **pulmonary venous hypertension**; enlarged central arteries → arterial hypertension. (Sec. VI)"},
 {"q":"Why can an AP film overcall cardiomegaly?","lvl":2,"opts":["The heart is magnified","The patient is standing","The heart is close to the film","It uses lower radiation"],"a":0,"r":"In AP views the heart is **magnified**. (Sec. VI)"},
 {"q":"Which agent is used for bronchoprovocation testing?","lvl":1,"opts":["Salbutamol","Methacholine","Adenosine stress agent","Dobutamine"],"a":1,"r":"**Methacholine** provokes bronchoconstriction. (Sec. VI)"},
 {"q":"Which CPET finding points to a cardiac limitation?","lvl":2,"opts":["Reaching maximal ventilation","Bronchospasm at peak","Falling O2 pulse","Rising dead space"],"a":2,"r":"A falling **O2 pulse** (stroke volume indicator) is cardiac. (Sec. VI)"},
-{"q":"What fraction of the ECF is interstitial fluid?","lvl":1,"opts":["`1/4`","`1/3`","`2/3`","`3/4`"],"a":3,"r":"ECF is `1/4` plasma and `3/4` interstitial. (Sec. VIII)"},
+{"q":"What fraction of the ECF is interstitial fluid?","lvl":1,"opts":["1/4","1/3","2/3","3/4"],"a":3,"r":"ECF is 1/4 plasma and 3/4 interstitial. (Sec. VIII)"},
 {"q":"Which force promotes fluid movement from plasma to interstitium?","lvl":2,"opts":["Interstitial colloid oncotic pressure","Plasma oncotic pressure","Interstitial hydrostatic pressure gradient","Lymphatic return"],"a":0,"r":"Capillary hydrostatic and **interstitial oncotic** pressure push fluid out. (Sec. VIII)"},
 {"q":"Renin acts on which substrate?","lvl":1,"opts":["Angiotensin I","Aldosterone","Angiotensinogen","Bradykinin precursor"],"a":2,"r":"Renin acts on **angiotensinogen**, an α2-globulin from the liver. (Sec. IX)"},
 {"q":"How does angiotensin II increase salt reabsorption?","lvl":2,"opts":["Dilates the afferent arteriole widely","Constricts the efferent arteriole","Blocks natriuretic receptor-A","Lowers filtration fraction"],"a":1,"r":"Efferent constriction lowers peritubular hydrostatic pressure and raises **filtration fraction**. (Sec. IX)"},
@@ -4326,37 +4326,37 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"q":"Why does furosemide relieve pulmonary edema before diuresis begins?","lvl":2,"opts":["It is a positive inotrope","It is a venodilator","It blocks aldosterone","It is a bronchodilator"],"a":1,"r":"**Furosemide** is a venodilator, reducing preload before diuresis. (Sec. XII)"},
 {"q":"What is the main side effect of nitroglycerin noted in the trans?","lvl":1,"opts":["Bradycardia","Hyperkalemia","Headache","Cough"],"a":2,"r":"**Headache** is the NTG side effect. (Sec. XII)"},
 {"q":"Which feature favors noncardiogenic pulmonary edema on CXR?","lvl":1,"opts":["Kerley B lines","Cephalization","Enlarged cardiac silhouette","Sharp costophrenic angles"],"a":3,"r":"Noncardiogenic: normal heart, uniform infiltrates, **CP angles not blunted**. (Sec. XIII)"}]},
-{"key":"cases","label":"Case-based","items":[{"q":"A 65-year-old with COPD has an ABG PaO2 of `62 mmHg` and O2 saturation of `91%` on `1L`. What is the best action on oxygen?","lvl":3,"opts":["Keep the current low flow","Increase flow to reach `100%`","Stop oxygen entirely","Switch to `15L` mask"],"a":0,"r":"In chronic lung disease, sat `90%` and PO2 at least `60 mmHg` is acceptable; aiming for `100%` risks reduced drive. (Sec. III)"},
+{"key":"cases","label":"Case-based","items":[{"q":"A 65-year-old with COPD has an ABG PaO2 of 62 mmHg and O2 saturation of 91% on 1L. What is the best action on oxygen?","lvl":3,"opts":["Keep the current low flow","Increase flow to reach 100%","Stop oxygen entirely","Switch to 15L mask"],"a":0,"r":"In chronic lung disease, sat 90% and PO2 at least 60 mmHg is acceptable; aiming for 100% risks reduced drive. (Sec. III)"},
 {"q":"A 58-year-old must sleep on three pillows and wakes at night breathless. Bibasal crackles are heard. Which is most likely?","lvl":3,"opts":["Hepatopulmonary syndrome with platypnea","Congestive heart failure","Kyphoscoliosis","Anxiety"],"a":1,"r":"Orthopnea plus nocturnal dyspnea and crackles → **CHF**. (Sec. IV)"},
 {"q":"A man feels breathless when upright, better lying down. Which condition fits?","lvl":3,"opts":["Obesity","Asthma with GERD","Left atrial myxoma","Constrictive pericarditis"],"a":2,"r":"Dyspnea upright relieved supine is **platypnea** (left atrial myxoma, hepatopulmonary syndrome). (Sec. IV)"},
 {"q":"Two days after hip surgery a bedridden woman suddenly becomes dyspneic. CXR is normal. Next test?","lvl":3,"opts":["Spirometry","Routine chest CT without contrast","Methacholine challenge","CT pulmonary angiography"],"a":3,"r":"Suspected PE with normal CXR → **CTPA**, not routine CT. (Sec. VI)"},
 {"q":"A dyspneic patient has fatigue, pallor, a clear CXR and normal spirometry. Which test is most useful next?","lvl":3,"opts":["Hematocrit","DLCO","Methacholine challenge","CPET"],"a":0,"r":"**Hematocrit** excludes occult anemia. (Sec. VI)"},
 {"q":"A young woman has episodic wheeze, but PE and spirometry are normal. Which study is indicated?","lvl":3,"opts":["Echocardiography","Bronchoprovocation testing","BNP level","Chest CT pulmonary angiography"],"a":1,"r":"Asthma with normal PE and spirometry → **bronchoprovocation** or home peak flow. (Sec. VI)"},
-{"q":"On CPET a patient reaches predicted maximal ventilation and desaturates to `87%`. Which system limits exercise?","lvl":3,"opts":["Cardiac","Deconditioning","Pulmonary","Anxiety-driven"],"a":2,"r":"Maximal ventilation with hypoxemia below `90%` → **pulmonary**. (Sec. VI)"},
+{"q":"On CPET a patient reaches predicted maximal ventilation and desaturates to 87%. Which system limits exercise?","lvl":3,"opts":["Cardiac","Deconditioning","Pulmonary","Anxiety-driven"],"a":2,"r":"Maximal ventilation with hypoxemia below 90% → **pulmonary**. (Sec. VI)"},
 {"q":"A man in the ER has a large heart on a portable film. What is the right interpretation?","lvl":3,"opts":["Confirmed cardiomegaly on this film","Pericardial effusion","Normal heart size, no further look","Cardiomegaly unconfirmed on AP film"],"a":3,"r":"Portable AP magnifies the heart; the CTR is valid only on PA. (Sec. VI, XIII)"},
-{"q":"A woman has periorbital edema each morning, proteinuria of `5 g/day`, and albumin `2.4 g/dL`. Primary mechanism?","lvl":3,"opts":["Decreased plasma oncotic pressure","Increased capillary hydrostatic pressure","Lymphatic obstruction","Capillary damage"],"a":0,"r":"Nephrotic syndrome → **decreased oncotic pressure** from hypoalbuminemia. (Sec. X)"},
+{"q":"A woman has periorbital edema each morning, proteinuria of 5 g/day, and albumin 2.4 g/dL. Primary mechanism?","lvl":3,"opts":["Decreased plasma oncotic pressure","Increased capillary hydrostatic pressure","Lymphatic obstruction","Capillary damage"],"a":0,"r":"Nephrotic syndrome → **decreased oncotic pressure** from hypoalbuminemia. (Sec. X)"},
 {"q":"A drinker has ascites, spider angiomata, low JVP and low BP. Why is aldosterone high?","lvl":3,"opts":["Excess renin from a renal tumor","The liver fails to metabolize it","Adrenal hyperplasia","ANP deficiency"],"a":1,"r":"In cirrhosis **aldosterone** rises because the liver fails to metabolize it. (Sec. X)"},
 {"q":"A man on a new antihypertensive develops ankle edema. Which drug class is most likely?","lvl":3,"opts":["Loop diuretic","ACE inhibitor","Calcium channel blocker","Short-acting beta-agonist"],"a":2,"r":"**CCBs** cause edema by arteriolar dilation. (Sec. X)"},
 {"q":"A boy from an endemic area has a massively swollen leg that does not resolve. Most likely cause?","lvl":3,"opts":["Heart failure","Nephrotic syndrome","Myxedema","Filariasis"],"a":3,"r":"**Filariasis** causes intractable lymphatic obstruction. (Sec. XI)"},
 {"q":"A patient has swelling of the face, neck and both arms only. Where is the problem?","lvl":3,"opts":["SVC obstruction","Right heart failure","Nephrotic syndrome","Cirrhosis"],"a":0,"r":"Face, neck and upper extremities only → **SVC obstruction**. (Sec. XI)"},
 {"q":"After drainage of a large pleural effusion, the patient becomes hypoxemic with oliguria and low BP. What is correct?","lvl":3,"opts":["Start furosemide","Give volume and oxygen","Start a nitroprusside infusion","Give morphine"],"a":1,"r":"**Reexpansion pulmonary edema**: diuretics and preload reduction are contraindicated; give volume and oxygen. (Sec. XII)"},
-{"q":"A 60-year-old with acute cardiogenic pulmonary edema has BP `180/100`. First-line vasodilator?","lvl":3,"opts":["IV nitroprusside first","Oral ACE inhibitor","Sublingual nitroglycerin","Morphine bolus"],"a":2,"r":"**Sublingual nitroglycerin** `0.4 mg` ×3 every `5 min` is first line. (Sec. XII)"},
+{"q":"A 60-year-old with acute cardiogenic pulmonary edema has BP 180/100. First-line vasodilator?","lvl":3,"opts":["IV nitroprusside first","Oral ACE inhibitor","Sublingual nitroglycerin","Morphine bolus"],"a":2,"r":"**Sublingual nitroglycerin** 0.4 mg ×3 every 5 min is first line. (Sec. XII)"},
 {"q":"A patient with acute pulmonary edema has facial burns and cannot tolerate a mask. O2 is inadequate. Next step?","lvl":4,"opts":["BiPAP","High-flow nasal cannula","Nesiritide","Intubation"],"a":3,"r":"Facial lesions and mask intolerance contraindicate NIV; next step is **intubation**. (Sec. XII)"},
-{"q":"Pulmonary edema develops in a patient choking on a food bolus. What is the primary treatment?","lvl":4,"opts":["Relieve or bypass the obstruction","IV furosemide `1 mg/kg` bolus","Nitroglycerin infusion","Inotropic support"],"a":0,"r":"Upper airway obstruction: **treat the cause**; avoid diuretics and preload reduction. (Sec. XII)"},
-{"q":"Acute STEMI presents with pulmonary edema. Method of choice for reperfusion?","lvl":4,"opts":["Digitalis","Early primary PCI","IABP alone","Nesiritide"],"a":1,"r":"Mortality `20-40%`; **early primary PCI** is the method of choice. (Sec. XII)"},
+{"q":"Pulmonary edema develops in a patient choking on a food bolus. What is the primary treatment?","lvl":4,"opts":["Relieve or bypass the obstruction","IV furosemide 1 mg/kg bolus","Nitroglycerin infusion","Inotropic support"],"a":0,"r":"Upper airway obstruction: **treat the cause**; avoid diuretics and preload reduction. (Sec. XII)"},
+{"q":"Acute STEMI presents with pulmonary edema. Method of choice for reperfusion?","lvl":4,"opts":["Digitalis","Early primary PCI","IABP alone","Nesiritide"],"a":1,"r":"Mortality 20-40%; **early primary PCI** is the method of choice. (Sec. XII)"},
 {"q":"A patient with acute pulmonary edema has normal PCWP, normal heart size and uniform bilateral infiltrates. Classification?","lvl":4,"opts":["Cardiogenic edema","Reexpansion edema","Noncardiogenic edema","High-altitude pulmonary edema"],"a":2,"r":"Normal PCWP, normal heart, uniform infiltrates → **noncardiogenic**. (Sec. XIII)"},
-{"q":"A dyspneic man has elevated JVP, S3 gallop, ankle edema, a CTR of `60%` on PA film and Kerley B lines. Supportive lab?","lvl":4,"opts":["Low cystatin C","Low serum albumin and cholesterol","Raised liver enzymes","Elevated natriuretic peptide"],"a":3,"r":"Cardiac edema: elevated **natriuretic peptides**, often low sodium. (Sec. X, XIII)"},
-{"q":"A hypotensive patient with acute kidney dysfunction, pH `7.12` and refractory volume overload needs renal replacement. Which modality?","lvl":4,"opts":["CRRT","Intermittent hemodialysis","Loop diuretic infusion","Peritoneal dialysis"],"a":0,"r":"pH below `7.15-7.25` → RRT; if hypotensive, **CRRT** is better tolerated. (Sec. XII)"},
-{"q":"A patient with generalized edema has albumin `3.6 g/dL`, exertional dyspnea, orthopnea and elevated JVP. Next consideration?","lvl":4,"opts":["Nephrotic syndrome","Heart failure","Severe malnutrition","Cirrhosis"],"a":1,"r":"Generalized edema without hypoalbuminemia → look for **heart failure**. (Sec. XI)"}]},
-{"key":"prof","label":"Professor-style (Unit Test pattern)","items":[{"q":"A 70-year-old with dyspnea has a clear CXR, normal spirometry, Hb `8 g/dL`, no bleeding history yet. Which step most directly explains the dyspnea?","lvl":3,"opts":["Lung volumes","DLCO","Echocardiography with Doppler","Hematocrit and CBC"],"a":3,"r":"Pattern: cause-directed. A normal CXR and spirometry with low Hb points to anemia, found on **hematocrit**. (Sec. VI)"},
+{"q":"A dyspneic man has elevated JVP, S3 gallop, ankle edema, a CTR of 60% on PA film and Kerley B lines. Supportive lab?","lvl":4,"opts":["Low cystatin C","Low serum albumin and cholesterol","Raised liver enzymes","Elevated natriuretic peptide"],"a":3,"r":"Cardiac edema: elevated **natriuretic peptides**, often low sodium. (Sec. X, XIII)"},
+{"q":"A hypotensive patient with acute kidney dysfunction, pH 7.12 and refractory volume overload needs renal replacement. Which modality?","lvl":4,"opts":["CRRT","Intermittent hemodialysis","Loop diuretic infusion","Peritoneal dialysis"],"a":0,"r":"pH below 7.15-7.25 → RRT; if hypotensive, **CRRT** is better tolerated. (Sec. XII)"},
+{"q":"A patient with generalized edema has albumin 3.6 g/dL, exertional dyspnea, orthopnea and elevated JVP. Next consideration?","lvl":4,"opts":["Nephrotic syndrome","Heart failure","Severe malnutrition","Cirrhosis"],"a":1,"r":"Generalized edema without hypoalbuminemia → look for **heart failure**. (Sec. XI)"}]},
+{"key":"prof","label":"Professor-style (Unit Test pattern)","items":[{"q":"A 70-year-old with dyspnea has a clear CXR, normal spirometry, Hb 8 g/dL, no bleeding history yet. Which step most directly explains the dyspnea?","lvl":3,"opts":["Lung volumes","DLCO","Echocardiography with Doppler","Hematocrit and CBC"],"a":3,"r":"Pattern: cause-directed. A normal CXR and spirometry with low Hb points to anemia, found on **hematocrit**. (Sec. VI)"},
 {"q":"A patient on nitroglycerin infusion complains of throbbing head pain. Most likely cause?","lvl":3,"opts":["Nitroglycerin","Furosemide","Morphine","Milrinone"],"a":0,"r":"Pattern: adverse effect to culprit. NTG causes **headache**. (Sec. XII)"},
 {"q":"Two drugs are venodilators that reduce preload. Which one also has registry data showing increased mortality?","lvl":3,"opts":["Furosemide","Morphine","Nitroglycerin","Isosorbide dinitrate"],"a":1,"r":"Pattern: same class, one discriminator. **Morphine** relieves dyspnea but raised mortality. (Sec. XII)"},
 {"q":"A man on cyclosporine develops new edema. No heart, liver or kidney disease. Mechanism?","lvl":3,"opts":["Arteriolar dilation","Capillary damage","Renal vasoconstriction","Increased oncotic pressure"],"a":2,"r":"Pattern: adverse effect to culprit. Cyclosporine and NSAIDs cause **renal vasoconstriction**. (Sec. X)"},
 {"q":"A starved patient is fed a normal diet and swells within days. What drives the edema?","lvl":3,"opts":["Lymphatic obstruction","Low cardiac output from heart failure","Hyaluronic acid deposition","Insulin-driven sodium retention"],"a":3,"r":"Pattern: interaction to consequence. **Refeeding** raises Na intake and insulin increases tubular Na reabsorption. (Sec. X)"},
 {"q":"A patient with chronic lung disease is placed on high-flow oxygen and becomes drowsy with slow breathing. Serious effect?","lvl":3,"opts":["Hypoventilation, reduced drive","Acute pulmonary embolism","Bronchospasm","Pneumothorax"],"a":0,"r":"Pattern: symptom to serious effect. Excess O2 can **reduce the respiratory drive** → hypoventilation. (Sec. IV)"},
-{"q":"Furosemide `40 mg` IV gives little response in a patient with chronic diuretic use and renal insufficiency. Fix?","lvl":4,"opts":["Switch to morphine","Use the `1 mg/kg` dose","Add digitalis","Stop all diuretics for now"],"a":1,"r":"Pattern: barrier to response. Higher **`1 mg/kg`** dosing for renal insufficiency or chronic diuretic use. (Sec. XII)"},
+{"q":"Furosemide 40 mg IV gives little response in a patient with chronic diuretic use and renal insufficiency. Fix?","lvl":4,"opts":["Switch to morphine","Use the 1 mg/kg dose","Add digitalis","Stop all diuretics for now"],"a":1,"r":"Pattern: barrier to response. Higher **1 mg/kg** dosing for renal insufficiency or chronic diuretic use. (Sec. XII)"},
 {"q":"A patient has bilateral leg edema. No history, PE or labs are given yet. What is the correct next statement?","lvl":3,"opts":["Start furosemide now","Give an albumin infusion now","Decide localized vs generalized","Order CTPA right away"],"a":2,"r":"Pattern: not enough data. The approach begins with step 1, **localized or generalized**, then albumin. (Sec. XI)"},
-{"q":"Two vasodilators are started together in a normotensive man with pulmonary edema; BP falls to `80/50`. Best action?","lvl":4,"opts":["Add nitroprusside","Give morphine","Raise both vasodilator doses","Reduce or hold vasodilators"],"a":3,"r":"Pattern: safety. **Iatrogenic cardiogenic shock**: normotensive patients need low doses, single agents in sequence. (Sec. XII)"},
+{"q":"Two vasodilators are started together in a normotensive man with pulmonary edema; BP falls to 80/50. Best action?","lvl":4,"opts":["Add nitroprusside","Give morphine","Raise both vasodilator doses","Reduce or hold vasodilators"],"a":3,"r":"Pattern: safety. **Iatrogenic cardiogenic shock**: normotensive patients need low doses, single agents in sequence. (Sec. XII)"},
 {"q":"A climber is going to high altitude and asks for prevention of pulmonary edema. Which agent is listed?","lvl":3,"opts":["Dexamethasone","Furosemide","Morphine","Nesiritide infusion"],"a":0,"r":"Pattern: less common indication. **Dexamethasone**, CCB or inhaled beta-2 agonists prevent HAPE. (Sec. XII)"},
 {"q":"A patient asks why the doctor checks the neck while taking the history. Best answer?","lvl":3,"opts":["To feel for lymph nodes","To look for retractions","To palpate the thyroid","To time the carotid pulse"],"a":1,"r":"Pattern: counseling. Doc checks for **supraclavicular retractions**, a sign of dyspnea. (Sec. I)"},
 {"q":"A patient with orthopnea has no edema, normal BNP, and obesity. No GERD symptoms. Mechanism?","lvl":3,"opts":["Left heart failure","Hepatopulmonary syndrome","Obesity impairing the diaphragm","Atrial myxoma"],"a":2,"r":"Pattern: cause-directed. With HF excluded, orthopnea from **mechanical impairment of the diaphragm** in obesity. (Sec. IV)"},
@@ -4369,10 +4369,10 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 {"q":"A patient has dyspnea, orthopnea and a restrictive pattern with normal lung parenchyma on CT. Which test targets the cause?","lvl":4,"opts":["DLCO","MIP/MEP","BNP","Echocardiogram"],"a":1,"r":"Pattern: cause-directed. Respiratory muscle weakness → **MIP/MEP**. (Sec. V)"},
 {"q":"Rest tests of heart, lung and blood are all normal, yet the patient is limited on exertion. Next?","lvl":4,"opts":["Repeat CXR","Start empiric loop diuretics","CPET and subspecialty referral","Methacholine challenge"],"a":2,"r":"Pattern: not enough data. Phase 3: **CPET**, gold standard for the limiting system. (Sec. V)"},
 {"q":"A patient with hypertensive pulmonary edema is going home. Which drug reduces afterload and preload and mortality in acute MI with HF?","lvl":3,"opts":["Morphine","Digitalis","Dobutamine infusion","ACE inhibitor"],"a":3,"r":"Pattern: same class, one discriminator. **ACE inhibitors** reduce mortality in acute MI with HF. (Sec. XII)"},
-{"q":"Which inodilator is given as `50mcg/kg` then `0.25-0.75 mcg/kg/min`?","lvl":2,"opts":["Milrinone","Dopamine","Dobutamine","Nitroprusside"],"a":0,"r":"Pattern: same class, one discriminator (dose). **Milrinone**. (Sec. XII)"},
+{"q":"Which inodilator is given as 50mcg/kg then 0.25-0.75 mcg/kg/min?","lvl":2,"opts":["Milrinone","Dopamine","Dobutamine","Nitroprusside"],"a":0,"r":"Pattern: same class, one discriminator (dose). **Milrinone**. (Sec. XII)"},
 {"q":"A patient needs nitroprusside. What does the team need first?","lvl":3,"opts":["An oral route","An arterial line","A sublingual tablet","A face mask"],"a":1,"r":"Pattern: safety. **Nitroprusside** is IV only and needs an arterial line. (Sec. XII)"},
 {"q":"A woman with sudden severe stress develops reversible HF with LV apical ballooning. Diagnosis?","lvl":3,"opts":["STEMI","Reexpansion edema","Takotsubo","Constrictive pericarditis"],"a":2,"r":"Pattern: less common indication. **Takotsubo**: stress-triggered, apical ballooning. (Sec. XII)"},
-{"q":"A patient with severe noncardiogenic edema and a reversible cause fails ventilation. Temporizing option?","lvl":4,"opts":["IABP","Digitalis for rate control","Milrinone","Venovenous ECMO"],"a":3,"r":"Pattern: less common indication. **ECMO**, usually venovenous, survival `50-60%`. (Sec. XII)"},
+{"q":"A patient with severe noncardiogenic edema and a reversible cause fails ventilation. Temporizing option?","lvl":4,"opts":["IABP","Digitalis for rate control","Milrinone","Venovenous ECMO"],"a":3,"r":"Pattern: less common indication. **ECMO**, usually venovenous, survival 50-60%. (Sec. XII)"},
 {"q":"Generalized edema, low JVP, BP lower than in renal or cardiac disease, macrocytosis. Organ system?","lvl":3,"opts":["Hepatic","Cardiac","Renal (CRF)","Renal (NS)"],"a":0,"r":"Pattern: cause-directed. Low JVP and BP with folate macrocytosis → **hepatic**. (Sec. X)"},
 {"q":"A patient with edema has metallic taste, restless legs, uremic fetor and hyperkalemia. Organ system?","lvl":3,"opts":["Hepatic","Renal (CRF)","Cardiac","Nutritional deficiency"],"a":1,"r":"Pattern: cause-directed. Uremic signs → **chronic renal failure**. (Sec. X)"},
 {"q":"A patient with beriberi heart disease develops edema. Mechanism?","lvl":3,"opts":["Lymphatic obstruction in the legs","Hyaluronic acid deposition","AV fistulae lowering EAV","Capillary damage"],"a":2,"r":"Pattern: less common indication. **Beriberi**: multiple peripheral AV fistulae → decreased EAV. (Sec. X)"},
@@ -4412,9 +4412,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
 ["Renal (CRF)","Uremic fetor, hyperkalemia, elevated creatinine"],
 ["Renal (NS)","Proteinuria `>= 3.5 g/d`, periorbital edema"]]},
 {"title":"Pulmonary edema drugs","head":["Drug","Point"],"rows":[["Furosemide","Drug of choice, venodilator"],
-["Nitroglycerin","`0.4 mg` sublingual ×3, headache"],
-["Nitroprusside","`0.1-5 mcg/kg/min`, arterial line"],
-["Morphine","`2-4 mg` IV, increased mortality"],
+["Nitroglycerin","0.4 mg sublingual ×3, headache"],
+["Nitroprusside","0.1-5 mcg/kg/min, arterial line"],
+["Morphine","2-4 mg IV, increased mortality"],
 ["Milrinone","Inodilator"]]},
 {"title":"Cardiogenic vs noncardiogenic","head":["Feature","Cardiogenic","Noncardiogenic"],"rows":[["PCWP","High","Normal"],
 ["Heart size","Enlarged","Normal"],
@@ -6524,7 +6524,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -6536,7 +6536,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -6605,7 +6605,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -6617,7 +6617,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -6642,7 +6642,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -6651,7 +6651,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -6691,7 +6691,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -6724,7 +6724,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -6808,7 +6808,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -6836,7 +6836,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -6892,7 +6892,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -6954,11 +6954,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -6993,7 +6993,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -7052,7 +7052,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -7064,10 +7064,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -7297,7 +7297,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -7320,7 +7320,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -7338,14 +7338,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -7452,7 +7452,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -9367,7 +9367,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){

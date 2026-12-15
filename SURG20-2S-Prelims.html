@@ -321,7 +321,7 @@ window.__resources = window.__resources || {}; window.FIGURE_ASSETS = {};
 Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig:" + k] = window.__REVIEWER_FIGS[k]; window.FIGURE_ASSETS[k] = k; });
 </script>
 <script>
-// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
+// GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with cd dc-runtime && bun run build.
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -1053,7 +1053,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         style: hostStyle || { display: "contents" }
       } : null;
       if (!C) {
-        const error = urlBindable ? "x-import `from` cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
+        const error = urlBindable ? "x-import from cannot contain {{ \u2026 }} \u2014 module URLs are resolved at parse time; use a literal URL" : host.resolveExternalError(url, name);
         const ph = host.placeholder({
           key: wrapper ? void 0 : key,
           name,
@@ -1225,15 +1225,15 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         /** When a construct throws, remember the (class, registry.ver, props)
          *  triple so render-time reconcile doesn't re-attempt it on every parent
          *  re-render. A registry bump (new class, template, external module
-         *  resolving via bumpAll) changes `ver` and breaks the memo so an
+         *  resolving via bumpAll) changes ver and breaks the memo so an
          *  env-dependent constructor can self-heal. */
         __publicField(this, "__failedLogic", null);
         __publicField(this, "__failedUserProps", null);
         __publicField(this, "__failedVer", -1);
         /** Per-instance constructor error — kept here (not on the registry entry)
          *  so one instance's successful construct can't hide a sibling's failure,
-         *  and a construct can never wipe an eval error `updateJs` recorded on
-         *  `r.logicError`. */
+         *  and a construct can never wipe an eval error updateJs recorded on
+         *  r.logicError. */
         __publicField(this, "__ctorError", null);
         __publicField(this, "logic");
         this.__name = props.__name;
@@ -1258,7 +1258,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           info?.componentStack || ""
         );
       }
-      /** Instantiate the logic class (or the no-op base) and adopt `prevState`
+      /** Instantiate the logic class (or the no-op base) and adopt prevState
        *  over its initial state — used both at mount and on hot-swap. */
       __makeLogic(Logic, prevState) {
         const L = Logic || StreamableLogic;
@@ -1598,7 +1598,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
           Object.keys(mod),
           "window globals:",
           Object.keys(globals),
-          ". The module must `module.exports = {" + name + "}` or set `window." + name + "`."
+          ". The module must `module.exports = {" + name + "} or set window." + name + "`."
         );
       }
       return null;
@@ -2028,7 +2028,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
         const Cls = evalDcLogic(src);
         if (r.jsSeq !== seq) return;
         if (typeof Cls !== "function") {
-          r.logicError = name + ".dc.html: <script data-dc-script> must define `class Component extends DCLogic`";
+          r.logicError = name + ".dc.html: <script data-dc-script> must define class Component extends DCLogic";
         } else {
           r.logicError = null;
           r.Logic = Cls;
@@ -2202,11 +2202,11 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       /** Name of the component currently mounted as the page root — DC tools
        *  push their template-stream here when targeting "the open page". */
       __dcRootName: () => rootName,
-      /** Editor bridge — the encoded, `data-dc-tpl`-annotated template source.
+      /** Editor bridge — the encoded, data-dc-tpl-annotated template source.
        *  The host editor parses this into its own template DOM so it can map a
-       *  rendered node (carrying the same `data-dc-tpl`) back to the source
-       *  node that emitted it. Returns the encoded form (`sc-camel-*` attrs,
-       *  `<sc-raw-*>`/`<sc-helmet>` tags); the editor decodes on serialize. */
+       *  rendered node (carrying the same data-dc-tpl) back to the source
+       *  node that emitted it. Returns the encoded form (sc-camel-* attrs,
+       *  `<sc-raw-*>/<sc-helmet>` tags); the editor decodes on serialize. */
       __dcAnnotatedTemplate: (name) => runtime.annotatedTemplate(name),
       /** Editor bridge — the *original* (decoded) template source. */
       __dcTemplateSource: (name) => runtime.templateSource(name),
@@ -2216,7 +2216,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       },
       __dcRegistry: runtime.registry.entries,
       getDC: (name) => runtime.getDC(name),
-      // `DCLogic` is the documented base class name; `StreamableLogic` is the
+      // DCLogic is the documented base class name; StreamableLogic is the
       // implementation alias kept for any project that already references it.
       DCLogic: runtime.StreamableLogic,
       StreamableLogic: runtime.StreamableLogic
@@ -2265,7 +2265,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
  *                that's an ellipse — set equal width and height for a true
  *                circle.
  *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
+ *   mask         Any CSS clip-path value. Overrides shape — use this for
  *                hexagons, blobs, arbitrary polygons.
  *   fit          Initial framing baseline: cover | contain.   (default 'cover')
  *                cover starts the image filling the frame (overflow cropped);
@@ -3174,7 +3174,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     }
 
     // Reframing (pan/resize) is available on any filled slot — the user can
-    // always reposition/scale. `fit` only sets the initial baseline (see
+    // always reposition/scale. fit only sets the initial baseline (see
     // _geom): contain starts fully-visible, cover starts frame-filling.
     _reframes() {
       return this.hasAttribute('data-filled');
@@ -3203,7 +3203,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
       }
     }
 
-    // Baseline geometry, shared by clamp/apply/resize. `base` is the scale at
+    // Baseline geometry, shared by clamp/apply/resize. base is the scale at
     // view-scale s=1: cover = fill the frame (overflow on the looser axis),
     // contain = fit fully inside (letterboxed). Zooming a contain image past
     // s where it overflows naturally becomes a crop. Null until the img has
@@ -3305,7 +3305,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
     _render() {
       // Shape / mask. Presets use border-radius so the dashed ring can
       // follow the rounded outline; clip-path is only applied for an
-      // explicit `mask` (the ring is hidden there since a rectangle
+      // explicit mask (the ring is hidden there since a rectangle
       // dashed border chopped by an arbitrary polygon looks broken).
       const mask = this.getAttribute('mask');
       const shape = (this.getAttribute('shape') || 'rounded').toLowerCase();
@@ -3328,7 +3328,7 @@ Object.keys(window.__REVIEWER_FIGS).forEach(function(k){ window.__resources["fig
 
       // Content. The sidecar is also writable by the agent's write_file
       // tool, so its value isn't guaranteed canvas-originated — only accept
-      // data:image/ URLs from it. The `src` attribute is author-controlled
+      // data:image/ URLs from it. The src attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
@@ -3716,7 +3716,7 @@ window.ACRONYMS = {
   }
 
   // A samplex patch is subject-wide (same array on every module of the subject)
-  // unless it names a module `id`, in which case only that module gets it.
+  // unless it names a module id, in which case only that module gets it.
   function mergeSamplex(p){
     if(!p || !p.code || !p.samplex) return;
     if(window.__sxPractice) window.__sxPractice(p);
@@ -3730,7 +3730,7 @@ window.ACRONYMS = {
 
   // Additive quiz patch: appends items to an existing module's bank without
   // restating the module. Idempotent — every appended item carries the patch
-  // tag in `_p`, and a bank already holding that tag is left alone.
+  // tag in _p, and a bank already holding that tag is left alone.
   function mergeQuiz(p){
     if(!p || !p.code || !p.id || !p.tag) return;
     var list = window.SUBJECTS;
@@ -4000,13 +4000,13 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         {t:"note", label:"Source note", text:"References listed by the trans: notes from the discussion by Dr. Patrick Maglaya, and notes from Batch 2028. No book chapter was uploaded, so doubtful lines carry an AI suggests note checked against standard anatomy (Schwartz's Principles of Surgery, 11th ed, is the project's reference book)."},
         {t:"head", text:"Surface anatomy and auscultation areas"},
         {t:"figure", slot:"m3-f1", label:"Figure No. 1", caption:"Topographical representation of the heart and the heart valves on the chest wall.", describes:"Find the base of the heart above and the apex of the heart below and to the left. The labels mark the aortic semilunar valve, the pulmonary semilunar valve, the left AV (mitral) valve and the right AV (tricuspid) valve projected onto the sternum and ribs."},
-        {t:"prose", text:"The **apex of the heart** lies left of the sternum (mid-sternum) at the `4th–5th ICS` on the ~~mid-clavicular line~~. It is also known as the **mitral area**, and it is the site of the **point of maximal impulse (PMI)**, the spot where the beating apex is best felt against the chest wall."},
+        {t:"prose", text:"The **apex of the heart** lies left of the sternum (mid-sternum) at the 4th–5th ICS on the ~~mid-clavicular line~~. It is also known as the **mitral area**, and it is the site of the **point of maximal impulse (PMI)**, the spot where the beating apex is best felt against the chest wall."},
         {t:"table", title:"Auscultation areas of the precordium", head:["Area","Location"], rows:[
-          ["**Mitral area** (apex, PMI)","`4th–5th ICS`, left mid-clavicular line"],
-          ["**Aortic area**","`2nd ICS`, right parasternal border"],
-          ["**Pulmonic area**","`2nd ICS`, left parasternal border"],
-          ["**Erb's point**","`3rd ICS`, left parasternal border"],
-          ["**Tricuspid area**","`4th ICS`, left parasternal border"]
+          ["**Mitral area** (apex, PMI)","4th–5th ICS, left mid-clavicular line"],
+          ["**Aortic area**","2nd ICS, right parasternal border"],
+          ["**Pulmonic area**","2nd ICS, left parasternal border"],
+          ["**Erb's point**","3rd ICS, left parasternal border"],
+          ["**Tricuspid area**","4th ICS, left parasternal border"]
         ], widths:[42,58], pad:"snug", caption:"Only the aortic area sits on the right of the sternum."},
         {t:"head", text:"Actual case scenario: rebar through the heart"},
         {t:"figure", slot:"m3-f2", label:"Figure No. 2", caption:"Removal of a rebar that pierced the heart of a construction worker.", describes:"The operative photo shows the metal rod still in the chest and heart. It was left in place until sutures were ready, because the rod itself was plugging the wound."},
@@ -4038,10 +4038,10 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         ]},
         {t:"head", text:"Note: aortic aneurysm cutoffs"},
         {t:"table", title:"Aortic aneurysm size cutoffs", head:["Aneurysm","Cutoff"], rows:[
-          ["**Abdominal aortic aneurysm** (standard cutoff)","`≥ 5.5 cm`"],
-          ["**Thoracic aorta / aortic arch aneurysm**","`≥ 6.5 cm`"]
+          ["**Abdominal aortic aneurysm** (standard cutoff)","≥ 5.5 cm"],
+          ["**Thoracic aorta / aortic arch aneurysm**","≥ 6.5 cm"]
         ], widths:[66,34], align:["left","center"], pad:"snug"},
-        {t:"note", label:"AI suggests", text:"The trans gives the cutoffs without saying what they decide. In standard surgical teaching these are the diameters at which elective repair is advised. Many references put the ascending aorta threshold at about 5.5 cm and the descending thoracic aorta at about 6.0 to 6.5 cm, so the `6.5 cm` figure fits the descending thoracic aorta best. Check the lecturer's slide."},
+        {t:"note", label:"AI suggests", text:"The trans gives the cutoffs without saying what they decide. In standard surgical teaching these are the diameters at which elective repair is advised. Many references put the ascending aorta threshold at about 5.5 cm and the descending thoracic aorta at about 6.0 to 6.5 cm, so the 6.5 cm figure fits the descending thoracic aorta best. Check the lecturer's slide."},
         {t:"case", label:"Why?", prompt:"1. Why does an anterior stab wound to the chest hit the right ventricle more often than the left? 2. Why is the PMI felt at the apex and not over the base?", answer:"1. The heart is rotated so the RV sits directly behind the sternum while the LV is posterior and lateral. 2. The apex is the part of the LV that taps the chest wall in systole.", rationale:"Two levels: the rotation places the RV as the most anterior chamber, so a straight anterior path meets it first. The apex is formed by the left ventricle (mitral area) and moves forward against the 4th to 5th ICS with each contraction, while the base is anchored by the great vessels."}
       ]
     },
@@ -4057,8 +4057,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
           {t:"Pericardial space", sub:"Between the parietal and visceral layers, 10 to 15 mL of pericardial fluid"},
           {t:"Visceral layer of serous pericardium", sub:"Adheres to the outside of the heart"}
         ]},
-        {t:"prose", text:"The **pericardial space** lies between the parietal and visceral layers of the serous pericardium. It is filled with `10–15 mL` of **pericardial fluid**, whose function is to decrease the friction between the layers. **Pericardial effusion** is pericardial fluid `> 15 mL`."},
-        {t:"note", label:"AI suggests", text:"Many anatomy and cardiology references give normal pericardial fluid as about 15 to 50 mL. Keep the lecture's `10–15 mL` and `> 15 mL` for the exam, but know the wider range exists."},
+        {t:"prose", text:"The **pericardial space** lies between the parietal and visceral layers of the serous pericardium. It is filled with 10–15 mL of **pericardial fluid**, whose function is to decrease the friction between the layers. **Pericardial effusion** is pericardial fluid `> 15 mL`."},
+        {t:"note", label:"AI suggests", text:"Many anatomy and cardiology references give normal pericardial fluid as about 15 to 50 mL. Keep the lecture's 10–15 mL and `> 15 mL` for the exam, but know the wider range exists."},
         {t:"ai", title:"Foundation", items:[
           {p:"Refresher from 1st year anatomy, not from the trans. The visceral layer of serous pericardium is the same layer as the epicardium of the heart wall. Because the fibrous pericardium is inelastic, fluid that collects quickly in the space cannot stretch the sac outward, so the pressure is passed inward onto the thin-walled chambers. This is why the next sections link effusion to tamponade."}
         ]},
@@ -4101,10 +4101,10 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
           {label:"Left coronary artery (LCA)", nodes:[{t:"LCA", sub:"From the aortic sinus"},{t:"Circumflex artery (LCX)"},{t:"Anterior interventricular artery (LAD)", sub:"Widowmaker"}]}
         ]},
         {t:"key", label:"LAD, the widowmaker", text:"The **anterior interventricular artery (LAD)** is called the ==\"widowmaker\" artery==.", items:[
-          "Occlusion can cause a massive fatal MI with a `90%` mortality rate.",
+          "Occlusion can cause a massive fatal MI with a 90% mortality rate.",
           "**Coronary angiogram**: identifies where the blockage or stenosis is and how severe it is (especially in the LAD, RCA and LCX)."
         ]},
-        {t:"prose", text:"**Coronary dominance** (important) is defined by **which artery gives the PDA**. About `50%` of people are **RCA dominant**: in an RCA dominant heart, the RCA supplies the PDA."},
+        {t:"prose", text:"**Coronary dominance** (important) is defined by **which artery gives the PDA**. About 50% of people are **RCA dominant**: in an RCA dominant heart, the RCA supplies the PDA."},
         {t:"note", label:"AI suggests", text:"The trans puts RCA dominance at about 50% of people. Standard anatomy texts put right dominance at roughly 70 to 85% of people. The definition (dominance = which artery gives the PDA) is the safe exam point."},
         {t:"prose", text:"**Venous drainage**: heart capillaries → ~~coronary sinus~~ → **right atrium**."},
         {t:"note", label:"Links to", text:"MED20 and PATHO20 ischemic heart disease: the artery territories here explain which ECG leads and which wall an occlusion affects."},
@@ -4137,7 +4137,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       id: "m3-s5",
       title: "V. Pericardium Disorders",
       blocks: [
-        {t:"prose", text:"Pericardial disorders are very common in the Philippines because **tuberculosis** is endemic in `95%` of people in the country. Patients with tuberculosis are usually asymptomatic and without risk factors, but may suddenly become dyspneic. The **X-ray** may show pericardial effusion."},
+        {t:"prose", text:"Pericardial disorders are very common in the Philippines because **tuberculosis** is endemic in 95% of people in the country. Patients with tuberculosis are usually asymptomatic and without risk factors, but may suddenly become dyspneic. The **X-ray** may show pericardial effusion."},
         {t:"head", text:"Pericarditis"},
         {t:"prose", text:"**Pericarditis** is inflammation of the pericardium, characterized by the infiltration of the cellular and fibrous pericardium by inflammatory cells. **Pericardial effusion** is fluid accumulation, and **pericardial empyema** is pus accumulation (rarely happens). Causes are **trauma**, **tumor**, and **viral or bacterial infection**."},
         {t:"note", label:"AI suggests", text:"The trans writes \"Inflammation of the heart\". Pericarditis is inflammation of the **pericardium**, as its own next line (infiltration of the pericardium by inflammatory cells) shows."},
@@ -4157,7 +4157,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
           {t:"Restlessness"}
         ]},
         {t:"table", title:"Complications and treatment of pericarditis", head:["Complications","Treatment"], rows:[
-          ["**Pericardial effusion**: water in the pericardial sac (more than `10–15 cc`)","**Antibiotics**, **pain medications**, **anti-inflammatory medications**"],
+          ["**Pericardial effusion**: water in the pericardial sac (more than 10–15 cc)","**Antibiotics**, **pain medications**, **anti-inflammatory medications**"],
           ["**Cardiac tamponade**: when the fluid compresses the heart, it collapses the right atrium and ventricle","**Pericardiocentesis** for cardiac tamponade"]
         ], widths:[55,45], pad:"snug", noFolders:true},
         {t:"head", text:"Cardiac tamponade"},
@@ -4178,7 +4178,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
           {slot:"m3-f8", label:"Figure No. 8", caption:"Prolapsed mitral valve.", describes:"The mitral leaflet bulges back into the left atrium."},
           {slot:"m3-f9", label:"Figure No. 9", caption:"Normal and prolapsed mitral valve.", describes:"Compare the normal closure, where the leaflets meet, with the prolapsed closure, where a cusp folds back into the atrium and leaves a gap."}
         ]},
-        {t:"prose", text:"In **mitral valve prolapse (MVP)**, the flaps of the mitral valve extend back into the left atrium, causing leakage. The prolapse is caused by **torn chordae tendineae** (usually due to ~~Streptococcal~~ infections). MVP has a mostly **genetic basis** and affects `1 in 20` people."},
+        {t:"prose", text:"In **mitral valve prolapse (MVP)**, the flaps of the mitral valve extend back into the left atrium, causing leakage. The prolapse is caused by **torn chordae tendineae** (usually due to ~~Streptococcal~~ infections). MVP has a mostly **genetic basis** and affects 1 in 20 people."},
         {t:"prose", text:"Normally, the anterior and posterior leaflets of the valve come together when the valve closes. When a chord ruptures due to ~~vegetation~~, the valve cannot close, which reverses the forward flow of blood and causes **regurgitation**. The cusp of the valve should fold inward, but in MVP it prolapses into the atrium, forming a space in between that lets blood go back."},
         {t:"note", label:"AI suggests", text:"Standard pathology describes primary MVP as myxomatous degeneration of the leaflets and chordae, while a ruptured chord (for example from endocarditis) gives a flail leaflet. The trans line on torn chordae tendineae from Streptococcal infections fits the flail-leaflet mechanism. Keep the trans line for the exam and the genetic basis as the main cause."},
         {t:"table", title:"Mitral valve prolapse at a glance", head:["Signs and symptoms","Treatment"], rows:[
@@ -4281,7 +4281,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         ]},
         {t:"head", text:"Atrioventricular septal defect (AVSD)"},
         {t:"figure", slot:"m3-f16", label:"Figure No. 16", caption:"Atrioventricular septal defect.", describes:"One large central defect involves the lower atrial septum, the upper ventricular septum and the AV valves together."},
-        {t:"prose", text:"**AVSD** is the failure of ~~endocardial cushion~~ development, resulting in defects of the atrial septum, ventricular septum and atrioventricular valves. Hallmark clinical findings: **early-onset heart failure in infancy**, poor feeding, tachypnea, failure to thrive, and a murmur of AV valve regurgitation (often holosystolic). Diagnosis: **echocardiography** (gold standard), and on ECG ==left axis deviation== (classic for AVSD). Treatment: **early surgical repair** (usually within the first `6 months`), with medical therapy only as temporary stabilization."},
+        {t:"prose", text:"**AVSD** is the failure of ~~endocardial cushion~~ development, resulting in defects of the atrial septum, ventricular septum and atrioventricular valves. Hallmark clinical findings: **early-onset heart failure in infancy**, poor feeding, tachypnea, failure to thrive, and a murmur of AV valve regurgitation (often holosystolic). Diagnosis: **echocardiography** (gold standard), and on ECG ==left axis deviation== (classic for AVSD). Treatment: **early surgical repair** (usually within the first 6 months), with medical therapy only as temporary stabilization."},
         {t:"head", text:"Tetralogy of Fallot (TOF)"},
         {t:"figure", slot:"m3-f17", label:"Figure No. 17", caption:"Tetralogy of Fallot.", describes:"Hand-drawn labels mark the narrowed pulmonary outflow, the overriding aorta, the VSD and the thickened right ventricular wall."},
         {t:"prose", text:"**TOF** is a cyanotic congenital heart disease caused by ==anterosuperior displacement of the infundibular septum==, leading to right-to-left shunting. Its four components are below, and pulmonary stenosis is the key determinant of severity."},
@@ -4386,8 +4386,8 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
         {t:"key", label:"Must remember", items:[
           "Penetrating anterior chest wound → **right ventricle** (directly behind the sternum).",
           "Impaled object → leave it in until sutures are ready (it acts as a tamponade).",
-          "Pericardial fluid `10–15 mL` → effusion when `> 15 mL` → tamponade collapses the right atrium.",
-          "Coronary dominance → whichever artery gives the **PDA**. LAD → widowmaker, `90%` mortality.",
+          "Pericardial fluid 10–15 mL → effusion when `> 15 mL` → tamponade collapses the right atrium.",
+          "Coronary dominance → whichever artery gives the **PDA**. LAD → widowmaker, 90% mortality.",
           "SVC mass → SA node affected → heart block.",
           "PDA → machinery murmur. ASD → fixed wide split S2. VSD → harsh holosystolic murmur. AVSD → left axis deviation.",
           "TOF → boot-shaped heart. TGV → egg-on-a-string. Coarctation → figure-of-3 and rib notching.",
@@ -4398,12 +4398,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   ],
   summary: [
     "## I. Heart Anatomy and Basic Functions",
-    "**Apex of the heart** → `4th–5th ICS` left mid-clavicular line",
+    "**Apex of the heart** → 4th–5th ICS left mid-clavicular line",
     "- Mitral area, site of the PMI",
-    "Aortic area → `2nd ICS` right parasternal border",
-    "Pulmonic area → `2nd ICS` left parasternal border",
-    "Erb's point → `3rd ICS` left parasternal border",
-    "Tricuspid area → `4th ICS` left parasternal border",
+    "Aortic area → 2nd ICS right parasternal border",
+    "Pulmonic area → 2nd ICS left parasternal border",
+    "Erb's point → 3rd ICS left parasternal border",
+    "Tricuspid area → 4th ICS left parasternal border",
     "Right atrium receives deoxygenated blood from the SVC and IVC",
     "Left atrium receives oxygenated blood from the pulmonary veins",
     "Pulmonary circulation → right atrium, tricuspid valve, right ventricle, pulmonary semilunar valve, pulmonary arteries, lungs",
@@ -4411,12 +4411,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "Aortic arch curves posteriorly → descending aorta runs along the back of the heart",
     "Rebar case → rod acts as a tamponade, have sutures ready before removal",
     "- Patient survived surgery, developed infective endocarditis after 2 weeks, eventually died",
-    "Abdominal aortic aneurysm cutoff → `≥ 5.5 cm`",
-    "Thoracic aorta or aortic arch aneurysm → `≥ 6.5 cm`",
+    "Abdominal aortic aneurysm cutoff → ≥ 5.5 cm",
+    "Thoracic aorta or aortic arch aneurysm → ≥ 6.5 cm",
     "## II. Coverings and Walls",
     "**Fibrous pericardium** → tough, loose-fitting, inelastic",
     "**Serous pericardium** → parietal layer lines the fibrous pericardium, visceral layer adheres to the heart",
-    "Pericardial space → `10–15 mL` of fluid that decreases friction",
+    "Pericardial space → 10–15 mL of fluid that decreases friction",
     "Pericardial effusion → fluid `> 15 mL`",
     "**Epicardium** → outermost, most blood vessels",
     "**Myocardium** → contractile layer, intercalated discs with gap junctions make a syncytium",
@@ -4429,7 +4429,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "RCA and LCA → first branches off the aorta, from the aortic sinuses",
     "- RCA branches → right marginal artery and PDA",
     "- LCA branches → circumflex (LCX) and LAD",
-    "LAD → widowmaker, `90%` mortality",
+    "LAD → widowmaker, 90% mortality",
     "Coronary dominance → which artery gives the PDA",
     "Most coronary blood flow → left ventricle",
     "Coronary angiogram → where the blockage is and how severe",
@@ -4454,7 +4454,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "Incompetent valve → backflow into the previous chamber",
     "Stenosed valve → narrowed, slows outflow",
     "**Mitral valve prolapse** → leaflet extends back into the left atrium",
-    "- Torn chordae tendineae, mostly genetic, `1 in 20` people",
+    "- Torn chordae tendineae, mostly genetic, 1 in 20 people",
     "- Mostly asymptomatic, chest pain, fatigue, treated by valvuloplasty",
     "**Aortic regurgitation** → LV volume overload, hypertrophy, dilation, dilated cardiomyopathy",
     "- Common in the elderly, complication myocardial ischemia, treated by valvuloplasty",
@@ -4477,7 +4477,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     "VSD → harsh holosystolic murmur at the left lower sternal border",
     "- Small → louder murmur and often closes, large → softer murmur and heart failure",
     "- Do not close if Eisenmenger syndrome has developed",
-    "AVSD → endocardial cushion failure, left axis deviation, repair within `6 months`",
+    "AVSD → endocardial cushion failure, left axis deviation, repair within 6 months",
     "TOF → VSD, pulmonary stenosis, overriding aorta, RV hypertrophy",
     "- Boot-shaped heart, squatting relieves cyanosis",
     "- Tet spell → knee-chest, oxygen, morphine, beta-blocker",
@@ -4510,9 +4510,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   quiz: [
     {key:"exam", label:"Recall and Understanding", items:[
       {q:"Where is the pulmonic area auscultated?", lvl:1, opts:["2nd ICS, right parasternal border","2nd ICS, left parasternal border","3rd ICS, left parasternal border","4th ICS, left parasternal border"], a:1,
-       r:"The **pulmonic area** is the `2nd ICS`, left parasternal border. (Sec. I)", w:["This is the aortic area.","","This is Erb's point.","This is the tricuspid area."]},
+       r:"The **pulmonic area** is the 2nd ICS, left parasternal border. (Sec. I)", w:["This is the aortic area.","","This is Erb's point.","This is the tricuspid area."]},
       {q:"Which auscultation area is also the site of the point of maximal impulse?", lvl:1, opts:["Erb's point","Aortic area","Tricuspid area","Mitral area"], a:3,
-       r:"The **apex of the heart** is the **mitral area** and the site of the **PMI**, at the `4th–5th ICS` mid-clavicular line. (Sec. I)", w:["Erb's point is the 3rd ICS left parasternal border, not the apex.","The aortic area is the 2nd ICS right parasternal border.","The tricuspid area is the 4th ICS left parasternal border.",""]},
+       r:"The **apex of the heart** is the **mitral area** and the site of the **PMI**, at the 4th–5th ICS mid-clavicular line. (Sec. I)", w:["Erb's point is the 3rd ICS left parasternal border, not the apex.","The aortic area is the 2nd ICS right parasternal border.","The tricuspid area is the 4th ICS left parasternal border.",""]},
       {q:"Which chamber receives oxygenated blood from the lungs?", lvl:1, opts:["Left atrium","Right atrium","Right ventricle","Left ventricle"], a:0,
        r:"The **left atrium** receives oxygenated blood via the pulmonary veins. (Sec. I)", w:["","The right atrium receives deoxygenated blood from the vena cavae.","The right ventricle pumps blood to the pulmonary artery.","The left ventricle pumps blood into the aorta."]},
       {q:"In the pulmonary circulation, which structure comes right after the right ventricle?", lvl:1, opts:["Tricuspid valve","Pulmonary veins to the left atrium","Pulmonary semilunar valve","Bicuspid valve"], a:2,
@@ -4522,9 +4522,9 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {q:"In the rebar case, why was the rod not removed immediately?", lvl:2, opts:["It was holding the ribs in place","It prevented air from entering the chest","It was too deep to reach safely","It was acting as a tamponade"], a:3,
        r:"The rod **acts as a tamponade**, so sutures must be ready before removal. (Sec. I)", w:["The trans never mentions the rod holding the ribs.","Air entry is not the reason given.","The rod was removed in the operation, so depth was not the issue.",""]},
       {q:"What is the trans's standard cutoff for an abdominal aortic aneurysm?", lvl:1, opts:["≥ 4.5 cm","≥ 6.5 cm","≥ 5.5 cm","≥ 7.5 cm"], a:2,
-       r:"Abdominal aortic aneurysm standard cutoff: `≥ 5.5 cm`. (Sec. I)", w:["This value is not given in the trans.","This is the thoracic aorta or arch cutoff.","","This value is not given in the trans."]},
+       r:"Abdominal aortic aneurysm standard cutoff: ≥ 5.5 cm. (Sec. I)", w:["This value is not given in the trans.","This is the thoracic aorta or arch cutoff.","","This value is not given in the trans."]},
       {q:"What is the function of pericardial fluid?", lvl:1, opts:["Decrease friction between the layers","Nourish the outer myocardium","Conduct impulses down to the ventricles","Absorb blood from the coronary sinus"], a:0,
-       r:"The `10–15 mL` of fluid exists to decrease the friction between the layers. (Sec. II)", w:["","Nourishment comes from the coronary arteries.","Conduction is the job of the conduction system.","The coronary sinus drains into the right atrium."]},
+       r:"The 10–15 mL of fluid exists to decrease the friction between the layers. (Sec. II)", w:["","Nourishment comes from the coronary arteries.","Conduction is the job of the conduction system.","The coronary sinus drains into the right atrium."]},
       {q:"Which layer of the serous pericardium adheres to the outside of the heart?", lvl:1, opts:["Fibrous layer","Parietal layer","Endocardial layer","Visceral layer"], a:3,
        r:"The **visceral layer** adheres to the outside of the heart. (Sec. II)", w:["The fibrous pericardium is the outer sac, not serous.","The parietal layer lines the fibrous pericardium.","The endocardium lines the inside of the heart.",""]},
       {q:"What allows cardiac muscle cells to work as a syncytium?", lvl:2, opts:["Trabeculae","Gap junctions","Chordae tendineae","Papillary muscles"], a:1,
@@ -4538,7 +4538,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {q:"Coronary dominance is defined by which artery gives the:", lvl:1, opts:["Circumflex artery","Right marginal artery","Anterior interventricular artery","Posterior interventricular artery"], a:3,
        r:"Dominance = which artery gives the **PDA** (posterior interventricular artery). (Sec. III)", w:["The LCX is a branch of the LCA in everyone.","The right marginal is an RCA branch, not the definition.","The LAD is an LCA branch in everyone.",""]},
       {q:"Which artery is called the widowmaker?", lvl:1, opts:["LAD","RCA","LCX","PDA"], a:0,
-       r:"The **LAD** is the widowmaker: occlusion can cause a massive fatal MI with `90%` mortality. (Sec. III)", w:["","The RCA supplies the right side and the PDA in RCA dominance.","The LCX is the other LCA branch.","The PDA is the posterior branch."]},
+       r:"The **LAD** is the widowmaker: occlusion can cause a massive fatal MI with 90% mortality. (Sec. III)", w:["","The RCA supplies the right side and the PDA in RCA dominance.","The LCX is the other LCA branch.","The PDA is the posterior branch."]},
       {q:"Where does cardiac venous blood drain?", lvl:1, opts:["Coronary sinus to the left atrium","Coronary sinus to the right atrium","Aortic sinus to the right atrium","Pulmonary veins to the left atrium"], a:1,
        r:"Heart capillaries → **coronary sinus** → **right atrium**. (Sec. III)", w:["The coronary sinus does not drain into the left atrium.","","The aortic sinuses give rise to the coronary arteries.","Pulmonary veins carry blood from the lungs."]},
       {q:"Which is the correct order of electrical flow?", lvl:1, opts:["AV node, SA node, bundle of His, Purkinje fibers","SA node, bundle of His, AV node, Purkinje fibers","SA node, AV node, bundle of His, Purkinje fibers","SA node, AV node, Purkinje fibers, bundle of His"], a:2,
@@ -4554,7 +4554,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {q:"What is an incompetent valve?", lvl:1, opts:["A narrowed valve slowing outflow","A valve that allows backflow","A valve fused to the septum","A valve with a missing cusp"], a:1,
        r:"An **incompetent valve** leaks and allows backflow into the previous chamber. (Sec. VI)", w:["This describes a stenosed valve.","","Fusion to the septum is not a trans category.","A missing cusp is not the definition given."]},
       {q:"What is the trans's stated prevalence of mitral valve prolapse?", lvl:1, opts:["1 in 5 people","1 in 50 people","1 in 100 people","1 in 20 people"], a:3,
-       r:"MVP is mostly genetic and affects `1 in 20` people. (Sec. VI)", w:["Not the trans figure.","Not the trans figure.","Not the trans figure.",""]},
+       r:"MVP is mostly genetic and affects 1 in 20 people. (Sec. VI)", w:["Not the trans figure.","Not the trans figure.","Not the trans figure.",""]},
       {q:"In CAD, what is the angioplasty stent for?", lvl:2, opts:["Holding the artery open","Bypassing the blocked segment","Dissolving the clot","Harvesting a vein graft"], a:0,
        r:"The metal coil (**stent**) is deployed across the blockage to hold the artery open. (Sec. VII)", w:["","Bypassing is what a CABG graft does.","The trans does not describe the stent dissolving clots.","Harvesting a vessel is part of CABG."]},
       {q:"Which classic ECG finding points to AVSD?", lvl:1, opts:["Right axis deviation","RBBB","Left axis deviation","Single loud S2"], a:2,
@@ -4634,13 +4634,13 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {q:"An ASD patient's echo shows a sinus venosus defect. Which treatment?", lvl:3, opts:["Surgical repair","Transcatheter closure","Indomethacin","No intervention"], a:0,
        r:"Pattern: same class, one discriminator. Primum or sinus venosus → **surgical repair**. (Sec. VIII)", w:["","Transcatheter closure is preferred for secundum.","Indomethacin is for PDA.","A significant shunt needs closure."]},
       {q:"An infant with AVSD is stabilized with medicines. Which is the definitive plan?", lvl:3, opts:["Medical therapy for life","Wait until school age","Repair within the first 6 months","Transcatheter closure in adulthood"], a:2,
-       r:"Pattern: safety and timing. Early surgical repair, usually within the first `6 months`. Medical therapy is only temporary. (Sec. VIII)", w:["Medical therapy is only temporary stabilization.","Repair is early.","","AVSD is repaired surgically and early."]},
+       r:"Pattern: safety and timing. Early surgical repair, usually within the first 6 months. Medical therapy is only temporary. (Sec. VIII)", w:["Medical therapy is only temporary stabilization.","Repair is early.","","AVSD is repaired surgically and early."]},
       {q:"A neonate with preductal coarctation becomes shocky as the duct closes. Which drug most directly helps?", lvl:4, opts:["Indomethacin","Beta-blocker","Morphine","Prostaglandin E1"], a:3,
        r:"Pattern: cause-directed. Duct-dependent coarctation → **prostaglandin E1**. (Sec. IX)", w:["Indomethacin closes the duct.","Beta-blockers are for Tet spells.","Morphine is for Tet spells.",""]},
       {q:"An adult has hypertension in the arms only. Which coarctation type is most common?", lvl:2, opts:["Preductal","Postductal","Infantile","Duct-dependent"], a:1,
        r:"Pattern: same class, one discriminator. **Postductal (adult)** is the most common. (Sec. IX)", w:["Preductal is the severe infantile form.","","Infantile is the preductal form.","Duct-dependent describes preductal."]},
       {q:"A patient with chest pain on exertion has a blocked LAD on angiogram. Why is this lesion feared?", lvl:3, opts:["It drains into the right atrium","It supplies only the SA node","It usually causes heart block","It can cause a massive fatal MI"], a:3,
-       r:"Pattern: anatomy to consequence. The **LAD** is the widowmaker, `90%` mortality. (Sec. III)", w:["Drainage is by the coronary sinus.","The trans does not say it supplies only the SA node.","Heart block is linked to SA node injury.",""]},
+       r:"Pattern: anatomy to consequence. The **LAD** is the widowmaker, 90% mortality. (Sec. III)", w:["Drainage is by the coronary sinus.","The trans does not say it supplies only the SA node.","Heart block is linked to SA node injury.",""]},
       {q:"An angiogram is ordered. What is it for?", lvl:2, opts:["Locating blockage and severity","Measuring pericardial fluid","Assessing the valve leaflets","Mapping the conduction system"], a:0,
        r:"Pattern: test purpose. The **coronary angiogram** shows where the blockage is and how severe it is. (Sec. III)", w:["","Pericardial fluid is seen on echo.","Valves are seen on echo.","Conduction is not imaged by angiogram."]},
       {q:"In a heart where the LCX gives the PDA, which statement is true?", lvl:3, opts:["It is RCA dominant","It has no dominant artery","It is left dominant","It lacks a PDA"], a:2,
@@ -4709,7 +4709,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
   tables:[
     {title:"Coronary arteries", head:["Artery","Branches","Key point"], rows:[
       ["**RCA**","Right marginal artery, PDA","Supplies the PDA when RCA dominant"],
-      ["**LCA**","Circumflex (LCX), LAD","LAD is the widowmaker, `90%` mortality"]
+      ["**LCA**","Circumflex (LCX), LAD","LAD is the widowmaker, 90% mortality"]
     ]},
     {title:"Conduction system", head:["Structure","Location or role"], rows:[
       ["**SA node**","Pacemaker, right atrium near the SVC opening"],
@@ -4721,7 +4721,7 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       ["**PDA**","Machinery murmur, bounding pulses, wide pulse pressure","Echo","Indomethacin or ibuprofen (preterm), transcatheter closure or ligation"],
       ["**ASD**","Fixed wide split S2, systolic ejection murmur","Echo, right axis deviation, RBBB","Transcatheter (secundum), surgery (primum, sinus venosus)"],
       ["**VSD**","Harsh holosystolic murmur, left lower sternal border","Echo","Small closes spontaneously, large surgical repair, not if Eisenmenger"],
-      ["**AVSD**","Early heart failure, AV regurgitation murmur","Echo, left axis deviation","Surgery within the first `6 months`"]
+      ["**AVSD**","Early heart failure, AV regurgitation murmur","Echo, left axis deviation","Surgery within the first 6 months"]
     ]},
     {title:"Cyanotic and duct-dependent lesions", head:["Lesion","Defect","X-ray or key sign","Treatment"], rows:[
       ["**TOF**","VSD, pulmonary stenosis, overriding aorta, RVH","Boot-shaped heart","Knee-chest, oxygen, morphine, beta-blocker, surgery in infancy"],
@@ -6846,7 +6846,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
    REVIEWER SHELL — engine. Do not edit below the SUBJECT object.
    Per subject, replace ONLY the SUBJECT object.
 
-   Block types allowed inside a section's `blocks` array:
+   Block types allowed inside a section's blocks array:
      {t:'head',  text}
      {t:'prose', text}                        **violet** ~~teal~~ inline
      {t:'list',  items:[str]}
@@ -6858,7 +6858,7 @@ function PKEY(k){ return "reviewer:" + PERIOD + ":" + k; }
      {t:'test',  name, kind, subtitle, rows:[[label,value]], caption}
      {t:'case',  label, prompt, findings:[[label,value]], answer, rationale}
    ============================================================ */
-/* School subject colours — set `accent` to match the subject:
+/* School subject colours — set accent to match the subject:
      Pharmacology .................. PHARM20 .... #5D3FD3
      Medicine ...................... MED20 ...... #C41E3A
      General and Systemic Pathology  PATHO20 .... #0F52BA
@@ -6927,7 +6927,7 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"**Head** is a subtopic heading inside a section — it breaks a long section into named parts without creating a new section. **Prose** is the default block for running explanation. Both examples appear immediately below."},
         {t:"head", text:"This is a head block"},
-        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, `2 g q12h` for dosing, and end-of-sentence pills. {MK}"},
+        {t:"prose", text:"This is a prose block. It carries inline marks: **legend A** for drugs and key terms, ~~legend B~~ for enzymes and organisms, 2 g q12h for dosing, and end-of-sentence pills. {MK}"},
         {t:"note", label:"How to ask", text:"\"add a heading for X\" · \"write this as prose\""}
       ]
     },
@@ -6939,7 +6939,7 @@ var TEMPLATE_MOD = {
         {t:"list", items:[
           "First item — a **named term** with its explanation.",
           "Second item — enzymes and organisms take ~~legend B~~.",
-          "Third item — a value renders as `1 g daily`."
+          "Third item — a value renders as 1 g daily."
         ]},
         {t:"note", label:"How to ask", text:"\"make these bullets\" · \"list these out\""}
       ]
@@ -6964,7 +6964,7 @@ var TEMPLATE_MOD = {
         {t:"table", head:["Column one","Column two","Column three"], rows:[
           ["**A named drug**","Its mechanism","Its clinical use"],
           ["**A second drug**","A different mechanism","A different use"],
-          ["**A third drug**","~~enzyme target~~","Dose `500 mg q8h`"]
+          ["**A third drug**","~~enzyme target~~","Dose 500 mg q8h"]
         ], caption:"The caption tells the reader which column carries the discrimination."},
         {t:"note", label:"How to ask", text:"\"type this out as a table\" · \"table with columns A, B, C\""}
       ]
@@ -6973,7 +6973,7 @@ var TEMPLATE_MOD = {
       id: "tpl-profile",
       title: "Profile cards",
       blocks: [
-        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. `kind` sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no `kind` is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
+        {t:"prose", text:"One named drug, organism, lab test or physical exam sign profiled on its own card. Use a table or comparison card instead when several are compared side by side. kind sets the header colour: Drug purple, Causative agent (Bacteria, Virus, Fungi, Parasite, Prion, Toxin) berry, Disease (Disorder, Syndrome, Condition, Lesion, Tumor, Defect) blue, Test green, Sign (PE, Maneuver) red; the card outline follows the same colour; any other kind takes the subject accent. An entity with no kind is read as Drug only if it has coverage, ADME or drug rows (Mechanism, Dose, Adverse effects); otherwise Disease."},
         {t:"entity", kind:"Drug", name:"Vancomycin", subtitle:"Glycopeptide · IV (oral for ~~C. difficile~~)",
           covers:["Gram +","MRSA","C. difficile"], misses:["Gram −"],
           rows:[
@@ -7013,7 +7013,7 @@ var TEMPLATE_MOD = {
           ["Pitfall","Often negative in the elderly"]
         ]},
         {t:"note", label:"Row colours", text:"The row label picks the colour. Teal core: Principle, Mechanism, Definition. Slate procedure: Method, Technique, Specimen, Medium, Stain, Position. Green clinical: Uses, Indications, Treatment, Drug of choice. Purple PK: Absorption, Distribution, Metabolism, Excretion, Half-life, Route, Dose. Blue interpretation: Interpretation, Diagnosis, Indicates, Sensitivity, Specificity. Plum biology: Morphology, Virulence, Colony, Habitat, Transmission, Disease. Amber caution: Limitation, Resistance, Interactions, False positives, Pitfall. Rust danger: Toxicity, Adverse effects, Contraindications. Gold strip: Note, Pearl, or the caption. Gray: anything else. The higher-risk colour wins a tie; force one with a third item, e.g. `[\"Pearl\",\"…\",\"danger\"]`."},
-        {t:"note", label:"Row rules", text:"`covers`/`misses` become chips. Write all four ADME rows; they group into one grid. Method or Technique written `1. … 2. … 3. …` becomes numbered steps. Tests and signs carry both Positive and Negative rows as `seen → meaning`; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
+        {t:"note", label:"Row rules", text:"covers/misses become chips. Write all four ADME rows; they group into one grid. Method or Technique written 1. … 2. … 3. … becomes numbered steps. Tests and signs carry both Positive and Negative rows as seen → meaning; the arrow splits them into the results grid. {MK} in the Note or caption raises the Must know tag. One takeaway per card; leave out any row the source lacks."},
         {t:"note", label:"How to ask", text:"\"profile this drug\" · \"make this a test card\" · \"sign card for Murphy's\""}
       ]
     },
@@ -7046,7 +7046,7 @@ var TEMPLATE_MOD = {
           {label:"Second route", steps:["Shared starting point","~~Second mechanism~~","Its consequence","**Same end result**"]},
           {label:"Third route", steps:["Shared starting point","~~Third mechanism~~","Its consequence","**Same end result**"]}
         ], note:"Each column carries its own full path from start to end, so the routes can be read down rather than across. Use this when the paths are long enough that the horizontal version would wrap."},
-        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a `fig` to the mech block — the flowchart stays on the left."},
+        {t:"prose", text:"A flowchart can also carry a figure beside it, equal height, when the two are read against each other. Add a fig to the mech block — the flowchart stays on the left."},
         {t:"mech", title:"Flowchart with a figure beside it", steps:[
           "Trigger",
           "~~The target~~",
@@ -7130,7 +7130,7 @@ var TEMPLATE_MOD = {
         {t:"figtext",
           fig:{slot:"tpl-demo", label:"Figure No. N", caption:"The figure being explained.", describes:"What to look at first."},
           head:"The heading on the text side",
-          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and `values`.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
+          paras:["The first paragraph, which takes the full rich-text syntax — **terms**, ~~second-legend terms~~ and values.","A second paragraph. Longer than three, or anything needing a list, table or mechanism, belongs in separate full-width blocks."]
         },
         {t:"figtext", side:"right",
           head:"The mirror: figure on the right",
@@ -7158,7 +7158,7 @@ var TEMPLATE_MOD = {
       id: "tpl-flow",
       title: "Flow diagrams",
       blocks: [
-        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic `ic` letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with `style`. Only the looks on this page are used."},
+        {t:"prose", text:"Ordered steps. Three, five or six single-track steps render as **chevron step columns**; exactly four render as **big numbers**; one or two render as **vertical steps** and seven or more as a **vertical metro line**; nodes with mnemonic ic letters render as **letter bands**. Groups give two labelled tracks, and zones give colour-coded triage rows. **Metro**, **vertical steps**, **vertical metro**, **stacked numbers** and **step pills** are opt-in with style. Only the looks on this page are used."},
         {t:"flow", label:"Diagram 1", title:"Step columns (3 to 6 steps)", nodes:[
           {t:"First step", sub:"What happens here"},
           {t:"Second step", sub:"What follows"},
@@ -7214,7 +7214,7 @@ var TEMPLATE_MOD = {
       id: "tpl-checks",
       title: "Sign grids and bands",
       blocks: [
-        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (`ic`) or `style:\"letters\"` give **letter bands**; any flow look above can be set with `style`."},
+        {t:"prose", text:"A set of signs, criteria or factors. **Accent** is a plain set or count-based rule; **danger** means any one sign is serious and renders pink. With no style it renders as the **compact sheet**, numbered top to bottom; **danger** turns the sheet pink. Mnemonic letters (ic) or `style:\"letters\" give **letter bands**; any flow look above can be set with style`."},
         {t:"table", groups:[["",1],["Urine",3],["Blood",2]], head:["Drug class","NaCl","K⁺","Ca²⁺","K⁺","pH"], rows:[
           ["Loop diuretics","↑↑↑","↑","↑","↓","↑"],
           ["Thiazides","↑↑","↑","↓","↓","↑"],
@@ -7276,11 +7276,11 @@ var TEMPLATE_MOD = {
       id: "tpl-review",
       title: "Final Review",
       blocks: [
-        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as `X → Y` pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
-        {t:"note", label:"Cram sheet bullets", text:"The module `summary` is the complete final cram. Each `## Heading` is a card. A line starting `- ` is demoted one level under the line above it, and `-- ` two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: `## Commonly confused` with `A vs B` lines."},
+        {t:"prose", text:"The last section of every module, titled with its roman numeral and **Final Review**, holding one key card of 6 to 8 must-remember lines. Written as X → Y pairings with the numbers that get asked. The shell does not show it as a study section: its lines open the cram sheet (Also remember) as the **Must remember** card. Any non-key blocks in the section stay in the study view."},
+        {t:"note", label:"Cram sheet bullets", text:"The module summary is the complete final cram. Each ## Heading is a card. A line starting -  is demoted one level under the line above it, and --  two levels, so an entity is the parent line and its features sit beneath it. No semicolons; every high-yield fact in the module belongs here. Last card: ## Commonly confused with A vs B lines."},
         {t:"key", label:"Must remember", items:[
           "First must-remember line → its answer.",
-          "Second line with a cut-off `≥ 2`.",
+          "Second line with a cut-off ≥ 2.",
           "Third line naming the **discriminator**.",
           "A fourth, up to eight in total."
         ]},
@@ -7315,7 +7315,7 @@ var TEMPLATE_MOD = {
       id: "tpl-auto",
       title: "Auto-styled diagrams",
       blocks: [
-        {t:"prose", text:"The shell picks these layouts from the data shape. No `style` is set on any block below."},
+        {t:"prose", text:"The shell picks these layouts from the data shape. No style is set on any block below."},
         {t:"flow", label:"Diagram 1", title:"Four steps become big numbers", nodes:[{t:"Assess", sub:"History and exam"},{t:"Classify", sub:"Match the first row"},{t:"Treat", sub:"Per classification"},{t:"Follow up", sub:"Return date"}]},
         {t:"flow", label:"Diagram 2", title:"Three or five to six steps become step columns", nodes:[{t:"Attachment", sub:"Adhesins bind host"},{t:"Invasion", sub:"Crosses the barrier"},{t:"Spread", sub:"Blood or lymph"}]},
         {t:"checks", label:"Diagram 3", title:"Checks with no style: compact sheet", items:[{t:"Fever", sub:"Above 38 °C"},{t:"Rash", sub:"Palms and soles"},{t:"Lymphadenopathy", sub:"Generalized"},{t:"Mucous patches", sub:"Oral or genital"}]},
@@ -7374,7 +7374,7 @@ var TEMPLATE_MOD = {
       id: "tpl-doc",
       title: "Doc said",
       blocks: [
-        {t:"prose", text:"A `note` whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
+        {t:"prose", text:"A note whose label names the lecturer (\"Doc said\", \"According to Doc\", \"Doc's note\", \"Lecturer\") renders as a compact white quote card, label as the headline, with cut-out quote marks at the top-right and bottom-left corners. Use it for the lecturer's own words, emphasis and asides."},
         {t:"note", label:"Doc said", text:"What the lecturer stressed, in a sentence or two. **Key terms** stay bold."},
         {t:"note", label:"According to Doc", text:"A second example, so the card can be compared across lengths. Longer quotes wrap beside the mark on desktop and phone alike."},
         {t:"note", label:"How to ask", text:"\"make this a Doc said card\" \u00b7 \"label it According to Doc\""}
@@ -7386,10 +7386,10 @@ var TEMPLATE_MOD = {
       blocks: [
         {t:"prose", text:"These work inside every block above."},
         {t:"table", head:["Mark","Written as","Used for"], rows:[
-          ["**Legend A**","`**term**`","Drugs, agents and key terms"],
-          ["~~Legend B~~","`~~term~~`","Enzymes, organisms and mechanisms"],
-          ["==Highlight==","`==term==`","Anything you want to stand out on the page"],
-          ["Monospace","`2 g q12h`","Doses, values and gene names"],
+          ["**Legend A**","**term**","Drugs, agents and key terms"],
+          ["~~Legend B~~","~~term~~","Enzymes, organisms and mechanisms"],
+          ["==Highlight==","==term==","Anything you want to stand out on the page"],
+          ["Monospace","2 g q12h","Doses, values and gene names"],
           ["Must-know pill {MK}","`{MK}`","A sentence that will be asked"],
           ["Highlight pill {HL}","`{HL}`","A sentence the lecturer stressed"],
           ["Old-trans pill {OT}","`{OT}`","Material carried from an older transcript"]
@@ -7619,7 +7619,7 @@ function RICHEL(v){
   var s = String(v == null ? "" : v);
   if(!s) return "";
   var h = React.createElement, out = [];
-  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
+  s.split(/(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g).forEach(function(p, i){
     if(!p) return;
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
@@ -7642,7 +7642,7 @@ function subjRamp(n, vivid){
 }
 function secTitle(t){ return String(t == null ? "" : t).replace(RE_SECNUM, ""); }
 
-var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|`[^`]+`|\{(?:MK|OT|BK|HL)\})/g;
+var RE_RICH = /(\*\*\*[^*]+\*\*\*|\*\*(?:[^*]|\*(?!\*))+\*\*|~~[^~]+~~|==[^=]+==|%%[^%]+%%|!![^!]+!!|[^]+`|\{(?:MK|OT|BK|HL)\})/g;
 
 var TAGS = {
   MK: {label:"MUST KNOW", fg:"#8A6A10", bg:"#FDF3D4", bd:"#EBDCB4"},
@@ -7660,14 +7660,14 @@ function pushPlain(out, text){ if(text) out.push({t:text, plain:true}); }
 function resolveMarks(out){ return out; }
 function isOff(){ return false; }
 
-/* One style per run: marks nested inside a bold run (`code`, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
+/* One style per run: marks nested inside a bold run (code, ~~alt~~) keep their text in the bold style; tags inside it move just after. */
 function innerMarks(t, tags){
-  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/`([^`]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
+  return String(t).replace(/\{(MK|OT|BK|HL)\}/g, function(_, k){ var tg = TAGS[k]; tags.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd}); return ""; }).replace(/([^]+)`/g, "$1").replace(/~~([^~]+)~~/g, "$1").replace(/\s+$/, "");
 }
-/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "`x`" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
+/* Fields the template prints as plain text: drop markdown marks so "**x**", "~~x~~", "x" and "{MK}" never show raw. Rich "parts" arrays are left alone. */
 var PLAIN_KEYS = {t:1, sub:1, title:1, caption:1, rule:1, tblTitle:1, tblLabel:1, from:1, to:1, answer:1, name:1, desc:1, k:1, head:1, label:1, folderHead:1, asThen:1, cfxHead:1, verdict:1, lk:1, rk:1, a:1, b:1, at:1, bt:1, signs:1, tx:1};
 function plainMarks(s){
-  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/`([^`]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
+  return String(s).replace(/\{(MK|OT|BK|HL)\}/g, "").replace(/\*\*\*?|~~|==|%%|!!/g, "").replace(/([^]*)`/g, "$1").replace(/\s{2,}/g, " ").replace(/\s+([.,;:)])/g, "$1").trim();
 }
 function entityKind(b){
   if(b.covers || b.misses || b.adme) return "Drug";
@@ -7774,7 +7774,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1)});
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
@@ -9732,7 +9732,7 @@ class Component extends DCLogic {
     var hasActive = (SUBJECT.modules || []).some(function(m){ return m.id === activeId; });
     if(!hasActive) activeId = (SUBJECT.modules || [])[0] ? SUBJECT.modules[0].id : null;
 
-    /* Modules sharing a `group` collapse into one tab; their `sub` labels become a second row. */
+    /* Modules sharing a group collapse into one tab; their sub labels become a second row. */
     var goMod = function(id){ try { localStorage.setItem(PKEY("lastmod"), id); } catch(e){} self.setState({mod:id, filter:"all", view: view === "templates" ? "study" : view}); window.scrollTo({top:0,behavior:"smooth"}); };
     var navGroups = [];
     (SUBJECT.modules || []).forEach(function(m){
