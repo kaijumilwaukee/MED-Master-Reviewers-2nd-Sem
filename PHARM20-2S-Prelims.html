@@ -19867,7 +19867,7 @@ function rich(str){
       var tg = TAGS[tok.slice(1,-1)];
       out.push({t:tg.label, tag:true, tagStyle:TAG_BASE + "color:" + tg.fg + ";background:" + tg.bg + ";border:1px solid " + tg.bd});
     }
-    else if(tok.charAt(0) === "`") out.push({t:tok.slice(1,-1), mono:true});
+    else if(tok.charAt(0) === "`") pushPlain(out, tok.slice(1,-1));
     else if(tok.slice(0,2) === "**"){ var bt = tok.slice(0,3) === "***" ? tok.slice(3,-3) : tok.slice(2,-2); var btg = []; bt = innerMarks(bt, btg); if(isOff(bt)) pushPlain(out, bt); else out.push({t:bt, term:true}); btg.forEach(function(x){ out.push(x); }); }
     else if(tok.slice(0,2) === "=="){ var bh = tok.slice(2,-2); if(isOff(bh)) pushPlain(out, bh); else out.push({t:bh, hl:true}); }
     else if(tok.slice(0,2) === "%%"){ var bm = tok.slice(2,-2); if(isOff(bm)) pushPlain(out, bm); else out.push({t:bm, mk:true}); }
