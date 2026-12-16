@@ -10946,7 +10946,7 @@ html[data-theme="dark"] [data-case-chart] [style*="#DB2777"]{color:#FF8DC0!impor
 html[data-theme="dark"] [data-case-chart] [style*="#E0412F"]{color:#FF8E80!important}
 html[data-theme="dark"] [style*="-webkit-text-stroke"]{-webkit-text-stroke-color:color-mix(in srgb, currentColor 0%, #E8E6F0)!important;filter:none}
 html[data-theme="dark"] [style*="color:#0F8A5F"]{color:#5EE39A!important}
-</style></head>
+</style><!-- MR-PATCH plain backticks --></head>
 <body>
 <x-dc>
 <helmet>
@@ -11099,6 +11099,15 @@ html[data-export] .rv-sec{content-visibility:visible!important}
 [data-fill-row]>*{flex:1 1 160px;min-width:min(100%,160px);box-sizing:border-box}
 [data-fill-row="170"]>*{flex-basis:170px}
 html[data-theme="dark"] mark{background:#6B5A16;color:#FFF7DC;}
+[data-case-cols][data-loaded="true"] > [data-case-right]{border-left:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))}
+@media (max-width:760px){[data-case-cols][data-loaded="true"] > [data-case-right]{border-left:0}}
+/* MR-PATCH paper css */
+.rv-module .rv-table th[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table th[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important;border-bottom:2px solid var(--pp-ln)!important}
+.rv-module .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"],.rv-module .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important}
+.rv-table>div[style*="--pp-hd"]>div:first-child{font-size:0.95rem!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1!important;color:var(--pp-hlab)!important;font-weight:800!important}
+.rv-table>div[style*="--pp-hd"]>div:last-child{color:var(--pp-htt)!important;font-weight:600!important}
+.rv-module[data-calm] .rv-table>div[style*="--pp-hd"]{border-left:0!important}
+
 /* MR-PATCH dark css: rail, case chart tags, chips on light cards */
 html[data-theme="dark"] .rv-rail button[data-rail-item="on"] strong,html[data-theme="dark"] .rv-rail button[data-rail-item="on"] span{color:var(--ac-dk)!important}
 html[data-theme="dark"] [data-case-chart] div[style*="padding: 10px 4px"]{filter:brightness(1.75)}
@@ -12377,7 +12386,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                           <div style="display:flex;flex-direction:column;gap:2px;padding:7px 14px;border-right:1px solid color-mix(in srgb, var(--ink) 22%, var(--card));min-width:0"><span style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">{{ pf.k }}</span><span style="font-size:0.9rem;font-weight:600;color:var(--ink);overflow-wrap:anywhere">{{ pf.v }}</span></div>
                         </sc-for>
                       </div></sc-if>
-                      <sc-if value="{{ b.hasStory }}">
+                      <div data-case-cols="" data-loaded="{{ b.caseLoaded }}" style="{{ b.caseInnerStyle }}"><div data-case-left="" style="min-width:0"><sc-if value="{{ b.hasStory }}">
                         <div style="padding:8px 14px 10px;border-bottom:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))"><div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Chief complaint / HPI</div><div style="color:var(--ink);font-size:0.9rem;line-height:26px;text-wrap:pretty"><sc-for list="{{ b.storyParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div>
                       </sc-if>
                       <sc-if value="{{ b.hasVitals }}">
@@ -12388,7 +12397,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                           </sc-for>
                         </div></div>
                       </sc-if>
-                      <sc-if value="{{ b.hasSegs }}">
+                      </div><div data-case-right="" style="min-width:0;align-self:stretch"><sc-if value="{{ b.hasSegs }}">
                         <sc-for list="{{ b.segs }}" as="sg" hint-placeholder-count="2">
                           <div style="display:grid;grid-template-columns:62px minmax(0,1fr);border-bottom:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))"><div style="{{ sg.tagStyle }}">{{ sg.tag }}</div><div style="padding:8px 14px;color:var(--ink);font-size:0.86rem;line-height:1.55;text-wrap:pretty"><sc-for list="{{ sg.parts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div>
                         </sc-for>
@@ -12398,11 +12407,11 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                           <div style="display:grid;grid-template-columns:minmax(80px,34%) minmax(0,1fr);border-bottom:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))"><div style="{{ r.kStyle }}">{{ r.k }}</div><div style="{{ r.vStyle }}"><sc-for list="{{ r.vParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div>
                         </sc-for>
                       </sc-if>
-                    </div></sc-if>
-                    <sc-if value="{{ b.hasBody }}"><div style="display:flex;flex-direction:column;gap:14px;padding:14px 18px 14px;min-width:0">
+                    </div></div></div></sc-if>
+                    <sc-if value="{{ b.hasBody }}"><div data-case-body="" style="{{ b.caseBodyStyle }}">
                       <sc-if value="{{ b.noChart }}"><span style="font-family:var(--f-mono);font-size:0.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-dk)"><sc-for list="{{ b.labelParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></span></sc-if>
                       <sc-if value="{{ b.hasLead }}"><div style="color:var(--ink);font-size:0.95rem;line-height:1.6;text-wrap:pretty"><sc-for list="{{ b.leadParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></sc-if>
-                      <sc-if value="{{ b.hasQuestion }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:0.9rem">?</span><div style="color:var(--ink);font-weight:600;font-size:1.15rem;line-height:1.35;letter-spacing:-.01em;text-wrap:pretty"><sc-for list="{{ b.questionParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div></sc-if>
+                      <sc-if value="{{ b.isMultiQ }}"><div data-multiq="" style="display:flex;flex-direction:column"><div style="font-size:0.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Answer each before revealing</div><sc-for list="{{ b.qList }}" as="q" hint-placeholder-count="2"><div style="{{ q.row }}"><span style="{{ q.badge }}">{{ q.n }}</span><div style="color:var(--ink);font-weight:600;font-size:1.08rem;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty">{{ q.t }}</div></div></sc-for></div></sc-if><sc-if value="{{ b.hasSingleQ }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:0.9rem">?</span><div style="color:var(--ink);font-weight:600;font-size:1.15rem;line-height:1.35;letter-spacing:-.01em;text-wrap:pretty"><sc-for list="{{ b.questionParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div></div></sc-if>
                       <sc-if value="{{ b.hasQFig }}">{{ b.qFigEl }}</sc-if>
                       <sc-if value="{{ b.hasOpts }}">
                         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
@@ -12419,7 +12428,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
                         <div data-rat="" style="{{ b.ratBoxStyle }}">
                           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
                             <span style="{{ b.verdictStyle }}">{{ b.verdict }}</span>
-                            <span style="color:var(--ink);font-weight:600">{{ b.answer }}</span>
+                            <sc-if value="{{ b.singleA }}" hint-placeholder-val="{{ true }}"><span style="color:var(--ink);font-weight:600">{{ b.answer }}</span></sc-if></div><sc-if value="{{ b.isMultiA }}"><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ b.aList }}" as="q" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:flex-start"><span style="{{ q.badge }}">{{ q.n }}</span><span style="color:var(--ink);font-weight:600;line-height:1.45">{{ q.t }}</span></div></sc-for></div></sc-if><div style="display:none">
                           </div>
                           <sc-if value="{{ b.hasAFig }}">{{ b.aFigEl }}</sc-if>
                           <div style="color:var(--ink);text-wrap:pretty" data-rationale=""><sc-for list="{{ b.rationaleParts }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.plain }}" hint-placeholder-val="{{ true }}">{{ s.t }}</sc-if><sc-if value="{{ s.sub }}"><span style="{{ s.subStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.term }}"><strong style="color:var(--ac-dk);font-weight:600">{{ s.t }}</strong></sc-if><sc-if value="{{ s.alt }}"><strong style="color:var(--comp-tx);font-weight:600;border-bottom:1.5px dotted var(--comp-ul)">{{ s.t }}</strong></sc-if><sc-if value="{{ s.hl }}"><mark style="background:var(--hl-bg);color:var(--ink);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mk }}"><mark style="background:var(--gold-bg);color:var(--gold-fg);font-weight:600;padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.qa }}"><mark style="background:var(--err-bg);color:var(--err-fg);font-weight:600;border-bottom:1.5px dotted var(--err-fg);padding:0 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone">{{ s.t }}</mark></sc-if><sc-if value="{{ s.mono }}"><span style="font-family:var(--f-mono);font-size:.86em;background:var(--ac-06);padding:1px 4px;border-radius:4px">{{ s.t }}</span></sc-if><sc-if value="{{ s.tag }}"><span style="{{ s.tagStyle }}">{{ s.t }}</span></sc-if><sc-if value="{{ s.umk }}"><span style="{{ s.umkStyle }}">{{ s.t }}</span></sc-if></sc-for></div>
@@ -13999,7 +14008,7 @@ function zoneStyle(c){
   return z ? "background:color-mix(in srgb, " + z + " 22%, transparent);box-shadow:inset 5px 0 0 " + z : "";
 }
 function isCmpTable(b){
-  if(!b || b.t !== "table") return false;
+  if(!b || b.t !== "table" || b.paper || b.widths) return false;
   var H = b.head || [], RW = b.rows || [];
   if(H.length < 3 || H.length > 4 || RW.length < 2 || RW.length > 10) return false;
   if(!/^(feature|item|)$/i.test(plainOf(H[0]))) return false;
@@ -15241,6 +15250,10 @@ class Component extends DCLogic {
           }
         }
       }
+      /* MR-PATCH multi question */ var NQS = function(t){ t = String(t || ""); if(!/^\s*\**\s*1[.)]\s/.test(t) || !/\s2[.)]\s/.test(t)) return null; var it = t.replace(/^\s*\**\s*1[.)]\s+/, "").split(/\s+\d{1,2}[.)]\s+(?=\S)/).map(function(x){ return x.trim(); }).filter(Boolean); return it.length >= 2 ? it : null; };
+      var NQI = NQS(pr), NQA = NQS(b.answer), NQBADGE = "flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ac-solid);color:#fff;font-weight:700;font-size:0.8rem";
+      o.isMultiQ = !!NQI; o.qList = NQI ? NQI.map(function(x, k){ return {n: k + 1, t: plainOf(x), badge: NQBADGE, row: "display:flex;gap:12px;align-items:flex-start;padding:12px 0;" + (k ? "border-top:1px dashed color-mix(in srgb, var(--ink) 18%, transparent)" : "")}; }) : [];
+      o.isMultiA = !!NQA; o.singleA = !NQA; o.aList = NQA ? NQA.map(function(x, k){ return {n: k + 1, t: plainOf(x), badge: NQBADGE.replace("26px;height:26px", "22px;height:22px").replace("var(--ac-solid)", "#0F8A5F")}; }) : [];
       var sents = (function(t){ var out = [], st = 0, re = /([.!?])(\s+)(?=["'*`(\[A-Z0-9])/g, m;
         while((m = re.exec(t))){ var pre = t.slice(st, m.index); if(m[1] === "." && /(?:\b(?:Mr|Mrs|Ms|Dr|Sr|Jr|St|vs|No|Fig|approx|e\.g|i\.e|cf|Sec)|\b[A-Z])$/.test(pre)) continue; out.push(t.slice(st, m.index + 1)); st = m.index + m[0].length; }
         if(st < t.length) out.push(t.slice(st)); return out.filter(function(x){ return x.trim(); }); })(pr);
@@ -15248,6 +15261,7 @@ class Component extends DCLogic {
       var qi = sents.length; while(qi > 0 && ASKRE.test(sents[qi - 1]) && (qi === sents.length || /\?\s*\**\s*$/.test(sents[qi - 1]))) qi--;
       if(qi === sents.length && sents.length === 1) qi = 0;
       var qText = sents.slice(qi).join(" ").trim(), vText = sents.slice(0, qi).join(" ").trim();
+      if(NQI){ qText = pr; vText = ""; }
       if(!qText && /^\s*(?:True or false|Myth or fact)/i.test(b.label || "")){ qText = vText; vText = ""; }
       var qm = vText ? [pr, vText, qText] : null;
       o.hasQuestion = !!qText;
@@ -15272,7 +15286,8 @@ class Component extends DCLogic {
       var lb = String(b.label || ""), QLB = /question|quiz|post-?test|post-?lec|true or false|myth or fact|review|q\s*&\s*a|query|worked example|recall/i, CLB = /\b(cases?|case study|case report|scenario|vignette|example|patient)\b/i;
       var kind = b.kind === "study" || b.kind === "question" ? b.kind : QLB.test(lb) ? "question" : CLB.test(lb) ? "study" : (o.hasVignette && isPatient) ? "study" : "question";
       if(kind === "study" && !vText && qText && !/\?\s*\**\s*$/.test(qText) && !ASKRE.test(qText)){ vText = qText; qText = ""; o.hasQuestion = false; o.hasVignette = true; o.questionParts = rich(""); }
-      o.caseKind = kind;
+      if(NQI) kind = "question";
+      o.caseKind = kind; o.hasSingleQ = o.hasQuestion && !NQI;
       var vg = vText, TAGRE = /(?:^|[.;]\s+|\s)(PMHx?|PSHx?|PE|Physical exam(?:ination)?|Labs?|Laboratory|Vitals?|Meds|Medications|HPI|ECG|Echo|CXR|Imaging)\s*:\s*/g;
       var cuts = [], mm; while((mm = TAGRE.exec(vg))) cuts.push({i: mm.index, j: TAGRE.lastIndex, tag: mm[1]});
       var NT = function(t){ t = t.toUpperCase(); return /^PMH/.test(t) ? "PMH" : /^PSH/.test(t) ? "PSH" : /^PHYS/.test(t) ? "PE" : /^LAB/.test(t) ? "LABS" : /^VITAL/.test(t) ? "VITALS" : /^MED/.test(t) ? "MEDS" : t; };
@@ -15299,7 +15314,10 @@ class Component extends DCLogic {
       if(!cOpts){ var rvd = !!(self.state.revealed || {})[key]; o.hidden = !rvd; o.shown = rvd; }
       if(o.isReport){ o.hidden = false; o.shown = false; }
       o.hasBody = !o.isReport || o.hasQuestion || o.noChart;
-      o.caseCols = o.hasChart && o.hasBody ? "repeat(auto-fit,minmax(min(100%,280px),1fr))" : "minmax(0,1fr)";
+      o.caseLoaded = !!(o.hasChart && o.hasBody && (b.findings || []).length >= 4); /* MR-PATCH case stacked: only heavy cases */
+      o.caseCols = o.caseLoaded ? "minmax(0,1fr)" : (o.hasChart && o.hasBody ? "repeat(auto-fit,minmax(min(100%,280px),1fr))" : "minmax(0,1fr)");
+      o.caseInnerStyle = o.caseLoaded ? "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start" : "display:block";
+      o.caseBodyStyle = "display:flex;flex-direction:column;gap:14px;min-width:0;" + (o.caseLoaded ? "margin:0 14px 14px;padding:16px 18px;border-radius:12px;background:var(--ac-06);border:1px solid color-mix(in srgb, var(--ac) 28%, transparent)" : "padding:14px 18px");
       o.caseHeadStyle = "display:flex;align-items:center;gap:10px;padding:11px 16px;color:#fff;background:linear-gradient(140deg, color-mix(in srgb, " + SUBJECT.accent + " 72%, #000), color-mix(in srgb, " + SUBJECT.accent + " 88%, #1a0010))";
       o.caseLabel = b.label || "Case";
       o.findings = (b.findings || []).map(function(r){
@@ -15403,6 +15421,49 @@ class Component extends DCLogic {
           ? "font-weight:600;color:var(--ac-dk)"
           : (isArr && ARW.test(String(c || "").trim())) ? arrStyle(c) : symStyle(c))
       }; }).filter(function(c){ return c.span > 0; })}; });
+      /* MR-PATCH paper tables */
+      (function(){
+        var NC = (b.head || []).length;
+        if(Array.isArray(b.widths) && b.widths.length === NC){
+          o.head = o.head.map(function(h, hi){ var w = b.widths[hi]; return Object.assign({}, h, {thStyle: h.thStyle + ";white-space:normal;width:" + w + "%" + (b.minW ? ";min-width:" + Math.round(b.minW * w / 100) + "px" : "")}); });
+        }
+        var PADS = {tight: "padding:7px 10px", snug: "padding:10px 12px", roomy: "padding:16px 18px"};
+        if(PADS[b.pad]){
+          var rp = function(st){ return String(st).replace(/padding:\s*[^;]+/g, "") + ";" + PADS[b.pad]; };
+          o.head = o.head.map(function(h){ return Object.assign({}, h, {thStyle: rp(h.thStyle)}); });
+          o.rows = o.rows.map(function(r){ return Object.assign({}, r, {cells: r.cells.map(function(c){ return Object.assign({}, c, {tdStyle: rp(c.tdStyle)}); })}); });
+        }
+        if(b.align && b.align.length === NC){
+          o.rows = o.rows.map(function(r){ if(r.cells.length !== NC) return r; return Object.assign({}, r, {cells: r.cells.map(function(c, ci){ return Object.assign({}, c, {tdStyle: c.tdStyle + ";text-align:" + (b.align[ci] || "left")}); })}); });
+          o.head = o.head.map(function(h, hi){ return Object.assign({}, h, {thStyle: h.thStyle + ";text-align:" + (b.align[hi] || "left")}); });
+        }
+      })();
+      var PAPER_SET = {
+        gold: {h:"#FDD05F", ht:"#1F1B12", b:"#FFF3D6", t:"#1F1B12", band:"#6D6C72", bandt:"#FFFFFF", ln:"#E2C98B", hbg:"transparent", hlab:"#1F1B12", htt:"#1F1B12"},
+        gray: {h:"#FDD05F", ht:"#1F1B12", b:"#FFF4D8", t:"#1F1B12", band:"#A4A8AA", bandt:"#1F1B12", ln:"#E2C98B", hbg:"transparent", hlab:"#1F1B12", htt:"#1F1B12"},
+        gg: {h:"#1F4E8C", ht:"#FFFFFF", b:"#FFF8E1", alt:"#F8EDB9", t:"#1B1B1B", band:"#1F4E8C", bandt:"#FFFFFF", ln:"#B9C6DA", hbg:"#C8102E", hlab:"#FFFFFF", htt:"#FFFFFF", hup:true},
+        katzung: {h:"#A9D3EA", ht:"#0E2A3A", b:"#FFFFFF", alt:"#E2F0F8", t:"#10202B", band:"#A9D3EA", bandt:"#0E2A3A", ln:"#C5DDEA", hbg:"transparent", hlab:"#1F1F1F", htt:"#D9822B"},
+        katzung16: {h:"#3E4F7A", ht:"#FFFFFF", b:"#FFFFFF", alt:"#EEF4FA", t:"#15203A", band:"#DDE8F5", bandt:"#15203A", ln:"#C9D5E6", hbg:"transparent", hlab:"#1F1F1F", htt:"#D9822B"},
+        katzungsum: {h:"#5DA06E", ht:"#FFFFFF", b:"#FFF7E6", t:"#1E1E1E", band:"#E6DDF2", bandt:"#3B2A5A", ln:"#CFC6DE", hbg:"#7B68B0", hlab:"#FFFFFF", htt:"#FFFFFF", hup:true},
+        slate: {h:"#C9CED4", ht:"#1E2328", b:"#FFFFFF", alt:"#DCE6EE", t:"#1E2328", band:"#C9CED4", bandt:"#1E2328", ln:"#C2CCD6", hbg:"transparent", hlab:"#1F1F1F", htt:"#D9822B"}
+      };
+      var PAPER = b.paper && typeof b.paper === "object" ? Object.assign({}, PAPER_SET.gold, b.paper) : PAPER_SET[b.paper];
+      if(PAPER){
+        o.hasPaper = true;
+        if(b.bookLabel){
+          o.hasTblTitle = true; o.hasTblLabel = true;
+          o.tblLabel = PAPER.hup ? String(b.bookLabel).toUpperCase() : b.bookLabel;
+          o.tblTitle = PAPER.hup ? String(b.bookTitle || o.tblTitle || "").toUpperCase() : (b.bookTitle || o.tblTitle || "");
+          o.tblHeadStyle = "--pp-hd:1;--pp-hlab:" + PAPER.hlab + ";--pp-htt:" + PAPER.htt + ";display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 16px 9px;font-family:var(--f-sans);background:" + (PAPER.hbg === "transparent" ? "var(--card)" : PAPER.hbg);
+        }
+        var PPV = function(bg, tx){ return "--pp-bg:" + bg + ";--pp-tx:" + tx + ";--pp-ln:" + PAPER.ln + ";--ink:" + tx + ";--ac-dk:" + tx + ";--muted:" + tx + ";--comp:" + tx + ";--comp-tx:" + tx + ";background:" + bg + ";color:" + tx; };
+        o.head = o.head.map(function(h){ return Object.assign({}, h, {thStyle: h.thStyle + ";" + PPV(PAPER.h, PAPER.ht) + ";border-bottom:2px solid " + PAPER.ln + ";text-transform:none;letter-spacing:0;font-size:0.86rem;font-weight:700;white-space:normal;vertical-align:bottom"}); });
+        o.rows = o.rows.map(function(r, ri){
+          var band = (b.rows[ri] || []).length === 1 && String((b.rows[ri] || [])[0]).slice(0,3) === "## ";
+          var bg = band ? PAPER.band : (PAPER.alt && ri % 2 ? PAPER.alt : PAPER.b), tx = band ? PAPER.bandt : PAPER.t;
+          return Object.assign({}, r, {trStyle: "", cells: r.cells.map(function(c){ return Object.assign({}, c, {tdStyle: c.tdStyle + ";" + PPV(bg, tx) + ";border-bottom:1px solid " + PAPER.ln + (band ? ";font-size:0.8rem;letter-spacing:.02em;text-transform:none" : "")}); })});
+        });
+      }
     }
     if(b.t === "table" && isCmpTable(b)){
       var H = b.head || [], RW = b.rows || [];
