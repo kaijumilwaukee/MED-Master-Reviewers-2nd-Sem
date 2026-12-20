@@ -20220,7 +20220,7 @@ function RICHEL(v){
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
     else if((m = /^~~([\s\S]+)~~$/.exec(p))) out.push(h("em", {key:i}, m[1]));
-    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(h("span", {key:i, style:{fontFamily:"var(--f-mono)", fontSize:".92em"}}, m[1]));
+    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(m[1]);
     else if(/^\{(?:MK|OT|BK|HL)\}$/.test(p)) return;
     else out.push(p);
   });

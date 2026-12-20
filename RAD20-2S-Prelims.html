@@ -13173,7 +13173,6 @@ html[data-theme="dark"] span[style*="width: 52px; height: 38px"]{color:var(--ac-
 .rv-table>div[style*="--pp-hd"]>div:first-child{font-size:0.95rem!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1!important;color:var(--pp-hlab)!important;font-weight:800!important}
 .rv-table>div[style*="--pp-hd"]>div:last-child{color:var(--pp-htt)!important;font-weight:600!important}
 .rv-module[data-calm] .rv-table>div[style*="--pp-hd"]{border-left:0!important}
-
 /* MR-PATCH case chart dark */
 html[data-theme="dark"] [data-case-chart]{background:color-mix(in srgb, #E9B65C 7%, var(--card)) !important;border-color:color-mix(in srgb, #E9B65C 28%, var(--card)) !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}
 html[data-theme="dark"] [data-case-chart] > div:first-child{border-bottom-color:color-mix(in srgb, #E9B65C 45%, var(--card)) !important}
@@ -15870,7 +15869,7 @@ function RICHEL(v){
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
     else if((m = /^~~([\s\S]+)~~$/.exec(p))) out.push(h("em", {key:i}, m[1]));
-    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(h("span", {key:i, style:{fontFamily:"var(--f-mono)", fontSize:".92em"}}, m[1]));
+    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(m[1]);
     else if(/^\{(?:MK|OT|BK|HL)\}$/.test(p)) return;
     else out.push(p);
   });
@@ -19028,18 +19027,13 @@ class Component extends DCLogic {
 }
 
 </script>
-<style data-mr-static-contrast>/* MR-PATCH static contrast (Dec 2026): fixed colours for light and dark, no runtime checking */
-[style*="opacity: 0.85"][style*="font-size: 0.72rem"],[style*="opacity: 0.85"][style*="font-size: 0.66rem"],[style*="opacity: 0.9"][style*="font-size: 0.7rem"],[style*="opacity: 0.92"][style*="gap: 6px"],[style*="opacity: 0.7"][style*="font-size: 0.66rem"]{opacity:1!important}
-[style*="background: rgba(255, 255, 255, 0.22)"][style*="font-family: var(--f-mono)"]{background:rgba(0,0,0,.22)!important}
-</style><style data-mr-theme-fix-css>/* MR-PATCH theme fix v3: the top bar is near-opaque so its tab labels read over bright content scrolled under it */
-div.no-print[style*="position: sticky"][style*="backdrop-filter"]{background:color-mix(in srgb, var(--surface) 95%, transparent)!important}
-</style>
 <script data-hub-link>
-(function(){var a=document.createElement('a');a.href='index.html#prelims/PAR20';a.textContent='← All subjects';a.id='rv-all-subjects';
+(function(){var a=document.createElement('a');a.href='index.html#prelims/RAD20';a.textContent='← All subjects';a.id='rv-all-subjects';
 a.setAttribute('style','flex:0 0 auto;display:inline-flex;align-items:center;font:600 13px system-ui,-apple-system,sans-serif;padding:9px 13px;border-radius:999px;background:rgba(27,26,30,.88);color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.12);white-space:nowrap');
 function place(){if(!document.body)return;var s=[].find.call(document.querySelectorAll('span.sc-interp'),function(e){return /^(Prelims|Midterms|Finals) ·/.test(e.textContent.trim())});var w=s&&s.closest('button');w=w&&w.parentElement;if(!w||!w.parentElement)return;if(a.nextSibling!==w)w.parentElement.insertBefore(a,w)}
 function go(){place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true})}document.body?go():document.addEventListener('DOMContentLoaded',go)})();
-</script><style id="calm-layer">
+</script><!-- CALM-LAYER v1 (scoped by data-calm on .rv-module) -->
+<style id="calm-layer">
 .rv-module[data-calm] .rv-sec{margin-bottom:84px!important}
 .rv-module[data-calm] [data-head-block="1"]{background:transparent!important;box-shadow:none!important;border-radius:0!important;border-left:3px solid var(--ac-solid);margin:44px 0 14px!important;align-items:center!important}
 .rv-module[data-calm] [data-head-block="1"]>span{background:none!important;color:var(--ac-dk)!important;font-family:var(--f-mono)!important;font-weight:700!important;min-width:auto!important;padding:2px 4px 2px 12px!important;border:0!important}
@@ -19065,7 +19059,8 @@ function go(){place();new MutationObserver(place).observe(document.body,{childLi
 .rv-module[data-calm] .calm-sn>span:first-child::after{order:8}
 @media(prefers-reduced-motion:reduce){.rv-module[data-calm] .calm-sn,.rv-module[data-calm] .calm-sn *{transition:none!important}}
 .rv-module[data-calm] .calm-sn.open>span:first-child::after{content:"Tap to hide"}
-</style><script id="calm-script">(function(){
+</style>
+<script id="calm-script">(function(){
 var ON=/./, CH=/^(must know|book|old trans|old transes)$/i;
 function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.querySelector('.rv-sec[id]');var id=s?s.id.split('-')[0]:'';
  if(!ON.test(id)){if(m.hasAttribute('data-calm'))m.removeAttribute('data-calm');return}
@@ -19073,7 +19068,15 @@ function run(){var m=document.querySelector('.rv-module');if(!m)return;var s=m.q
  m.querySelectorAll('.rv-card[style*="--rat-bg"]:not(.calm-sn)').forEach(function(c){c.classList.add('calm-sn');c.addEventListener('click',function(){var o=c.classList.toggle('open');c.style.maxHeight=o?c.scrollHeight+'px':''})});
  m.querySelectorAll('.rv-sec').forEach(function(sec){var seen={};sec.querySelectorAll('span').forEach(function(sp){if(sp.children.length)return;var t=sp.textContent.trim();if(!CH.test(t))return;var chip=sp.closest('[data-dc-tpl]')||sp;if(chip.closest('.calm-sn'))return;var k=t.toLowerCase();if(seen[k])chip.classList.add('calm-rep');else seen[k]=1})})}
 var q=0;new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script></body>
+document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</script>
+
+<style data-mr-static-contrast>/* MR-PATCH static contrast (Dec 2026): fixed colours for light and dark, no runtime checking */
+[style*="opacity: 0.85"][style*="font-size: 0.72rem"],[style*="opacity: 0.85"][style*="font-size: 0.66rem"],[style*="opacity: 0.9"][style*="font-size: 0.7rem"],[style*="opacity: 0.92"][style*="gap: 6px"],[style*="opacity: 0.7"][style*="font-size: 0.66rem"]{opacity:1!important}
+[style*="background: rgba(255, 255, 255, 0.22)"][style*="font-family: var(--f-mono)"]{background:rgba(0,0,0,.22)!important}
+</style><style data-mr-theme-fix-css>/* MR-PATCH theme fix v3: the top bar is near-opaque so its tab labels read over bright content scrolled under it */
+div.no-print[style*="position: sticky"][style*="backdrop-filter"]{background:color-mix(in srgb, var(--surface) 95%, transparent)!important}
+</style>
+</body>
 </html>
 
 <!-- MR-PATCH raw tables -->

@@ -3767,7 +3767,7 @@ window.ACRONYMS = {
       var B = s.blocks || [];
       for(var i = 0; i < B.length; i++){
         var b = B[i];
-        if(!b || b.t !== "table" || b.noFolders || !b.head || !b.rows) continue;
+        if(!b || b.t !== "table" || b.noFolders || b.paper || b.widths || !b.head || !b.rows) continue;
         var h = b.head, R = b.rows, nc = h.length;
         if(R.length < 3 || R.length > 6 || nc < 3 || nc > 5) continue;
         if(!String(h[0] || "").trim() || /^(feature|parameter|characteristic|aspect|criteri|attribute|property|item|dimension|finding|variable)/i.test(String(h[0]).replace(/[*~]/g, "").trim())) continue;
@@ -7454,18 +7454,19 @@ html[data-export] .rv-sec{content-visibility:visible!important}
 html[data-theme="dark"] mark{background:#6B5A16;color:#FFF7DC;}
 [data-case-cols][data-loaded="true"] > [data-case-right]{border-left:1px solid color-mix(in srgb, var(--ink) 22%, var(--card))}
 @media (max-width:760px){[data-case-cols][data-loaded="true"] > [data-case-right]{border-left:0}}
-/* MR-PATCH paper css */
-.rv-module .rv-table th[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table th[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important;border-bottom:2px solid var(--pp-ln)!important}
-.rv-module .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"],.rv-module .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important}
-.rv-table>div[style*="--pp-hd"]>div:first-child{font-size:0.95rem!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1!important;color:var(--pp-hlab)!important;font-weight:800!important}
-.rv-table>div[style*="--pp-hd"]>div:last-child{color:var(--pp-htt)!important;font-weight:600!important}
-.rv-module[data-calm] .rv-table>div[style*="--pp-hd"]{border-left:0!important}
-
 /* MR-PATCH dark css: rail, case chart tags, chips on light cards */
 html[data-theme="dark"] .rv-rail button[data-rail-item="on"] strong,html[data-theme="dark"] .rv-rail button[data-rail-item="on"] span{color:var(--ac-dk)!important}
 html[data-theme="dark"] [data-case-chart] div[style*="padding: 10px 4px"]{filter:brightness(1.75)}
 html[data-theme="dark"] [style*="--qbg"] span[style*="f-mono"]{background:rgba(0,0,0,.07)!important;color:#2E2E33!important}
 html[data-theme="dark"] span[style*="width: 52px; height: 38px"]{color:var(--ac-dk)!important}
+/* MR-PATCH paper css */
+.rv-table td[style*="--pp-bg"] mark{background:#FFE08A!important;color:var(--pp-tx)!important}
+.rv-table td[style*="--pp-bg"] span[style*="f-mono"],.rv-table th[style*="--pp-bg"] span[style*="f-mono"]{background:color-mix(in srgb, var(--pp-tx) 9%, transparent)!important;color:var(--pp-tx)!important}
+.rv-module .rv-table th[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table th[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important;border-bottom:2px solid var(--pp-ln)!important}
+.rv-module .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table td[style*="--pp-bg"][style*="--pp-bg"],.rv-module[data-calm] .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"],.rv-module .rv-table tbody tr:hover td[style*="--pp-bg"][style*="--pp-bg"]{background:var(--pp-bg)!important;color:var(--pp-tx)!important}
+.rv-table>div[style*="--pp-hd"]>div:first-child{font-size:0.95rem!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1!important;color:var(--pp-hlab)!important;font-weight:800!important}
+.rv-table>div[style*="--pp-hd"]>div:last-child{color:var(--pp-htt)!important;font-weight:600!important}
+.rv-module[data-calm] .rv-table>div[style*="--pp-hd"]{border-left:0!important}
 /* MR-PATCH case chart dark */
 html[data-theme="dark"] [data-case-chart]{background:color-mix(in srgb, #E9B65C 7%, var(--card)) !important;border-color:color-mix(in srgb, #E9B65C 28%, var(--card)) !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}
 html[data-theme="dark"] [data-case-chart] > div:first-child{border-bottom-color:color-mix(in srgb, #E9B65C 45%, var(--card)) !important}
@@ -10162,7 +10163,7 @@ function RICHEL(v){
     var m;
     if((m = /^\*\*\*([^*]+)\*\*\*$/.exec(p)) || (m = /^\*\*([\s\S]+)\*\*$/.exec(p)) || (m = /^==([\s\S]+)==$/.exec(p)) || (m = /^%%([\s\S]+)%%$/.exec(p)) || (m = /^!!([\s\S]+)!!$/.exec(p))) out.push(h("strong", {key:i, style:{fontWeight:700}}, m[1]));
     else if((m = /^~~([\s\S]+)~~$/.exec(p))) out.push(h("em", {key:i}, m[1]));
-    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(h("span", {key:i, style:{fontFamily:"var(--f-mono)", fontSize:".92em"}}, m[1]));
+    else if((m = /^`([\s\S]+)`$/.exec(p))) out.push(m[1]);
     else if(/^\{(?:MK|OT|BK|HL)\}$/.test(p)) return;
     else out.push(p);
   });
@@ -11807,7 +11808,7 @@ class Component extends DCLogic {
           o.hasTblTitle = true; o.hasTblLabel = true;
           o.tblLabel = PAPER.hup ? String(b.bookLabel).toUpperCase() : b.bookLabel;
           o.tblTitle = PAPER.hup ? String(b.bookTitle || o.tblTitle || "").toUpperCase() : (b.bookTitle || o.tblTitle || "");
-          o.tblHeadStyle = "--pp-hd:1;--pp-hlab:" + PAPER.hlab + ";--pp-htt:" + PAPER.htt + ";display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 16px 9px;font-family:var(--f-sans);background:" + (PAPER.hbg === "transparent" ? "var(--card)" : PAPER.hbg);
+          o.tblHeadStyle = "--pp-hd:1;--pp-hlab:" + PAPER.hlab + ";--pp-htt:" + PAPER.htt + ";display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 16px 9px;font-family:var(--f-sans);background:" + (PAPER.hbg === "transparent" ? PAPER.b : PAPER.hbg);
         }
         var PPV = function(bg, tx){ return "--pp-bg:" + bg + ";--pp-tx:" + tx + ";--pp-ln:" + PAPER.ln + ";--ink:" + tx + ";--ac-dk:" + tx + ";--muted:" + tx + ";--comp:" + tx + ";--comp-tx:" + tx + ";background:" + bg + ";color:" + tx; };
         o.head = o.head.map(function(h){ return Object.assign({}, h, {thStyle: h.thStyle + ";" + PPV(PAPER.h, PAPER.ht) + ";border-bottom:2px solid " + PAPER.ln + ";text-transform:none;letter-spacing:0;font-size:0.86rem;font-weight:700;white-space:normal;vertical-align:bottom"}); });

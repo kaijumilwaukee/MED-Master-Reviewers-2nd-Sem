@@ -2,13 +2,16 @@
 
 | Subject | Prelims | Midterms | Finals |
 | --- | --- | --- | --- |
-| PHARM20 | [Open](PHARM20-2S-Prelims.html) | | |
-| MIC20 | [Open](MIC20-2S-Prelims.html) | | |
-| CE20 | [Open](CE20-2S-Prelims.html) | | |
-| MED20 | [Open](MED20-2S-Prelims.html) | | |
-| PATHO20 | [Open](PATHO20-2S-Prelims.html) | | |
-| PED20 | [Open](PED20-2S-Prelims.html) | | |
-| PAR20 | [Open](PAR20-2S-Prelims.html) | | |
-| SURG20 | [Open](SURG20-2S-Prelims.html) | | |
+| PATHO20 | [Prelims](PATHO20-2S-Prelims.html) |  |  |
+| PHARM20 | [Prelims](PHARM20-2S-Prelims.html) |  |  |
+| MED20 | [Prelims](MED20-2S-Prelims.html) |  |  |
+| SURG20 | [Prelims](SURG20-2S-Prelims.html) |  |  |
+| MIC20 | [Prelims](MIC20-2S-Prelims.html) |  |  |
+| PED20 | [Prelims](PED20-2S-Prelims.html) |  |  |
+| CE20 | [Prelims](CE20-2S-Prelims.html) |  |  |
+| PSYC20 | [Prelims](PSYC20-2S-Prelims.html) |  |  |
+| PAR20 | [Prelims](PAR20-2S-Prelims.html) |  |  |
+| RAD20 | [Prelims](RAD20-2S-Prelims.html) |  |  |
+| PPR22 |  |  |  |
 
 All subjects: https://kaijumilwaukee.github.io/MED-Master-Reviewers-2nd-Sem/
