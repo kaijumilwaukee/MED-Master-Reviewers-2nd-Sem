@@ -11250,7 +11250,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
           </sc-for>
         </div>
 
-        <div data-hdr-search-wrap="" style="position:relative;flex:1 1 200px;min-width:200px;max-width:300px">
+        <div data-hdr-search-wrap="" style="position:relative;flex:1 1 150px;min-width:150px;max-width:300px">
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;z-index:1"><circle cx="5.8" cy="5.8" r="4.6"></circle><path d="M9.4 9.4 L12.9 12.9"></path></svg>
           <input data-hdr-search="" value="{{ searchQ }}" onChange="{{ onSearch }}" placeholder="Search all modules…" style="width:100%;box-sizing:border-box;font-family:var(--f-sans);font-size:0.82rem;letter-spacing:-.01em;height:36px;padding:0 13px 0 31px;border-radius:10px;border:0;color:var(--ink);outline:none;background-color:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.09)">
         <sc-if value="{{ hasResults }}">
@@ -12601,9 +12601,9 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
   <sc-if value="{{ isQuiz }}">
   <div class="rv-page" data-rail-grid="" data-quiz-grid="" data-qs="{{ quizStickyAttr }}" style="max-width:1440px;width:100%;box-sizing:border-box;margin:0 auto;padding:16px clamp(10px,3vw,32px) 20px;display:grid;gap:clamp(12px,2vw,20px);align-items:start;align-items:start">
 
-    <aside data-rail="" data-quiz-rail="" style="position:sticky;top:calc(var(--hdr-h) + 14px);display:grid;gap:10px;align-items:start;font-family:var(--f-sans)">
+    <aside data-rail="" data-quiz-rail="" data-qmore="{{ qMoreAttr }}" style="position:sticky;top:calc(var(--hdr-h) + 14px);display:grid;gap:10px;align-items:start;font-family:var(--f-sans)">
       <sc-if value="{{ notMatch }}" hint-placeholder-val="{{ true }}">
-      <div style="display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 0.5px color-mix(in srgb, var(--ink) 9%, transparent),0 8px 24px -16px rgba(0,0,0,.22)">
+      <div data-q-score="" style="display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 0.5px color-mix(in srgb, var(--ink) 9%, transparent),0 8px 24px -16px rgba(0,0,0,.22)">
         <div style="display:flex;align-items:center;gap:12px">
           <div style="position:relative;flex:0 0 auto;width:54px;height:54px">
             <svg width="54" height="54" viewBox="0 0 54 54" style="display:block;transform:rotate(-90deg)"><circle cx="27" cy="27" r="23" fill="none" stroke="color-mix(in srgb, var(--ink) 8%, transparent)" stroke-width="6"></circle><circle cx="27" cy="27" r="23" fill="none" stroke="var(--ac-solid)" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{ score.ringLen }}" stroke-dashoffset="{{ score.ringOff }}" style="transition:stroke-dashoffset .5s cubic-bezier(.32,.72,0,1)"></circle></svg>
@@ -12630,10 +12630,10 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
         </div>
         <sc-if value="{{ notExam }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:7px"><span style="font-size:0.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Show</span>
-          <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ filterTabs }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.onClick }}" style="{{ f.style }}" style-active="transform:scale(.98)"><span>{{ f.label }}</span><span style="{{ f.dotStyle }}"></span></button></sc-for></div>
+          <div data-q-show="" style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ filterTabs }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.onClick }}" style="{{ f.style }}" style-active="transform:scale(.98)"><span>{{ f.label }}</span><span style="{{ f.dotStyle }}"></span></button></sc-for></div>
         </div>
         <sc-if value="{{ hasLvlTabs }}">
-          <div style="display:flex;flex-direction:column;gap:7px"><span style="font-size:0.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Level</span>
+          <div data-q-lvl="" style="display:flex;flex-direction:column;gap:7px"><span style="font-size:0.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Level</span>
             <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ lvlTabs }}" as="lt" hint-placeholder-count="3"><button onClick="{{ lt.onClick }}" title="{{ lt.hint }}" style="{{ lt.style }}" style-active="transform:scale(.95)">{{ lt.label }}</button></sc-for></div>
           </div>
         </sc-if>
@@ -12654,7 +12654,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
         <sc-if value="{{ allDone }}"><span style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;line-height:1;white-space:nowrap;box-sizing:border-box;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:var(--f-sans);font-size:0.74rem;font-weight:600;grid-column:1/-1;cursor:default;background:color-mix(in srgb, var(--case-fg) 10%, var(--surface));color:var(--case-fg);font-weight:600">Bank complete</span></sc-if>
         <sc-if value="{{ hasMissed }}"><button onClick="{{ redoMissed }}" title="Clear your wrong answers so they come back unanswered" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;line-height:1;white-space:nowrap;box-sizing:border-box;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:var(--f-sans);font-size:0.74rem;font-weight:600;background:var(--gold-bg);color:var(--gold-fg);box-shadow:inset 0 0 0 0.5px var(--gold-line)" style-active="transform:scale(.97)">{{ missedLabel }}</button></sc-if>
         </sc-if>
-        <button onClick="{{ resetBank }}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;line-height:1;white-space:nowrap;box-sizing:border-box;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:var(--f-sans);font-size:0.74rem;font-weight:600;background:transparent;color:var(--err-fg);box-shadow:inset 0 0 0 0.5px var(--err-line)" style-hover="background:var(--err-bg)" style-active="transform:scale(.97)">Reset</button>
+        <button data-q-reset="" onClick="{{ resetBank }}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;line-height:1;white-space:nowrap;box-sizing:border-box;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:var(--f-sans);font-size:0.74rem;font-weight:600;background:transparent;color:var(--err-fg);box-shadow:inset 0 0 0 0.5px var(--err-line)" style-hover="background:var(--err-bg)" style-active="transform:scale(.97)">Reset</button>
       </div>
       </sc-if>
       <sc-if value="{{ isMatch }}">
@@ -12685,6 +12685,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
       </div>
       <button data-mx-card="1" onClick="{{ mx.onResetAll }}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;line-height:1;white-space:nowrap;box-sizing:border-box;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:var(--f-sans);font-size:0.74rem;font-weight:600;background:transparent;color:var(--err-fg);box-shadow:inset 0 0 0 0.5px var(--err-line)" style-hover="background:var(--err-bg)" style-active="transform:scale(.97)">Reset matching</button>
       </sc-if>
+      <button data-qmore-btn="" onClick="{{ toggleQMore }}">{{ qMoreLabel }}</button>
     </aside>
     <div data-quiz-main="" data-qs="{{ quizStickyAttr }}" style="min-width:0;display:flex;flex-direction:column;container-type:inline-size;align-self:stretch">
     <sc-if value="{{ hasAssess }}"><div style="margin-bottom:12px"><span style="{{ assessStyle }}">{{ assessLabel }}</span></div></sc-if>
@@ -12915,6 +12916,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
   <div class="rv-page" data-rail-grid="" style="max-width:1280px;width:100%;box-sizing:border-box;margin:0 auto;padding:24px clamp(12px,3vw,40px) 96px;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,20vw,280px);gap:clamp(16px,2.6vw,36px);align-items:start">
     <div style="min-width:0;max-width:880px;width:100%;justify-self:center">
     <div style="display:flex;flex-direction:column;gap:6px;margin:0 2px 24px;padding-bottom:16px;border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent);font-family:var(--f-sans)"><span style="font-family:var(--f-mono);font-size:0.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Past exams</span><span style="font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)">Samplex</span><span style="font-size:0.82rem;line-height:1.55;color:var(--muted);max-width:64ch;text-wrap:pretty">Questions compiled from past batches, grouped under the reviewer section they test. A question asked in more than one batch is marked as a repeat.</span></div>
+    <sc-if value="{{ sxEmpty }}"><div data-sx-empty=""><b>No samplex for this module yet</b><span>Past-exam questions appear here, grouped by section and flagged when they repeat across batches, once a samplex is added for this module.</span></div></sc-if>
     <sc-for list="{{ samplexTopics }}" as="tp" hint-placeholder-count="1">
       <div id="{{ tp.anchor }}" data-sx-topic="{{ tp.anchor }}" style="margin-bottom:30px;scroll-margin-top:110px">
         <sc-if value="{{ tp.hasPartHead }}">
@@ -14186,6 +14188,7 @@ class Component extends DCLogic {
         return;
       }
       if(e.metaKey || e.ctrlKey || e.altKey) return;
+      if(self.state.view === "quiz" && window.__rvQuizKey && window.__rvQuizKey(self, e)) return;
       if(e.key === "j"){ e.preventDefault(); self.stepSection(1); }
       else if(e.key === "k"){ e.preventDefault(); self.stepSection(-1); }
       else if(e.key === "/"){
@@ -15685,6 +15688,7 @@ class Component extends DCLogic {
 
   componentDidMount(){
     var self = this;
+    try { window.__rvCtx = {PKEY: PKEY, subject: function(){ return SUBJECT; }}; var __op = JSON.parse(localStorage.getItem(PKEY("open")) || "null"); if(__op){ localStorage.removeItem(PKEY("open")); var __st = {view: __op.view || "study"}; if(__op.bank) __st.bank = __op.bank; if(__op.filter) __st.filter = __op.filter; setTimeout(function(){ self.setState(__st); if(__op.sec) setTimeout(function(){ self.jump(__op.sec); }, 600); else window.scrollTo(0, 0); }, 80); } } catch(e){}
     if(window.matchMedia){ var mq = window.matchMedia("(max-width: 560px)"); var onMq = function(){ self.forceUpdate(); }; if(mq.addEventListener) mq.addEventListener("change", onMq); else if(mq.addListener) mq.addListener(onMq); }
     ensureData();
     if(!window.ACRONYMS){ var acrT = setInterval(function(){ if(window.ACRONYMS){ clearInterval(acrT); self.forceUpdate(); } }, 150); setTimeout(function(){ clearInterval(acrT); }, 20000); }
@@ -15828,6 +15832,7 @@ class Component extends DCLogic {
 
   componentDidUpdate(prev, prevState){
     if(this.__measure) this.__measure();
+    if(window.__rvHubSync) window.__rvHubSync(this);
     if(prevState && prevState.activeSec !== this.state.activeSec){
       try {
         var el = document.querySelector('[data-rail-item="on"]');
@@ -16654,11 +16659,12 @@ class Component extends DCLogic {
       templatesStyle: "display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;min-height:38px;font-family:var(--f-sans);font-size:0.82rem;font-weight:500;padding:7px 11px;border-radius:10px;cursor:pointer;border:0;background:transparent;color:" + (view === "templates" ? "var(--ac)" : "var(--ink)"),
       viewTabs: ["study","quiz","samplex"].concat(((window.SUMMARY_TABLES||{})[SUBJECT.code + "|" + (this.state.mod || "")] && !(/^PED/i.test(String(SUBJECT.code)) || !!(this.activeModule() || {}).look)) ? ["stable"] : []).map(function(v){
         var on = view === v || (v === "study" && view === "templates");
+        var sxN = v === "samplex" ? ((self.activeModule() || {}).samplex || []).reduce(function(a, tp){ return a + ((tp && tp.items) || []).length; }, 0) : 1;
         return {
           label: v === "stable" ? "Tables" : v.charAt(0).toUpperCase() + v.slice(1),
           style: "font-family:var(--f-sans);font-weight:600;font-size:0.82rem;letter-spacing:-.01em;padding:7px 22px;border-radius:10px;cursor:pointer;border:0;white-space:nowrap;transition:background .2s ease,transform .22s cubic-bezier(.32,.72,0,1),box-shadow .2s ease;" + (on
             ? "background:var(--surface);color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0.5px 1px rgba(0,0,0,.06);"
-            : "background:transparent;color:var(--ink-soft);"),
+            : "background:transparent;color:var(--ink-soft);") + (sxN || on ? "" : "opacity:.5;"),
           onClick: function(){ self.setState({view: v}); window.scrollTo({top:0,behavior:"smooth"}); }
         };
       }),
@@ -16767,6 +16773,7 @@ class Component extends DCLogic {
       bankTabs: bankTabs,
       hasBankSwitch: bankTabs.length > 1,
       filterTabs: filterTabs,
+      qMoreAttr: this.state.qMore ? "1" : "0", qMoreLabel: this.state.qMore ? "Fewer options" : "More options", toggleQMore: function(){ self.setState({qMore: !self.state.qMore}); },
       searchQ: this.state.q || "",
       onSearch: function(e){ self.setState({q: e.target.value}); },
       hasResults: (this.state.q || "").trim().length > 1 && this.searchResults().length > 0,
@@ -16895,6 +16902,7 @@ class Component extends DCLogic {
       nextUnLabel: firstUn >= 0 ? "Go to question " + (firstUn + 1) : "",
       goNextUn: function(){ if(firstUn >= 0) self.jumpToQ(bank.key + ":" + firstUn); },
       samplexTopics: samplexTopics.filter(function(t){ return t.show; }),
+      sxEmpty: !samplexTopics.filter(function(t){ return t.show; }).length,
       sxScopeTabs: [["module", "This module"], ["whole", "Whole exam"]].map(function(t){
         var on = (t[0] === "whole") === sxWhole;
         return {label: t[1], onPick: function(){ self.setState({sxWhole: t[0] === "whole"}); window.scrollTo({top:0,behavior:"smooth"}); },
@@ -16974,6 +16982,91 @@ a.setAttribute('style','flex:0 0 auto;display:inline-flex;align-items:center;fon
 function place(){if(!document.body)return;var s=[].find.call(document.querySelectorAll('span.sc-interp'),function(e){return /^(Prelims|Midterms|Finals) ·/.test(e.textContent.trim())});var w=s&&s.closest('button');w=w&&w.parentElement;if(!w||!w.parentElement)return;if(a.nextSibling!==w)w.parentElement.insertBefore(a,w)}
 function go(){place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true})}document.body?go():document.addEventListener('DOMContentLoaded',go)})();
 </script><!-- CALM-LAYER v1 (scoped by data-calm on .rv-module) -->
+<style id="rv-upgrades-css">
+[data-qmore-btn]{display:none}
+@media (min-width:641px) and (max-width:1366px){[data-hdr-search-wrap]{order:1}}
+@media (max-width:880px){
+  [data-quiz-rail]{gap:8px !important}
+  [data-q-score]{flex-direction:row !important;align-items:center;justify-content:space-between;padding:10px 14px !important;gap:10px !important}
+  [data-q-score] > div:first-child > div:first-child{width:40px !important;height:40px !important}
+  [data-q-score] > div:first-child > div:first-child svg{width:40px;height:40px}
+  [data-q-score] > div:first-child > div:first-child span{font-size:.62rem !important}
+  [data-qr-filters]{padding:10px 12px !important;gap:9px !important}
+  [data-qr-filters] > div > span:first-child, [data-qr-filters] > sc-if > div > span:first-child{display:none !important}
+  [data-qr-filters] [data-q-show]{flex-direction:row !important;gap:6px !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  [data-qr-filters] [data-q-show]::-webkit-scrollbar{display:none}
+  [data-qr-filters] [data-q-show] > button{width:auto !important;flex:0 0 auto;min-height:34px !important;padding:0 13px !important;border-radius:999px !important;gap:6px !important;font-size:.8rem !important}
+  [data-qr-filters] [data-q-show] > button > span:last-child{display:none !important}
+  [data-quiz-rail] > div:last-of-type{grid-template-columns:1fr 1fr !important}
+  [data-quiz-rail][data-qmore="0"] [data-q-score] > div:nth-child(2),
+  [data-quiz-rail][data-qmore="0"] [data-q-secnav],
+  [data-quiz-rail][data-qmore="0"] [data-q-lvl],
+  [data-quiz-rail][data-qmore="0"] [data-q-reset]{display:none !important}
+  [data-qmore-btn]{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;border:0;border-radius:10px;cursor:pointer;background:transparent;color:var(--muted);font:600 .74rem var(--f-sans)}
+  [data-quiz-rail]:not(:has([data-qr-filters])) [data-qmore-btn]{display:none}
+}
+[data-sx-empty]{display:flex;flex-direction:column;gap:6px;margin:6px 2px 24px;padding:18px 20px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 0.5px color-mix(in srgb, var(--ink) 9%, transparent);font-family:var(--f-sans)}
+[data-sx-empty] b{font-size:.95rem;font-weight:650;color:var(--ink)}
+[data-sx-empty] span{font-size:.82rem;line-height:1.55;color:var(--muted)}
+</style>
+<script id="rv-upgrades">
+(function(){
+  var T = null;
+  window.__rvHubSync = function(self){
+    if(T) clearTimeout(T);
+    T = setTimeout(function(){
+      T = null;
+      try {
+        var c = window.__rvCtx; if(!c) return;
+        var S = c.subject() || {}, A = self.state.answers || {}, RS = self.state.readSecs || {};
+        if(!S.modules || !S.modules.length) return;
+        var out = {v:1, t:Date.now(), m:{}};
+        S.modules.forEach(function(m){
+          if(!m || !m.id) return;
+          var secs = (m.sections || []).filter(function(s){ return s && !/final review/i.test(String(s.title || "")); });
+          var r = secs.filter(function(s){ return RS[s.id]; }).length;
+          var banks = (m.quiz && m.quiz.length) ? m.quiz : (S.quiz || []);
+          var q = 0, a = 0, ok = 0, x = {};
+          banks.forEach(function(b){ (b.items || []).forEach(function(it, i){
+            q++; var v = A[m.id + "|" + b.key + ":" + i]; if(v === undefined) return;
+            a++; if(v === it.a) ok++; else x[b.key] = (x[b.key] || 0) + 1;
+          }); });
+          out.m[m.id] = {r:r, n:secs.length, q:q, a:a, ok:ok, x:x};
+        });
+        localStorage.setItem(c.PKEY("hub"), JSON.stringify(out));
+      } catch(e){}
+    }, 700);
+  };
+  window.__rvQuizKey = function(self, e){
+    var k = e.key, opt = -1;
+    if(/^[1-5]$/.test(k)) opt = +k - 1; else if(/^[a-e]$/i.test(k)) opt = k.toLowerCase().charCodeAt(0) - 97;
+    var isNext = k === "Enter" || k === "n" || k === "N";
+    if(opt < 0 && !isNext) return false;
+    var tg = ((e.target || {}).tagName || "").toLowerCase();
+    if(isNext && (tg === "button" || tg === "a")) return false;
+    var hdr = document.querySelector("[data-hdr]"), stk = document.querySelector("[data-quiz-sticky]");
+    var top = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 40;
+    var cards = [].slice.call(document.querySelectorAll("[data-q-index]")).map(function(n){ return n.parentElement; }).filter(function(n){ return n && n.offsetParent !== null; });
+    var cur = null;
+    for(var i = 0; i < cards.length; i++){ if(cards[i].getBoundingClientRect().bottom > top + 60){ cur = cards[i]; break; } }
+    if(!cur) return false;
+    if(opt >= 0){
+      var btns = cur.querySelectorAll("[data-q-opts] > button");
+      if(!btns[opt]) return false;
+      e.preventDefault(); btns[opt].click(); return true;
+    }
+    var qid = (cur.querySelector("[data-q-index]") || {}).getAttribute ? cur.querySelector("[data-q-index]").getAttribute("data-q-index") : "";
+    var p = String(qid || "").split(":"), bank = self.activeBank ? self.activeBank() : null;
+    if(!bank || p.length < 2) return false;
+    var from = +p[p.length - 1], A = self.state.answers || {}, mod = self.state.mod || "";
+    for(var j = from + 1; j < (bank.items || []).length; j++){
+      if(A[mod + "|" + bank.key + ":" + j] === undefined){ e.preventDefault(); self.jumpToQ(bank.key + ":" + j); return true; }
+    }
+    return false;
+  };
+})();
+</script>
+
 <style id="calm-layer">
 .rv-module[data-calm] .rv-sec{margin-bottom:84px!important}
 .rv-module[data-calm] [data-head-block="1"]{background:transparent!important;box-shadow:none!important;border-radius:0!important;border-left:3px solid var(--ac-solid);margin:44px 0 14px!important;align-items:center!important}

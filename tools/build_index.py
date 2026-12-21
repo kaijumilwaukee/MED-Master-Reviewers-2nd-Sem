@@ -52,7 +52,16 @@ def scan():
             sh = re.search(r'["\']?short["\']?\s*:\s*"([^"]+)"', js)
             if not (mid and sh): continue
             tag, _, title = sh.group(1).partition(" · ")
-            mods.append({"id": mid.group(1), "tag": tag if title else mid.group(1).upper(), "title": title or tag})
+            secs = []
+            for sid, st in re.findall(r'\{\s*["\']?id["\']?\s*:\s*"(' + re.escape(mid.group(1)) + r'-[\w.-]+)"\s*,\s*["\']?title["\']?\s*:\s*"((?:[^"\\]|\\.)*)"', js):
+                try: st = json.loads('"' + st + '"')
+                except Exception: pass
+                st = re.sub(r"\{[A-Z]{2}\}|\*\*|__|==|`", "", st).strip()
+                if re.search(r"final review", st, re.I) or sid.endswith("-summary") or any(x[0] == sid for x in secs): continue
+                secs.append([sid, st])
+            core = [x for x in secs if re.match(re.escape(mid.group(1)) + r"-s\d+$", x[0])]
+            secs = core or [x for x in secs if not re.search(r"match|quiz", x[0])]
+            mods.append({"id": mid.group(1), "tag": tag if title else mid.group(1).upper(), "title": title or tag, "secs": secs})
         def key(x):
             n = re.findall(r"[\d.]+", x["tag"]) or ["999"]
             return [float(p) if p else 0 for p in n[0].split(".")]
@@ -183,10 +192,32 @@ h1 .big{font-size:clamp(3.6rem,10vw,6rem)!important}
 .badge{white-space:nowrap;display:inline-block;font:700 .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dk);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:99px;padding:2px 7px;margin-left:10px;vertical-align:2px}
 
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:16px}.mterms{display:flex;margin:0 0 18px}}
+/* progress, review queue, topic search */
+.mrow{align-items:center}
+.pg{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;font:700 .58rem var(--mono);color:var(--mute);letter-spacing:.04em;padding-left:8px}
+.ring{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),color-mix(in srgb,var(--c) 16%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 5.5px,#000 6px);mask:radial-gradient(circle,transparent 5.5px,#000 6px)}
+.ring.done{background:var(--c);-webkit-mask:none;mask:none;display:grid;place-items:center;color:#fff;font-size:.6rem;font-style:normal}
+.cbar{display:flex;align-items:center;gap:10px;padding:2px 16px 12px;font:700 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dk)}
+.tr{height:5px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);overflow:hidden}.tr i{display:block;height:100%;background:var(--c);border-radius:99px}
+.cbar .tr{flex:1}
+.side2{display:flex;flex-direction:column;gap:10px;min-width:0}
+.miss{display:block;padding:14px 16px;border-radius:16px;background:var(--chip);border:1px solid var(--line)}
+.miss .mk{font:700 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.miss .mt2{font-weight:750;font-size:1rem;margin:3px 0 10px}.miss .mt2 b{font:800 1.35rem var(--disp);margin-right:4px}
+.miss .mc{display:flex;flex-wrap:wrap;gap:6px}
+.miss .mc a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--lt);color:var(--dk);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:700 .7rem var(--mono)}
+.miss .mc a i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.mr .pr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:150px;flex:none}
+.mr .pr .tr{width:150px}
+.mr .pr span{font:700 .58rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.mr .pr span em{font-style:normal;color:var(--dk)}
+.mr .pr+.chev{margin-left:14px}
+.res .sec .num{font-size:.7rem}
+@media(max-width:820px){.mr .pr{min-width:84px}.mr .pr .tr{width:84px}.mr .pr span{font-size:.52rem}}
 </style></head><body>
 <div class="app"><aside id="side"></aside><div class="scrim" onclick="document.body.classList.remove('nav')"></div>
 <main><div class="top"><button class="ib navbtn" onclick="document.body.classList.toggle('nav')" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
-<div class="crumb" id="crumb"></div><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search modules" autocomplete="off"></label></div>
+<div class="crumb" id="crumb"></div><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search modules and topics" autocomplete="off"></label></div>
 <div id="view"></div></main></div>
 <script>
 var DATA=__DATA__, SEM=__SEM__, P=["prelims","midterms","finals"];
@@ -195,6 +226,19 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function route(){var h=location.hash.replace(/^#\/?/,"").split("/");var t=P.indexOf(h[0])>=0?h[0]:(localStorage.getItem("hub:term")||"prelims");return {term:t,sub:h[1]||""}}
 function mods(s,t){return (s.periods[t]&&s.periods[t].mods)||[]}
 function svg(i,vb){return '<svg viewBox="'+(vb||"0 0 44 40")+'">'+i+'</svg>'}
+function pk(s,t){return "reviewer:"+(SEM==1?"1s-":"")+t+"-"+s.code.toLowerCase()+":"}
+function jget(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function prog(s,t,m){var H=jget(pk(s,t)+"hub"),st=H&&H.m&&H.m[m.id],sc=m.secs||[],r,n;
+ if(st){r=st.r;n=st.n}else{var RS=jget(pk(s,t)+"readSecs")||{};n=sc.length;r=sc.filter(function(x){return RS[x[0]]}).length}
+ var x=st&&st.x||{},miss=0;for(var k in x)miss+=x[k];
+ return {r:r,n:n,p:n?Math.min(100,Math.round(100*r/n)):0,a:st?st.a:0,ok:st?st.ok:0,q:st?st.q:0,x:x,miss:miss}}
+function acc(g){return g.a?Math.round(100*g.ok/g.a)+"%":""}
+function ring(g){return g.p>=100?'<i class="ring done">✓</i>':'<i class="ring" style="--p:'+g.p+'"></i>'}
+function openAt(s,t,m,o){try{localStorage.setItem(pk(s,t)+"open",JSON.stringify(o))}catch(e){}openMod(s,t,m)}
+function review(si,t){var s=DATA[si],best=null;mods(s,t).forEach(function(m){var g=prog(s,t,m);if(g.miss&&(!best||g.miss>best.g.miss))best={m:m,g:g}});if(!best)return;
+ var bk=null;for(var k in best.g.x)if(!bk||best.g.x[k]>best.g.x[bk])bk=k;openAt(s,t,best.m.id,{view:"quiz",bank:bk,filter:"incorrect"})}
+function queue(r){var rows=[],tot=0;DATA.forEach(function(s,si){var n=0;mods(s,r.term).forEach(function(m){n+=prog(s,r.term,m).miss});if(n){tot+=n;rows.push('<a style="--c:'+s.color+'" href="#" title="Open the '+esc(s.short)+' module with the most misses" onclick="review('+si+',\''+r.term+'\');return false"><i></i>'+esc(s.short)+' · '+n+'</a>')}});
+ return tot?'<div class="miss"><div class="mk">Review queue</div><div class="mt2"><b>'+tot+'</b>missed question'+(tot==1?"":"s")+'</div><div class="mc">'+rows.join("")+'</div></div>':""}
 function openMod(s,t,m){try{localStorage.setItem("hub:last",JSON.stringify({t:t,c:s.code,m:m}));localStorage.setItem("reviewer:"+(SEM==1?"1s-":"")+t+"-"+s.code.toLowerCase()+":lastmod",m)}catch(e){}location.href=s.periods[t].file}
 function side(r){var h='<div class="brand"><span class="logo">YL2</span>MED YL2 reviewers</div><div class="terms">'+P.map(function(t){return '<button class="'+(t==r.term?"on":"")+'" onclick="go(\''+t+'\')">'+cap(t)+'</button>'}).join("")+'</div><div class="lab">Subjects</div>';
  DATA.forEach(function(s){h+='<a class="sub'+(s.code==r.sub?" on":"")+'" style="--c:'+s.color+'" href="#'+r.term+'/'+s.code+'"><span class="dot"></span>'+esc(s.short)+'<span class="cnt">'+mods(s,r.term).length+'</span></a>'});
@@ -207,11 +251,12 @@ function lastOpen(){var L=null;try{L=JSON.parse(localStorage.getItem("hub:last")
 function home(r){var n=0,live=[],soon=[];DATA.forEach(function(s){var k=mods(s,r.term).length;n+=k;(k?live:soon).push(s)});
  var lo=lastOpen(),h='<div class="wrap"><div class="terms mterms">'+P.map(function(t){return '<button class="'+(t==r.term?"on":"")+'" onclick="go(\''+t+'\')">'+cap(t)+'</button>'}).join("")+'</div>';
  h+='<section class="hero"><div><div class="eyebrow">'+cap(r.term)+'</div><h1><span class="big">'+(SEM==1?"1st":"2nd")+'</span><span class="sm">semester</span></h1><p class="tally"><b>'+n+'</b> module'+(n==1?"":"s")+' across '+live.length+' of '+DATA.length+' subjects</p></div>';
- if(lo)h+='<a class="cont show" style="--c:'+lo.s.color+'" href="#" onclick="openMod(DATA['+DATA.indexOf(lo.s)+'],\''+lo.t+'\',\''+lo.m.id+'\');return false"><div><div class="ck">Continue · '+esc(lo.s.code)+' · '+cap(lo.t)+'</div><div class="ct">'+esc(lo.m.tag)+' '+esc(lo.m.title)+'</div></div><span class="ca">→</span></a>';
- h+='</section><div class="grid">';
+ h+='<div class="side2">';if(lo)h+='<a class="cont show" style="--c:'+lo.s.color+'" href="#" onclick="openMod(DATA['+DATA.indexOf(lo.s)+'],\''+lo.t+'\',\''+lo.m.id+'\');return false"><div><div class="ck">Continue · '+esc(lo.s.code)+' · '+cap(lo.t)+'</div><div class="ct">'+esc(lo.m.tag)+' '+esc(lo.m.title)+'</div></div><span class="ca">→</span></a>';
+ h+=queue(r)+'</div></section><div class="grid">';
  live.forEach(function(s){var L=mods(s,r.term),si=DATA.indexOf(s);h+='<div class="card" style="--c:'+s.color+'"><a class="band" href="#'+r.term+'/'+s.code+'">'+book(s,L.length)+'<div class="bt"><span class="code">'+esc(s.code)+' · '+cap(r.term)+'</span><h2>'+esc(s.name)+'</h2><span class="pill">'+L.length+' module'+(L.length==1?"":"s")+'</span></div><span class="tubes">'+P.map(function(t){return '<i class="tube'+(s.periods[t]?" on":"")+'" title="'+cap(t)+'"></i>'}).join("")+'</span></a><div class="mlist">';
-  L.slice(0,3).forEach(function(m){h+='<a class="mrow" href="#" onclick="openMod(DATA['+si+'],\''+r.term+'\',\''+m.id+'\');return false"><b>'+esc(m.tag)+'</b><span>'+esc(m.title)+'</span></a>'});
-  h+='</div>'+(L.length>3?'<a class="more" href="#'+r.term+'/'+s.code+'">+'+(L.length-3)+' more →</a>':'')+'</div>'});
+  L.slice(0,3).forEach(function(m){h+='<a class="mrow" href="#" onclick="openMod(DATA['+si+'],\''+r.term+'\',\''+m.id+'\');return false"><b>'+esc(m.tag)+'</b><span>'+esc(m.title)+'</span>'+(function(g){return '<span class="pg">'+acc(g)+ring(g)+'</span>'})(prog(s,r.term,m))+'</a>'});
+  var G=L.map(function(m){return prog(s,r.term,m)}),dn=G.filter(function(g){return g.p>=100}).length,av=Math.round(G.reduce(function(a,g){return a+g.p},0)/L.length);
+  h+='</div><div class="cbar"><span>'+dn+'/'+L.length+' read</span><span class="tr"><i style="width:'+av+'%"></i></span><span>'+av+'%</span></div>'+(L.length>3?'<a class="more" href="#'+r.term+'/'+s.code+'">+'+(L.length-3)+' more →</a>':'')+'</div>'});
  h+='</div>';if(soon.length)h+='<div class="soon"><div class="note">Coming soon</div><div class="chips">'+soon.map(function(s){return '<a class="chip" style="--c:'+s.color+'" href="#'+r.term+'/'+s.code+'"><i></i>'+esc(s.short)+' · '+esc(s.name)+'</a>'}).join("")+'</div></div>';
  document.getElementById("view").innerHTML=h+'</div>';document.getElementById("crumb").innerHTML='<b>'+cap(r.term)+'</b> · all subjects'}
 function subject(r,s){var L=mods(s,r.term),si=DATA.indexOf(s),lo=lastOpen(),lm=(lo&&lo.s==s&&lo.t==r.term)?lo.m.id:null;
@@ -221,13 +266,16 @@ function subject(r,s){var L=mods(s,r.term),si=DATA.indexOf(s),lo=lastOpen(),lm=(
  h+='<div class="mlist2">';var prev=null;
  L.forEach(function(m){var g=(m.tag.match(/^[A-Z]*\d+/)||[m.tag])[0],grouped=cnt[g]>1&&m.tag!=g;
   if(grouped&&prev!=g)h+='<div class="mgrp">'+esc(g)+'</div>';prev=g;
-  h+='<a class="mr'+(grouped?" sub":"")+(m.id==lm?" last":"")+'" href="#" onclick="openMod(DATA['+si+'],\''+r.term+'\',\''+m.id+'\');return false"><span class="tg">'+esc(m.tag)+'</span><span class="tt">'+esc(m.title)+(m.id==lm?'<span class="badge">Last opened</span>':'')+'</span><span class="chev">›</span></a>'});
+  h+='<a class="mr'+(grouped?" sub":"")+(m.id==lm?" last":"")+'" href="#" onclick="openMod(DATA['+si+'],\''+r.term+'\',\''+m.id+'\');return false"><span class="tg">'+esc(m.tag)+'</span><span class="tt">'+esc(m.title)+(m.id==lm?'<span class="badge">Last opened</span>':'')+'</span>'+(function(g){return '<span class="pr"><span class="tr"><i style="width:'+g.p+'%"></i></span><span>'+(g.p>=100?'<em>Read</em>':g.p?g.p+'% read':'Not started')+(g.a?' · quiz <em>'+acc(g)+'</em> of '+g.a:'')+'</span></span>'})(prog(s,r.term,m))+'<span class="chev">›</span></a>'});
  document.getElementById("view").innerHTML=h+'</div></div>';crumb(s,r)}
 function crumb(s,r){document.getElementById("crumb").innerHTML='<b>'+esc(s.short)+'</b> · '+cap(r.term)}
 function search(q){q=q.toLowerCase();var r=route(),h='<div class="wrap res"><div class="note">Results for “'+esc(q)+'”</div>',n=0;
  DATA.forEach(function(s,si){P.forEach(function(t){mods(s,t).forEach(function(m){if((s.short+" "+s.name+" "+m.tag+" "+m.title).toLowerCase().indexOf(q)<0)return;n++;
   h+='<a class="mod" style="--c:'+s.color+'" href="#" onclick="openMod(DATA['+si+'],\''+t+'\',\''+m.id+'\');return false"><span class="num">'+esc(m.tag)+'</span><div><div class="rs">'+esc(s.short)+' · '+cap(t)+'</div><div class="mt">'+esc(m.title)+'</div></div><span class="chev">›</span></a>'})})});
- document.getElementById("view").innerHTML=h+(n?"":'<div class="blank">No module matches.</div>')+'</div>'}
+ var sh="",ns=0;if(q.length>1)DATA.forEach(function(s,si){P.forEach(function(t){mods(s,t).forEach(function(m){(m.secs||[]).forEach(function(x){if(ns>=60||x[1].toLowerCase().indexOf(q)<0)return;ns++;
+  sh+='<a class="mod sec" style="--c:'+s.color+'" href="#" onclick="openAt(DATA['+si+'],\''+t+'\',\''+m.id+'\',{view:\'study\',sec:\''+x[0]+'\'});return false"><span class="num">'+esc(m.tag)+'</span><div><div class="rs">'+esc(s.short)+' · '+cap(t)+' · '+esc(m.title)+'</div><div class="mt">'+esc(x[1])+'</div></div><span class="chev">›</span></a>'})})})});
+ if(ns)h+=(n?'<div class="note" style="margin-top:22px">Topics</div>':'')+sh;
+ document.getElementById("view").innerHTML=h+(n||ns?"":'<div class="blank">No module or topic matches.</div>')+'</div>'}
 function render(){var r=route();localStorage.setItem("hub:term",r.term);side(r);document.body.classList.remove("nav");var q=document.getElementById("q").value.trim();if(q)return search(q);
  var s=DATA.filter(function(x){return x.code==r.sub})[0];s?subject(r,s):home(r);window.scrollTo(0,0)}
 document.getElementById("q").addEventListener("input",render);window.addEventListener("hashchange",render);render();
