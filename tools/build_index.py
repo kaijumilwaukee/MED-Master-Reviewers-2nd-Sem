@@ -33,6 +33,8 @@ ICONS = {  # simple line glyphs, stroke = currentColor
  "SURG20": '<path d="M6 34L30 10l4 4L10 38z"/><path d="M30 10l6-6"/>',
  "PFCM21": '<path d="M20 34s-12-7-12-16a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 9-12 16-12 16z"/>',
 }
+# Subject order everywhere on the hub (sidebar, cards, chips). Codes not listed go last, A to Z.
+ORDER = ["PATHO", "PHARM", "MED", "SURG", "PED", "MIC", "PAR", "CE", "PSYC", "RAD", "PPR", "PFCM"]
 PERIODS = ["prelims", "midterms", "finals"]
 
 def scan():
@@ -73,7 +75,10 @@ def scan():
 def build():
     sem, found = scan()
     conf = SEM[sem]
-    codes = sorted(set(conf["subjects"]) | set(found))
+    def rank(c):
+        k = re.sub(r"\d+$", "", c)
+        return (ORDER.index(k) if k in ORDER else len(ORDER), c)
+    codes = sorted(set(conf["subjects"]) | set(found), key=rank)
     data = []
     for c in codes:
         per = found.get(c, {})
