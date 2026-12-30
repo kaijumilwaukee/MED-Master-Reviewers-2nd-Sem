@@ -7279,6 +7279,370 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
 if (window.__dcApplyPatches) window.__dcApplyPatches();
 
 </script>
+<script data-reviewer-file="ce20-m2.1.js">/* CE20 · Module 2.1 · Medical Informatics: Searching the Literature · Dr. Evelyn B. Yumiaco · Dec 7, 2026 */
+(function(){
+var N=0, ORD=[1,3,0,2,3,0,2,1,0,2,1,3,2,0,3,1];
+/* Q(stem, level, key, [[wrong, why it is wrong] x3], why the key is right) */
+function Q(q,lvl,k,d,r){ var a=ORD[N++%ORD.length], o=d.map(function(x){return x[0];}), w=d.map(function(x){return x[1];}); o.splice(a,0,k); w.splice(a,0,""); return {q:q,lvl:lvl,opts:o,a:a,r:r,w:w}; }
+function F(n,cap,desc,label){ return {slot:"m2.1-f"+n, label:label||("Figure No. "+n), caption:cap, describes:desc||cap}; }
+function fig(n,cap,desc,label){ var f=F(n,cap,desc,label); f.t="figure"; return f; }
+function why(n,q,a){ return {t:"case", label:"Why?", kind:"question", prompt:q, answer:a}; }
+
+(window.MODULE_PATCHES = window.MODULE_PATCHES || []).push({code:"CE20", module:{
+id:"m2.1",
+short:"M2.1 · Medical Informatics: Searching the Literature",
+meta:"Module 2.1 · Dr. Evelyn B. Yumiaco · December 7, 2026",
+look:"vivid",
+sections:[
+{id:"m2.1-s1", title:"I. Practicing Evidence-Based Medicine", blocks:[
+ {t:"note", label:"Source note", text:"References listed by the trans: notes from the discussion by Dr. Evelyn P. Yumiaco (the header prints Evelyn B. Yumiaco) and notes from Batch 2028. CE20 has no designated reference book, so the trans is the only source. Legend: brain icon = Must Know, notepad icon = Old Transes, book icon = Book, star = Highlighted."},
+ {t:"prose", text:"**Medical informatics** here means finding medical information efficiently. **Evidence-based medicine** (EBM) means making clinical decisions from appraised research evidence. This module covers its second step, searching the literature."},
+ {t:"flow", label:"Diagram 1", title:"Steps needed to practice evidence-based medicine effectively", nodes:[
+  {t:"Ask", sub:"Asking a well-built clinical question"},{t:"Search", sub:"Searching the literature"},{t:"Appraise", sub:"Appraising the evidence"},{t:"Integrate", sub:"Integrating the data"},{t:"Decide", sub:"Making a decision, e.g. whether to give a drug or which diagnostic test is most accurate"}]},
+ {t:"note", label:"Links to", text:"CE20 M1.2 (PICO model): the well-built clinical question supplies the terms used in the search."},
+ why(1,"Why must a well-built clinical question come before searching the literature?","The terms of the question become the search terms. Without a defined patient, intervention, comparison and outcome, the search has no specific words to combine, so it returns too much or irrelevant material.")
+]},
+{id:"m2.1-s2", title:"II. Ask Experts", blocks:[
+ {t:"head", text:"Who are the experts?"},
+ {t:"table", title:"Experts to consult", head:["Expert","Who they are"], rows:[
+  ["**Board-certified specialist: Diplomate**","Passed the board exam for their specialty (e.g. Internal Medicine, Surgery, Obstetrics and Gynecology, Pediatrics)"],
+  ["**Board-certified specialist: Fellow**","Higher level than Diplomate: already passed the diplomate exam, practiced for more than 2 years, and complied with their specialty society's requirements"],
+  ["**Pharmacist**","Expert to consult for drug-related questions"]], noFolders:true, widths:[35,65]},
+ {t:"head", text:"Unstructured vs structured sources"},
+ {t:"columns", head:["Non-structured source","More structured source"], cols:[["Asking an expert directly"],["Attending postgraduate courses","Conventions","Seminars","Workshops"]]},
+ {t:"head", text:"How do we get the information?"},
+ {t:"prose", text:"Example: you are a clinical clerk in the hospital managing a patient. During the **physical examination** (PE) you gather information to make a diagnosis and develop a treatment plan."},
+ {t:"list", items:[
+  "Ask experts, such as a cardiologist, about the diagnosis and proper management of the patient.",
+  "Attend conferences and conventions for ideas and insights on how to make or manage the patient's diagnosis and treatment.",
+  "Ask colleagues for their opinions and clinical experiences.",
+  "**Pharmaceutical industry**: medical representatives (med reps) from different companies give information on drug formulation, indications, dosage and adverse effects. They know more about how drugs are formulated and how they should be used in patient management."]},
+ {t:"list", items:[
+  "Doctors must be well informed about the **effects and safety** of drugs.",
+  "Pharmaceutical companies may focus more on promoting the positive aspect of their drug.",
+  "Doctors must be the ones selecting the best drug for their patients."]},
+ {t:"head", text:"Information from the pharmaceutical industry"},
+ {t:"list", items:[
+  "May be verbal, written or computerized.",
+  "Readily available, with a large budget for promotion.",
+  "Emphasizes the **positive aspect** of the drug with little coverage of the negative aspect: it highlights efficacy while downplaying adverse drug reactions, drug interactions and safety.",
+  "Commercial information is tailored to a specific situation or prescriber.",
+  "Some doctors rely heavily on it: they rely on med reps instead of reading journals, **randomized controlled trials** (RCTs, studies that assign patients to groups by chance) or **systematic reviews** (structured summaries of all studies on one question).",
+  "Disadvantage: it introduces **bias** (a systematic tilt away from the truth), because representatives promote their own product so physicians will prescribe it.",
+  "Doctors must not rely solely on the pharmaceutical industry. They must acquire the skill to search and appraise literature themselves for balanced information."]},
+ {t:"list", items:[
+  "If you have specific questions about a drug, ask the **manufacturer** directly: they have the most accurate and detailed information about their product.",
+  "Make your questions **specific** rather than broad or generic.",
+  "This helps you understand both the advantages and disadvantages of the drug."]},
+ why(2,"1. Why is a med rep's information considered biased even when each statement is true? 2. Why ask a manufacturer a specific question instead of a generic one?","1. Selection: efficacy is highlighted while adverse reactions, interactions and safety are downplayed, because the aim is to get the product prescribed. 2. A specific question gets the detailed product fact you need, including the disadvantage, while a broad one invites a general promotional answer.")
+]},
+{id:"m2.1-s3", title:"III. Textbooks, Personal Files and Journals", blocks:[
+ {t:"head", text:"Major textbooks"},
+ {t:"prose", text:"Textbooks can be a useful reference. Example: **Harrison's** incorporates recent guidelines, systematic reviews and RCTs. The disadvantage is time and source:"},
+ {t:"list", items:[
+  "Information may be **outdated**, as references are often three or more years old.",
+  "There is typically a **3-to-5-year delay** (Harrison's updates roughly every 3 years), so the latest RCTs, guidelines, systematic reviews and **meta-analyses** (pooled statistical analyses of several studies) are not yet reflected.",
+  "A textbook is a **secondary source** (a compilation with author input) rather than primary research (the original study).",
+  "Foreign or US-based textbooks may reflect drugs that are not locally appropriate in Asia."]},
+ {t:"head", text:"Finding articles in your files"},
+ {t:"list", items:[
+  "**Limited in scope**: your file may not contain articles that answer your specific clinical question.",
+  "Articles may not be **peer-reviewed** or from credible sources, and findings may lack **external validity** (generalizability to the general population)."]},
+ {t:"head", text:"Searching in the library"},
+ {t:"table", title:"Types of journal in the library", head:["Journal type","Features"], rows:[
+  ["**Non-peer-reviewed journal**","Not evaluated by peers. Published directly upon author submission without review"],
+  ["**Sponsored journal**, a sponsored medical journal (\"throw aways\")","Glossy, easily digestible, free of charge, more advertisement, published by a non-professional society, deficient in critical editorials"],
+  ["**Peer-reviewed journal** (scholarly publication)","The author's work, research or ideas are scrutinized by experts in the same field (peers), considered necessary to ensure academic scientific quality"]], noFolders:true, widths:[32,68]},
+ {t:"prose", text:"Example of **peer review**: a pulmonologist reviews a pulmonary medicine article."},
+ {t:"head", text:"General and specialized journals"},
+ {t:"prose", text:"**General journals** carry general types of articles. **JAMA** (Journal of the American Medical Association) is one of the most important general medical journals. **Specialized journals** are published according to specialty, such as **Chest** for pulmonary diseases and **Journal of Stroke** for stroke cases."},
+ {t:"figrow", figs:[F(1,"JAMA, a general medical journal."),F(2,"Chest and the International Journal of Stroke, specialized journals.",null,"Figure No. 2 & 3")]},
+ why(3,"1. Why can a current textbook still miss the newest evidence? 2. Why does peer review raise quality?","1. Writing and publishing take years, so studies from the last 3 to 5 years are not yet compiled into it. 2. Experts in the same field scrutinize the work before publication, so errors and weak claims are more likely to be caught than when an article is published directly on submission.")
+]},
+{id:"m2.1-s4", title:"IV. Drug References and Computerized Search", blocks:[
+ {t:"head", text:"Drug compendia"},
+ {t:"prose", text:"**Drug compendia** are publications that list the drugs available in the market. **MIMS** is a compendium of all the drugs available in the market, giving the drug name, brand name, strength and dosage."},
+ fig(4,"MIMS cover and a sample MIMS page.",null,"Figure No. 4 & 5"),
+ {t:"prose", text:"Sample entry (December 2022 edition, azithromycin): classification **Macrolide**, brand name Azimax, manufacturer Cathay Drug."},
+ {t:"table", title:"MIMS entry abbreviations", head:["Code","Meaning"], rows:[
+  ["C","Content or component (generic name, e.g. Azithromycin monohydrate)"],["Rx","Requires prescription"],["I","Indication"],["D","Dosage"],["A","Advice (e.g. before or after meals)"],["CI","Contraindication"],["SP","Special precaution"],["AR","Adverse reaction"],["INT","Interaction"],["PP","Presentation and packaging (plus cost per box, tablet or bottle)"]], noFolders:true, widths:[18,82]},
+ {t:"head", text:"Can MIMS be used for evidence-based management?"},
+ {t:"prose", text:"MIMS is **limited** because its content only features the **mechanism of action** (MOA), brand names, dosage form, dose and price. It is only updated **quarterly**, so it easily becomes outdated."},
+ {t:"columns", head:["MIMS advantages","MIMS disadvantages"], cols:[
+  ["Provides options when choosing drugs for conditions such as hypertension and asthma","Gives the cost of each tablet"],
+  ["Only tells you the known drugs in the market","Does not indicate which drug is the most efficacious, since it only gives effects, side effects, formulations, cost and similar factors","Cannot calculate the comparative risk of adverse effects between drugs"]]},
+ {t:"head", text:"Philippine National Drug Formulary (PNDF)"},
+ {t:"list", items:[
+  "Contains drugs that are assembled or created by the **government**.",
+  "If a doctor prescribes a drug that is not in the National Formulary, the patient **cannot reimburse** it from **PhilHealth**.",
+  "Downloadable if you search. Latest edition: **8th Edition (2019)**, updated November 2022, downloadable for free from the PhilHealth website.",
+  "Contains the **Essential Medicines List**: generic name (active ingredient), preparation (tablet, oral, liquid) and strength.",
+  "Flags **reserve antimicrobials** that cannot be prescribed without permission.",
+  "Limitation: does **not** answer clinical efficacy questions.",
+  "Abroad, physicians also rely on standard references such as the **Physicians' Desk Reference** and national clinical formularies."]},
+ fig(6,"Philippine National Drug Formulary covers (8th and 7th editions)."),
+ {t:"head", text:"Computerized search"},
+ {t:"prose", text:"Using **Google, Yahoo or MSN** as the main search engine is **not advisable**, because the data may not be accurate, proofread or within the timeframe. Results may include non-peer-reviewed articles or AI-generated content."},
+ fig(7,"General web search engines."),
+ why(4,"1. Why can neither MIMS nor the PNDF tell you which of two drugs works better? 2. Why does it matter to a Filipino patient whether a drug is in the PNDF?","1. Both list products and their details (name, form, strength, cost) but do not compare outcomes from studies, which is what efficacy requires. 2. PhilHealth does not reimburse a drug outside the National Formulary, so the patient pays for it.")
+]},
+{id:"m2.1-s5", title:"V. PubMed and MeSH", blocks:[
+ {t:"list", items:[
+  "**PubMed** is a free search engine accessing primarily the **MEDLINE** database of references and abstracts on life sciences and biomedical topics. {MK}",
+  "The **US National Library of Medicine** at the National Institute for Health in Bethesda, Maryland maintains the MEDLINE database.",
+  "PubMed contains **clinical queries**."]},
+ fig(8,"PubMed home page, with Clinical Queries boxed."),
+ {t:"head", text:"Medical Subject Headings (MeSH)"},
+ {t:"list", items:[
+  "**MeSH** is MEDLINE's comprehensive **controlled vocabulary** (a fixed list of approved terms) for indexing journal articles and books in the life sciences. It serves as a **thesaurus** that facilitates searching.",
+  "It consists of sets of terms naming **descriptors** in a **hierarchical structure** that permits searching at various levels of specificity.",
+  "It is used for indexing articles from 5,400 of the world's leading biomedical journals for the MEDLINE/PubMed database."]},
+ {t:"head", text:"Accessing MeSH in PubMed"},
+ {t:"flow", label:"Diagram 2", title:"Accessing MeSH", nodes:[
+  {t:"Open PubMed", sub:"Scroll to the bottom of the page"},{t:"Click MeSH"},{t:"Enter a term", sub:"e.g. asthma"},{t:"View indexing terms", sub:"All subclassifications used by PubMed: occupational asthma, aspirin-induced asthma, exercise-induced asthma"}]},
+ why(5,"Why does a controlled vocabulary help when authors use different words for the same disease?","Each article is indexed under one approved heading whatever wording the author used, so searching the heading retrieves them together, and the hierarchy lets you go broader (asthma) or narrower (occupational asthma).")
+]},
+{id:"m2.1-s6", title:"VI. Search Strategies in PubMed", blocks:[
+ {t:"head", text:"Boolean operators"},
+ {t:"prose", text:"**Boolean operators** are the words AND, OR and NOT, which set how search terms are combined."},
+ {t:"table", title:"Table No. 1 · Boolean operators", head:["Operator","Search example","How it works"], rows:[
+  ["**AND**","children AND poverty","**Narrows** a search: retrieves results that have both keywords (the intersection)"],
+  ["**OR**","advertising OR marketing","**Expands** a search: retrieves results that have either keyword. Useful for synonyms"],
+  ["**NOT**","sustainable NOT environment","**Narrows** a search: excludes results with unwanted keywords. Be careful, you may omit too many results"]], noFolders:true, widths:[18,32,50]},
+ {t:"list", items:[
+  "**AND is the usual operator**, because what is needed is the intersection of terms: the article that contains both words, strictly that combination. {MK}",
+  "**OR** gets articles containing either advertising or marketing. Some articles may combine both, but it will be a big amount of data.",
+  "**NOT** will not get any article that contains that word or topic."]},
+ {t:"note", label:"Source note", text:"The trans also writes that OR gets articles \"that contain the 2 words\". Its table and example show that OR retrieves articles with **either** word, not necessarily both."},
+ {t:"head", text:"Other strategies"},
+ {t:"prose", text:"Enclosed words in parenthesis, phrase quotes and truncation refine a search further."},
+ {t:"table", title:"Phrase quotes, parentheses and truncation", head:["Strategy","What it does","Example or caution"], rows:[
+  ["**Double quotes**","Searches the words as a phrase. Use when the phrase is not in MeSH","\"affirmative action\", \"working mother\""],
+  ["**Parentheses**","The terms and operations inside are searched **first**. Must be used to group terms joined by OR","\"Global warming\" AND \"sea level\" AND (California OR \"pacific coast\")"],
+  ["**Truncation** with * (asterisk wildcard)","Finds all terms that begin with a given string of text","mimic* retrieves mimic, mimics, mimicking. **Not recommended for PubMed**: it expands the search to everything containing the root word"]], noFolders:true, widths:[24,38,38]},
+ why(6,"1. Why does AND shrink the result count while OR grows it? 2. Why must OR terms sit inside parentheses? 3. Why is truncation discouraged in PubMed?","1. AND keeps only the overlap of the two sets of articles, while OR keeps everything in either set. 2. The parentheses make the alternatives combine first, so the combined set is then intersected with the other terms. 3. Every word starting with the root is pulled in, which expands the search with irrelevant results.")
+]},
+{id:"m2.1-s7", title:"VII. Application: Clinical Scenario 1", blocks:[
+ {t:"case", label:"Clinical case", kind:"study", prompt:"AB, a 50-year-old male, has **high LDL cholesterol** levels. The physician discussed the possibility of starting him on **statins** to lower his cholesterol level. However, ==he is hesitant to take statins because of the cost and possible adverse effects==. He requested that he would try to change his lifestyle first before starting medications. Clinical dilemma: should the physician push statin therapy or agree to the patient's preference for lifestyle change first?", findings:[["BP","120/80"],["PE","Overweight but other findings are unremarkable"],["Laboratory test","Elevated LDL cholesterol"],["Risk factors","No other risk factors"]]},
+ {t:"head", text:"Step 1: Identify terms fit for your PICO question"},
+ {t:"table", title:"Scenario 1 PICO", head:["Element","Content"], rows:[["Patient / Problem","Among adults with high cholesterol"],["Intervention","How effective is weight loss"],["Comparison","Compared to statin"],["Outcome","Prevention"],["Type of question","Therapy"]], noFolders:true, widths:[30,70]},
+ {t:"prose", text:"Full clinical question: \"Among adults with high cholesterol, how effective is lifestyle change compared to statin in reducing high LDL cholesterol levels?\""},
+ {t:"head", text:"Step 2: Create a search strategy"},
+ {t:"list", items:[
+  "**Underline key terms**, the most specific to your question. Shorten them: you cannot use the actual question in searching.",
+  "Isolate single terms only. Do **not** enter filler words like \"among\", \"adults\" or \"the\".",
+  "**Number the PICO elements** in order of importance from 1 to 4.",
+  "Think of **alternative spellings, synonyms and truncations**."]},
+ {t:"table", title:"Table No. 2 · Order of importance", head:["PICO","Key term","Ranking"], rows:[["P","High cholesterol","1"],["I","Weight loss","2"],["C","Statin","3"],["O","Prevention","4"]], noFolders:true, widths:[20,55,25]},
+ {t:"head", text:"Step 3: Go to PubMed"},
+ {t:"prose", text:"Go to https://pubmed.ncbi.nlm.nih.gov, then go to **Advanced Search**."},
+ fig(10,"The Advanced link under the PubMed search box."),
+ {t:"head", text:"Step 4: Searching"},
+ {t:"list", ord:true, items:[
+  "Type the chosen term in the search bar and press search, starting from PICO rank 1 up to rank 4.",
+  "High cholesterol gives 166,949 results. Weight loss (or lifestyle change) gives 189,405 results. Prevention gives more than 3,000,000 results.",
+  "Click **Advanced** again after each search.",
+  "Repeat until all your terms have been searched."]},
+ {t:"figrow", figs:[F(11,"Advanced Search Builder."),F(12,"Searching each term and adding it to the query box.")]},
+ fig(13,"Click Advanced again after a search."),
+ {t:"head", text:"Step 5: Combine the terms"},
+ {t:"prose", text:"PubMed shows your **search history**. Combine all 4 terms by typing **#1 AND #2 AND #3 AND #4** in the search bar, then click Search. The numbers need not be 1 to 4: use the appropriate numbers from your own search history."},
+ {t:"figrow", figs:[F(14,"Search history with the four searches."),F(15,"Combining the searches with AND.")]},
+ {t:"note", label:"Source note", text:"Counts differ between the trans text and its screenshot: Figure No. 14 shows 174,847 (high cholesterol), 201,146 (weight loss), 73,952 (statin) and 3,554,780 (prevention). The counts change as PubMed adds articles."},
+ {t:"head", text:"Step 6: Choosing your journal"},
+ {t:"list", items:[
+  "The search revealed **82 results**. To narrow them, use the **filters** on the left side of the page.",
+  "**Publication year**: limiting by publication year is **not recommended**.",
+  "**Type of research** (e.g. Randomized Controlled Trial): selecting RCT narrowed the 82 results to **7 articles**.",
+  "After applying the filter, choose the better journals for answering your query."]},
+ {t:"figrow", figs:[F(16,"Filters panel."),F(17,"RCT filter leaving 7 results.")]},
+ {t:"figrow", figs:[F(18,"The selected article in the results list."),F(19,"Its abstract, conclusion boxed.")]},
+ {t:"head", text:"Selected study and evidence-based decision"},
+ {t:"table", title:"Scenario 1 decision", head:["Item","Content"], rows:[["Article","Simvastatin versus therapeutic lifestyle changes and supplements: randomized primary prevention trial"],["Result","Lifestyle change combined with ingestion of **red yeast rice and fish oil** reduced LDL cholesterol in proportions similar to standard therapy with simvastatin"],["Decision","Agree with the patient's preference to try lifestyle change first (evidence-based)"]], noFolders:true, widths:[22,78]},
+ {t:"note", label:"AI suggests", text:"The trial's alternative group received lifestyle change plus **red yeast rice and fish oil**, so it does not show that lifestyle change alone matches simvastatin. The abstract in Figure No. 19 also asks for confirmation in larger trials."},
+ why(7,"1. Why is the actual clinical question not typed into PubMed? 2. Why are the four searches joined with AND rather than OR?","1. PubMed searches the individual words, so filler words inflate and dilute the results. Only the specific key terms are searched. 2. The answer needs articles that deal with all four elements together, which is the intersection. OR would return every article on any one of them.")
+]},
+{id:"m2.1-s8", title:"VIII. Application: Clinical Scenario 2", blocks:[
+ {t:"case", label:"Clinical case", kind:"study", prompt:"On a medical mission in a community with low resources, a 20-year-old female has a complaint of **dysuria** (painful urination) and **frequency**. Clinical dilemma: without a medical technologist or urinalysis facility, can you start antibiotic treatment based on history and PE alone?"},
+ {t:"head", text:"Step 1: PICO"},
+ {t:"table", title:"Scenario 2 PICO", head:["Element","Content"], rows:[["Patient / Problem","Urinary tract infection (UTI)"],["Intervention","History"],["Comparison","Culture"],["Outcome","Accuracy"]], noFolders:true, widths:[30,70]},
+ {t:"prose", text:"Full clinical question: \"Among patients with dysuria, is clinical history compared to urine culture accurate in establishing the diagnosis?\""},
+ {t:"note", label:"Links to", text:"CE20 M1.2 framed this dysuria scenario with urinalysis as the comparison. This module uses urine culture."},
+ {t:"head", text:"Step 2: Create a search strategy"},
+ {t:"prose", text:"Underline the key terms most specific to your question, number the PICO elements in order of importance from 1 to 4, and think of alternate spellings, synonyms and truncations."},
+ {t:"table", title:"Table No. 3 · Order of importance", head:["PICO","Key term","Ranking"], rows:[["P","UTI","1"],["I","History","2"],["C","Culture","3"],["O","Accuracy","4"]], noFolders:true, widths:[20,55,25]},
+ {t:"head", text:"Step 3: PubMed search"},
+ {t:"list", ord:true, items:[
+  "Type the term ranked 1 into the search box and press search.",
+  "Go back to the search builder, type the next term and press search.",
+  "Repeat until you have typed all four search terms. The search history then looks like the one in Figure No. 21.",
+  "Go to the search builder and add the word **AND** to reduce the number of articles to a manageable number."]},
+ {t:"figrow", figs:[F(20,"First term (UTI) in the builder."),F(21,"Search history with the four terms.")]},
+ {t:"prose", text:"This year's combined search resulted in **17 articles**. You can reduce them by limiting the search to RCTs only (an optional step), then look for the article that will answer your clinical question."},
+ {t:"figrow", figs:[F(22,"Combining the four searches."),F(23,"Results of the combined search.")]},
+ {t:"head", text:"Selected study and evidence-based decision"},
+ {t:"prose", text:"Article: \"History and PE exam plus laboratory testing for the diagnosis of adult female UTI\"."},
+ {t:"list", items:[
+  "**No single history or PE finding** can accurately rule in or rule out UTI in symptomatic women. {MK}",
+  "Urinalysis with **positive nitrite** or **moderate pyuria** (white cells in urine) and/or **bacteriuria** (bacteria in urine) are accurate predictors of UTI.",
+  "If the pretest probability of UTI is low, a **negative urinalysis** can rule out the diagnosis.",
+  "Decision: **do not start antibiotics** based on history and PE alone. Request a urinalysis."]},
+ fig(24,"Abstract results of the selected study."),
+ {t:"head", text:"Study results: likelihood ratio and threshold"},
+ {t:"prose", text:"**Pretest probability** is the chance of disease before a finding, and **posttest probability** is the chance after it. A **likelihood ratio** (LR) says how strongly a finding moves one to the other (near 1 means hardly at all). The **therapeutic threshold** is the probability above which you treat."},
+ {t:"list", items:[
+  "History and PE have a **positive likelihood ratio** that is insufficient to alter the pretest probability.",
+  "The patient has a 50% chance of UTI based on history and PE. A likelihood range of 0.8 to 2.2 will not alter the posttest probability.",
+  "With pretest probability set at 50% and therapeutic threshold 80%, the patient is treated only when the probability surpasses the threshold.",
+  "A positive history and PE will not change management if the threshold for treatment has not been reached.",
+  "So history and PE are not enough to exceed the posttest probability needed to start treatment."]},
+ {t:"flow", label:"Diagram 3", title:"Why history and PE alone do not start antibiotics", nodes:[
+  {t:"Pretest 50%", sub:"Chance of UTI"},{t:"History and PE", sub:"+LR 0.8 to 2.2, little change"},{t:"Below 80%", sub:"Treatment threshold not reached"},{t:"Request urinalysis", sub:"Do not start antibiotics yet"}]},
+ {t:"note", label:"AI suggests", text:"The trans says history and PE are not enough to \"exceed the posttest probability\". The likely meaning is that they cannot raise the posttest probability above the **therapeutic threshold** of 80%."},
+ why(8,"1. Why does an LR near 1 leave the decision unchanged? 2. Why can a negative urinalysis rule out UTI only when pretest probability is low?","1. It barely moves the probability, so a 50% pretest probability stays well short of the 80% threshold. 2. Starting low, a negative result pushes the probability low enough to dismiss the diagnosis. Starting high, the remaining probability may still be meaningful.")
+]},
+{id:"m2.1-s9", title:"IX. PubMed Search Troubleshooting", blocks:[
+ {t:"list", items:[
+  "If your search yields **zero or irrelevant results**, modify your search terms: your wording may not match PubMed's **indexed terms**.",
+  "**Avoid long phrases** (e.g. \"56-year-old female\"): PubMed searches every individual word (including \"the\"), which excessively inflates results."]},
+ why(9,"A search returns nothing useful. What are the two likeliest faults in the typed terms?","The wording does not match PubMed's indexed terms (check MeSH), or a long phrase was typed so that each word was searched separately and swamped the results.")
+]},
+{id:"m2.1-s10", title:"X. Final Review", blocks:[
+ {t:"key", label:"Must remember", items:[
+  "EBM → ask, search, appraise, integrate, decide.",
+  "Textbooks lag 3 to 5 years and are secondary sources. Peer review is the mark of a scholarly journal.",
+  "MIMS and PNDF list drugs but do not answer which drug is most efficacious.",
+  "PubMed is free, searches MEDLINE, and MeSH is its controlled vocabulary.",
+  "AND narrows to the overlap, OR expands, NOT excludes. Truncation is not recommended in PubMed.",
+  "Search single key terms ranked by PICO, then combine with #1 AND #2 AND #3 AND #4.",
+  "History and PE alone cannot rule UTI in or out: request a urinalysis."]}
+]}
+],
+summary:[
+ "## I. Practicing Evidence-Based Medicine",
+ "Ask a well-built question → search → appraise → integrate → make a decision",
+ "## II. Ask Experts",
+ "**Diplomate** → passed the specialty board exam",
+ "**Fellow** → diplomate, practiced more than 2 years, met society requirements",
+ "**Pharmacist** → drug-related questions",
+ "Asking an expert → non-structured, courses and conventions → more structured",
+ "**Pharmaceutical industry** → readily available but stresses positives, biased",
+ "- Ask the manufacturer specific questions",
+ "## III. Textbooks, Personal Files and Journals",
+ "**Textbook** → secondary source, 3 to 5 year delay, may not fit Asia",
+ "**Personal files** → limited scope, may lack peer review and external validity",
+ "**Sponsored journal** → glossy throw away with advertisement",
+ "**Peer-reviewed journal** → scholarly, JAMA general, Chest and Journal of Stroke specialized",
+ "## IV. Drug References and Computerized Search",
+ "**MIMS** → market drugs, cost, updated quarterly, no efficacy comparison",
+ "**PNDF** → government formulary, 8th Edition (2019), updated November 2022",
+ "- Not in PNDF → no PhilHealth reimbursement",
+ "- Flags reserve antimicrobials",
+ "Google, Yahoo, MSN → not advisable",
+ "## V. PubMed and MeSH",
+ "**PubMed** → free, primarily MEDLINE, US National Library of Medicine",
+ "**MeSH** → controlled vocabulary and thesaurus, hierarchical, 5,400 journals",
+ "## VI. Search Strategies",
+ "**AND** → both terms, narrows, used most",
+ "**OR** → either term, expands, synonyms",
+ "**NOT** → excludes, may omit too much",
+ "Quotes → exact phrase, parentheses → searched first",
+ "Truncation * → mimic* gives mimic, mimics, mimicking, not recommended",
+ "## VII. Clinical Scenario 1",
+ "Rank P, I, C, O from 1 to 4 and search single terms",
+ "82 results → RCT filter → 7 articles, do not limit by publication year",
+ "Lifestyle change plus red yeast rice and fish oil → similar LDL fall to simvastatin",
+ "## VIII. Clinical Scenario 2",
+ "17 articles for UTI, History, Culture, Accuracy",
+ "Positive nitrite, moderate pyuria, bacteriuria → predict UTI",
+ "Pretest 50%, +LR 0.8 to 2.2, threshold 80% → urinalysis before antibiotics",
+ "## IX. Troubleshooting",
+ "No results → change terms to indexed wording",
+ "Long phrase → every word searched, results inflate",
+ "## Commonly confused",
+ "AND vs OR → overlap vs either",
+ "Diplomate vs Fellow → passed boards vs higher level after more than 2 years",
+ "MIMS vs PNDF → market compendium vs government formulary",
+ "Textbook vs journal article → secondary compilation vs primary research"
+],
+quiz:[
+{key:"exam", label:"Recall and Understanding", items:[
+ Q("Which step of practicing EBM follows asking a well-built clinical question?",1,"Searching the literature",[["Appraising the found evidence","Appraisal needs articles that the search has not yet found."],["Integrating the data","Integration comes after appraisal."],["Making a decision","The decision is the last step."]],"The order is ask, search, appraise, integrate, decide. (Sec. I)"),
+ Q("Which describes a Fellow as distinct from a Diplomate?",1,"Practiced over 2 years and met society requirements",[["Has only just passed the specialty board examination","That describes a Diplomate."],["Is the expert consulted for drug-related questions","That describes the pharmacist."],["Represents a company and explains its products","That is a medical representative."]],"A Fellow has passed the diplomate exam, practiced for more than 2 years and complied with society requirements. (Sec. II)"),
+ Q("Which is a non-structured source of information?",1,"Asking an expert directly",[["Attending a postgraduate course","A course is a more structured source."],["Joining a specialty convention","A convention is a more structured source."],["Attending a skills workshop","A workshop is a more structured source."]],"Asking an expert directly is non-structured. (Sec. II)"),
+ Q("A textbook is classified as which kind of source?",1,"Secondary source",[["Primary research","Primary research is the original study, not a compilation."],["Sponsored journal","A sponsored journal is a periodical with advertising."],["Controlled vocabulary","That describes MeSH."]],"A textbook is a compilation with author input. (Sec. III)"),
+ Q("Which journal is the trans's example of a general medical journal?",1,"JAMA",[["Chest","Chest is specialized for pulmonary diseases."],["Journal of Stroke","It is specialized for stroke."],["MIMS","MIMS is a drug compendium."]],"JAMA is one of the most important general medical journals. (Sec. III)"),
+ Q("Which is a feature of sponsored medical journals?",1,"Deficient in critical editorials",[["Rigorous review by field experts","That describes peer-reviewed journals."],["Published by professional societies","They are published by non-professional societies."],["Sold by paid subscription only","They are free of charge."]],"Throw aways are glossy, free, full of advertising and weak in critical editorials. (Sec. III)"),
+ Q("In a MIMS entry, what does SP stand for?",1,"Special precaution",[["Side effect profile","Adverse reactions are coded AR."],["Supply and packaging","Packaging is coded PP."],["Standard preparation","This is not a MIMS code in the trans."]],"SP is special precaution. (Sec. IV)"),
+ Q("In a MIMS entry, which code covers contraindications?",1,"CI",[["C","C is content or component."],["I","I is indication."],["INT","INT is interaction."]],"CI is contraindication. (Sec. IV)"),
+ Q("How often is MIMS updated, according to the trans?",1,"Quarterly",[["Monthly","The trans does not say monthly."],["Every 3 years","That is roughly Harrison's update cycle."],["Every 5 years","That is the upper textbook delay."]],"MIMS is updated quarterly, so it becomes easily outdated. (Sec. IV)"),
+ Q("Which database does PubMed primarily access?",1,"MEDLINE",[["MeSH","MeSH is the vocabulary used to index, not the database."],["MIMS drug list","MIMS is a drug compendium."],["PNDF","PNDF is the government drug formulary."]],"PubMed is a free search engine accessing primarily MEDLINE. (Sec. V)"),
+ Q("Who maintains the MEDLINE database?",1,"US National Library of Medicine",[["Philippine Health Insurance Corporation","PhilHealth reimburses drugs and hosts the PNDF download."],["American Medical Association","It publishes JAMA."],["US Food and Drug Administration","The trans does not name it."]],"The US National Library of Medicine in Bethesda maintains it. (Sec. V)"),
+ Q("MeSH is used to index articles from how many leading biomedical journals?",1,"5,400",[["3,000","No such figure is given for MeSH."],["7,500","No such figure is given."],["166,949","That is a result count for high cholesterol."]],"MeSH indexes articles from 5,400 journals. (Sec. V)"),
+ Q("Why is industry information considered unbalanced?",2,"It stresses efficacy and downplays safety",[["It is hard for physicians to obtain","It is readily available."],["It is nearly always several years out of date","Lag is the textbook problem."],["It contains no information on dosing","Representatives do give dosage."]],"Positive aspects are emphasized while adverse reactions, interactions and safety get little coverage. (Sec. II)"),
+ Q("Why may a textbook not reflect the latest RCTs?",2,"Its updates lag by 3 to 5 years",[["Its authors avoid using trial data","Textbooks such as Harrison's do incorporate RCTs."],["It is published without any editing","That is not stated."],["It is funded by drug companies","That is not stated for textbooks."]],"The publication delay means recent studies are not yet included. (Sec. III)"),
+ Q("Why is MIMS alone insufficient to choose the most efficacious drug?",2,"It lists products but compares no outcomes",[["It omits the price of every listed tablet","It does give cost."],["It excludes all drugs for any chronic diseases","It gives options for hypertension and asthma."],["It lists only government-supplied drugs","That is closer to the PNDF."]],"It gives effects, formulations and cost but no comparative efficacy or risk. (Sec. IV)"),
+ Q("Why is a general web search engine discouraged as the main source?",2,"Results may be inaccurate or unvetted",[["It cannot find any published medical articles","It can find them, but without quality control."],["It charges a fee for every search","No fee is mentioned."],["It searches only MeSH headings","MeSH is used by MEDLINE and PubMed."]],"Data may not be accurate, proofread or timely, and may be AI-generated. (Sec. IV)"),
+ Q("What is the effect of joining two terms with OR?",2,"The search expands to either term",[["The search narrows down to both terms","That is AND."],["The second term is excluded","That is NOT."],["The two words become one phrase","That needs double quotes."]],"OR retrieves articles with either keyword, useful for synonyms. (Sec. VI)"),
+ Q("What is the main risk of using NOT?",2,"Relevant results may be omitted",[["The total result count may double","NOT reduces results."],["Every synonym gets added","OR is used for synonyms."],["The root word gets expanded","That is truncation."]],"NOT excludes any article with the word, so you may omit too many. (Sec. VI)"),
+ Q("Why is truncation not recommended in PubMed?",2,"It pulls in every word sharing the root",[["It returns only the exact phrase you typed","That is what quotes do."],["It removes all articles with the root","That would be NOT."],["It works only inside parentheses","No such rule is given."]],"Truncation expands the search to all words beginning with the root. (Sec. VI)"),
+ Q("What do parentheses do in a PubMed search?",2,"Make the terms inside run first",[["Exclude the terms inside them","NOT excludes terms."],["Force the words into one phrase","Double quotes do that."],["Add all endings to a root word","The asterisk does that."]],"Operations inside parentheses are searched first and must group OR terms. (Sec. VI)")
+]},
+{key:"cases", label:"Case-based", items:[
+ Q("A clerk has a question about how a new drug interacts with her patient's medicine and wants the most detailed product information. Whom should she ask, and how?",3,"The manufacturer, with a specific question",[["The manufacturer, with a broad, generic question","Broad questions are discouraged."],["A colleague, with a general question","A colleague lacks detailed product data."],["A sponsored journal, by browsing it","These are advertising-heavy and weakly critical."]],"Manufacturers have the most detailed information when the question is specific. (Sec. II)"),
+ Q("A physician saved several reprints years ago and finds none that fits today's patient. Which limitation is this?",3,"Limited scope of personal files",[["Publication delay of textbooks","The source here is personal files."],["Bias of industry information","No company material is involved."],["Excess results from long phrases","No search was run."]],"Personal files may not contain an article answering the specific question. (Sec. III)"),
+ Q("A glossy free magazine full of drug advertisements arrives at a clinic. How should it be classified?",3,"Sponsored journal, a throw away",[["Peer-reviewed scholarly journal","Those undergo expert scrutiny."],["Government drug formulary","The PNDF is a formulary, not a magazine."],["Specialized society journal","Throw aways come from non-professional societies."]],"Glossy, free, heavy advertising identifies a sponsored journal. (Sec. III)"),
+ Q("A patient's prescribed drug is not in the National Formulary. What follows?",3,"PhilHealth will not reimburse it",[["Pharmacies may not dispense it","The trans states only a reimbursement consequence."],["It becomes a reserve antimicrobial","Reserve antimicrobials are flagged within the PNDF."],["MIMS removes it from its listing","MIMS lists drugs available in the market."]],"Drugs outside the National Formulary cannot be reimbursed from PhilHealth. (Sec. IV)"),
+ Q("A student wants articles on poverty as it affects children only. Which search fits?",3,"children AND poverty",[["children OR poverty","OR returns articles on either topic."],["children NOT poverty","This removes the poverty articles."],["poverty NOT children","This removes the child articles."]],"AND gives the intersection. (Sec. VI)"),
+ Q("A search must cover global warming and sea level in either California or the Pacific coast. Which is correct?",3,"\"Global warming\" AND \"sea level\" AND (California OR \"pacific coast\")",[["\"Global warming\" OR \"sea level\" OR (California AND \"pacific coast\")","The operators are reversed."],["\"Global warming\" AND \"sea level\" NOT (California OR \"pacific coast\")","NOT removes the wanted places."],["\"Global warming\" AND (\"sea level\" OR California) AND \"pacific coast\"","This groups a topic with a place instead of the two places."]],"Synonymous places are joined by OR inside parentheses. (Sec. VI)"),
+ Q("A resident types \"56-year-old female with cough\" and gets a huge, irrelevant list. What is the best fix?",3,"Search only the specific key terms",[["Add more descriptive words about the patient","More words inflate results further."],["Join every word with OR","OR expands the search."],["Truncate the longest word","Truncation expands the search."]],"PubMed searches every word of a long phrase. (Sec. IX)"),
+ Q("A search of 82 articles on a therapy question is too large. Which refinement does the trans favor?",3,"Filter by article type such as RCT",[["Limit the list by year of publication","The trans says this is not recommended."],["Replace AND with OR","OR enlarges the result."],["Add a truncated term","Truncation expands the search."]],"The RCT filter narrowed 82 results to 7. (Sec. VII)"),
+ Q("A clerk's history shows #3 as UTI, #4 as History, #5 as Culture and #6 as Accuracy. What should be typed to combine them?",3,"#3 AND #4 AND #5 AND #6",[["#1 AND #2 AND #3 AND #4","Those numbers are not the ones for these terms."],["#3 OR #4 OR #5 OR #6","OR would expand the results."],["#3 NOT #4 NOT #5 NOT #6","NOT excludes the other terms."]],"Use the appropriate numbers from your own search history. (Sec. VII)"),
+ Q("A hypertensive man asks which of several brands is cheapest per tablet. Which source answers this directly?",3,"MIMS",[["MeSH","MeSH is an indexing vocabulary."],["A textbook","Textbooks are not price lists."],["PubMed RCT filter","Trials address effects rather than current shelf price."]],"MIMS gives the cost of each tablet. (Sec. IV)"),
+ Q("A woman with dysuria has a pretest probability of UTI of 50% and positive history findings with an LR of at most 2.2. The treatment threshold is 80%. What is the best step?",4,"Request a urinalysis before treating",[["Start empiric antibiotics for her at once","The threshold has not been reached."],["Rule out UTI and discharge her","History and PE cannot rule it out either."],["Repeat the history until positive","History findings do not move probability enough."]],"History and PE are insufficient to cross the threshold. (Sec. VIII)"),
+ Q("A dipstick in a symptomatic woman shows positive nitrite. How should this be read?",4,"It accurately predicts UTI",[["It rules out UTI","A negative urinalysis, at low pretest probability, rules out."],["It adds nothing to history","Nitrite is an accurate predictor."],["It replaces the need to treat","It supports the diagnosis and therefore treatment."]],"Positive nitrite, moderate pyuria and bacteriuria are accurate predictors. (Sec. VIII)"),
+ Q("A man wants lifestyle change instead of a statin. Which statement is supported by the selected trial?",4,"Lifestyle plus two supplements matched simvastatin",[["Lifestyle change on its own clearly beat simvastatin","The trial did not test lifestyle alone."],["Simvastatin failed to lower LDL cholesterol","Both groups lowered LDL."],["Statins should never be used for prevention","The trial makes no such claim."]],"The alternative arm included red yeast rice and fish oil. (Sec. VII)"),
+ Q("A woman with a low pretest probability of UTI has a negative urinalysis. What can you conclude?",4,"The diagnosis can be ruled out",[["The diagnosis is confirmed","A negative test does not confirm disease."],["Antibiotics should be started now","There is no support for disease."],["The result has no meaning","It is informative at low pretest probability."]],"A negative urinalysis rules out UTI when pretest probability is low. (Sec. VIII)")
+]},
+{key:"prof", label:"Professor-style (Unit Test pattern)", items:[
+ Q("A clinician needs the newest evidence on a therapy first published last year. Which source is LEAST likely to contain it?",3,"A major textbook",[["A peer-reviewed journal","Journals publish new studies first."],["A PubMed search","It retrieves recent MEDLINE records."],["A specialty convention","Conventions carry current updates."]],"Pattern: source lag. Textbooks trail by 3 to 5 years. (Sec. III)"),
+ Q("Which of the following is NOT a characteristic of throw away journals?",3,"Expert peer scrutiny",[["Free of charge","This is one of their features."],["Glossy and easy to digest","This is one of their features."],["More advertisement","This is one of their features."]],"Pattern: negative stem. Peer scrutiny is borrowed from scholarly journals. (Sec. III)"),
+ Q("Which statement about the PNDF is FALSE?",3,"It settles which drug is most efficacious",[["It lists generic name and strength","True of its Essential Medicines List."],["It flags the reserve antimicrobials too","This is true."],["It affects PhilHealth reimbursement","This is true."]],"Pattern: negative stem. The PNDF does not answer clinical efficacy questions. (Sec. IV)"),
+ Q("A reserve antimicrobial is wanted on the ward. Which reference flags that permission is needed?",3,"PNDF",[["MIMS","MIMS is a market compendium."],["MeSH","MeSH indexes literature."],["JAMA","It is a general journal."]],"Pattern: same class, one discriminator. Only the government formulary flags reserve drugs. (Sec. IV)"),
+ Q("A student wants to see the subtypes under asthma that PubMed uses for indexing. What should be opened?",3,"MeSH",[["The RCT filter","Filters narrow results by article type."],["The NOT operator","NOT excludes terms."],["The truncation wildcard","It matches word endings, not indexed subtypes."]],"Pattern: tool to task. MeSH shows the hierarchy of terms. (Sec. V)"),
+ Q("A search for mimic* is run. Which result set should be expected?",3,"Mimic, mimics and mimicking",[["Only the exact word mimic","The asterisk adds endings."],["Every article lacking mimic","That would be NOT."],["Only the phrase in quotes","No quotes were used."]],"Pattern: predict the output. The wildcard finds words starting with the root. (Sec. VI)"),
+ Q("A two-word concept is not a MeSH term. How should it be entered?",3,"In double quotes",[["In parentheses","Parentheses set the order of operations."],["With an asterisk","That truncates."],["Joined by OR","That retrieves either word alone."]],"Pattern: symbol to function. Quotes search the words as a phrase. (Sec. VI)"),
+ Q("Which is the correct handling of \"among adults with\" when building a search?",3,"Leave the filler words out",[["Enter them in double quotes","They carry no searchable concept."],["Join them to P with OR","This inflates results."],["Rank them as the first term","Rank belongs to PICO key terms."]],"Pattern: trap. Isolate specific key terms only. (Sec. VII)"),
+ Q("For the high cholesterol search, which term is ranked 2?",1,"Weight loss",[["High cholesterol","It is rank 1, the P."],["Statin","It is rank 3, the C."],["Prevention","It is rank 4, the O."]],"Pattern: series. P, I, C, O were ranked 1 to 4. (Sec. VII)"),
+ Q("In the UTI search, what is ranked 3?",1,"Culture",[["UTI","It is rank 1."],["History","It is rank 2."],["Accuracy","It is rank 4."]],"Pattern: series. The comparison is culture. (Sec. VIII)"),
+ Q("How many articles did this year's combined UTI search return?",1,"17",[["7","That was the RCT-filtered LDL search."],["82","That was the combined LDL search."],["948","That is the pooled patient number shown in the abstract figure."]],"Pattern: number swap. The UTI search gave 17 articles. (Sec. VIII)"),
+ Q("After the RCT filter, how many LDL articles remained?",1,"7",[["4","Four is the number of search terms."],["17","That is the UTI search."],["82","That is before filtering."]],"Pattern: number swap. 82 narrowed to 7. (Sec. VII)"),
+ Q("A doctor reads only company leaflets before prescribing. Which problem is most likely?",3,"Biased appraisal of the drug",[["Delayed textbook editions","No textbook is involved."],["Truncated search terms","No search is run."],["Loss of external validity of files","That is the personal file issue."]],"Pattern: scenario to principle. Company material promotes its own product. (Sec. II)"),
+ Q("A cardiologist is asked about a patient in the hallway. How is this source described?",3,"Non-structured",[["Structured","Courses and conventions are the more structured sources."],["Secondary print","No printed compilation is used."],["Controlled vocabulary","That is MeSH."]],"Pattern: classification. Direct consultation is non-structured. (Sec. II)"),
+ Q("A clerk frames: adults with high cholesterol, weight loss, statin, prevention. Which type of question is this?",3,"Therapy",[["Diagnosis","No test is being evaluated."],["Prognosis","No course over time is asked."],["Etiology","No cause or risk factor is asked."]],"Pattern: integration. PICO from M1.2 sets the type, which leads to the RCT filter. (Sec. VII)"),
+ Q("In the UTI question, urine culture plays which PICO role?",3,"Comparison",[["Intervention","History is the intervention."],["Outcome","Accuracy is the outcome."],["Population","Patients with UTI are the population."]],"Pattern: integration. The reference method is the comparison. (Sec. VIII)"),
+ Q("For a therapy question, why does the RCT filter help appraisal and search together?",4,"It keeps the study type suited to therapy",[["It keeps only the very newest publications","Year limits are a separate filter."],["It removes all industry funding","No funding filter is described."],["It guarantees the study is unbiased","Appraisal is still required."]],"Pattern: integration. Question type guides the study design to select. (Sec. VII)"),
+ Q("An LR of 1.0 is obtained from a symptom. What happens to a 50% pretest probability?",4,"It stays at about 50%",[["It rises above 80%","An LR of 1 does not raise probability."],["It falls to zero","An LR of 1 does not lower it."],["It doubles to certainty","An LR is not applied to probability that way."]],"Pattern: integration. An LR near 1 barely changes probability. (Sec. VIII)"),
+ Q("After appraising the lifestyle trial, the physician agrees with the patient's preference. Which EBM steps does this show?",4,"Integrating and deciding",[["Asking and searching","Those came earlier."],["Searching and then filtering","The article was already chosen."],["Asking and appraising","The decision step is missing."]],"Pattern: integration. Evidence plus preference leads to a decision. (Sec. I, VII)"),
+ Q("A search returns zero results. What is the best next step?",3,"Reword the terms to indexed ones",[["Lengthen the phrase that was typed","Long phrases cause further problems."],["Add a NOT operator","NOT narrows even more."],["Limit by publication year","A limit cannot add results."]],"Pattern: troubleshooting. Wording may not match indexed terms. (Sec. IX)")
+]}
+],
+match:[
+ {id:"m2.1-match1", title:"Source and its main limitation", left:"Source", right:"Limitation", pairs:[["Textbook","Delay of several years, secondary source"],["Personal files","Limited scope"],["Industry information","Stresses the positive aspect"],["MIMS","Cannot compare efficacy or adverse risk"],["General web engine","Data may be inaccurate or unvetted"]]},
+ {id:"m2.1-match2", title:"Search symbol and function", left:"Symbol", right:"Function", pairs:[["AND","Articles with both terms"],["OR","Articles with either term"],["NOT","Excludes a term"],["Double quotes","Searches a phrase"],["Parentheses","Searched first"],["Asterisk","Truncation of a root"]]},
+ {id:"m2.1-match3", title:"MIMS code and meaning", left:"Code", right:"Meaning", pairs:[["C","Content or generic component"],["A","Advice such as timing with meals"],["SP","Special precaution"],["AR","Adverse reaction"],["INT","Interaction"],["PP","Presentation and packaging"]]}
+]
+}});
+
+(window.SUMMARY_TABLE_PATCHES = window.SUMMARY_TABLE_PATCHES || []).push({key:"CE20|m2.1", value:{title:"M2.1 · Searching the Literature", tables:[
+ {title:"Sources of information", head:["Source","Strength","Weakness"], rows:[["**Experts**","Direct insight","Non-structured"],["**Industry**","Readily available, detailed product data","Biased toward positives"],["**Textbook**","Useful reference","Delayed, secondary"],["**Peer-reviewed journal**","Expert scrutiny","Must be searched and appraised"],["**PubMed**","Free access to MEDLINE","Needs specific terms"]]},
+ {title:"MIMS and PNDF", head:["Feature","MIMS","PNDF"], rows:[["Content","Drugs in the market, brand and cost","Government formulary, Essential Medicines List"],["Special point","Updated quarterly","PhilHealth reimbursement, reserve antimicrobials"],["Efficacy questions","Not answered","Not answered"]]},
+ {title:"Search operators", head:["Operator","Effect"], rows:[["**AND**","Narrows"],["**OR**","Expands"],["**NOT**","Excludes"],["**Quotes**","Phrase"],["**Parentheses**","Run first"],["**Asterisk**","Truncation"]]},
+ {title:"Two scenarios", head:["Item","LDL","UTI"], rows:[["Key terms","High cholesterol, weight loss, statin, prevention","UTI, history, culture, accuracy"],["Result count","82, then 7 with RCT","17"],["Decision","Lifestyle change first","Urinalysis before antibiotics"]]}
+]}});
+if (window.__dcApplyPatches) window.__dcApplyPatches();
+})();
+</script>
 <script data-reviewer-file="ce20-m2.2.js">
 /* CE20 · Module 2.2 · Medical Informatics: An Overview · Dr. Evelyn B. Yumiaco · Dec 7, 2026 */
 (function(){
@@ -7702,370 +8066,6 @@ match:[
 })();
 if (window.__dcApplyPatches) window.__dcApplyPatches();
 
-</script>
-<script data-reviewer-file="ce20-m2.1.js">/* CE20 · Module 2.1 · Medical Informatics: Searching the Literature · Dr. Evelyn B. Yumiaco · Dec 7, 2026 */
-(function(){
-var N=0, ORD=[1,3,0,2,3,0,2,1,0,2,1,3,2,0,3,1];
-/* Q(stem, level, key, [[wrong, why it is wrong] x3], why the key is right) */
-function Q(q,lvl,k,d,r){ var a=ORD[N++%ORD.length], o=d.map(function(x){return x[0];}), w=d.map(function(x){return x[1];}); o.splice(a,0,k); w.splice(a,0,""); return {q:q,lvl:lvl,opts:o,a:a,r:r,w:w}; }
-function F(n,cap,desc,label){ return {slot:"m2.1-f"+n, label:label||("Figure No. "+n), caption:cap, describes:desc||cap}; }
-function fig(n,cap,desc,label){ var f=F(n,cap,desc,label); f.t="figure"; return f; }
-function why(n,q,a){ return {t:"case", label:"Why?", kind:"question", prompt:q, answer:a}; }
-
-(window.MODULE_PATCHES = window.MODULE_PATCHES || []).push({code:"CE20", module:{
-id:"m2.1",
-short:"M2.1 · Medical Informatics: Searching the Literature",
-meta:"Module 2.1 · Dr. Evelyn B. Yumiaco · December 7, 2026",
-look:"vivid",
-sections:[
-{id:"m2.1-s1", title:"I. Practicing Evidence-Based Medicine", blocks:[
- {t:"note", label:"Source note", text:"References listed by the trans: notes from the discussion by Dr. Evelyn P. Yumiaco (the header prints Evelyn B. Yumiaco) and notes from Batch 2028. CE20 has no designated reference book, so the trans is the only source. Legend: brain icon = Must Know, notepad icon = Old Transes, book icon = Book, star = Highlighted."},
- {t:"prose", text:"**Medical informatics** here means finding medical information efficiently. **Evidence-based medicine** (EBM) means making clinical decisions from appraised research evidence. This module covers its second step, searching the literature."},
- {t:"flow", label:"Diagram 1", title:"Steps needed to practice evidence-based medicine effectively", nodes:[
-  {t:"Ask", sub:"Asking a well-built clinical question"},{t:"Search", sub:"Searching the literature"},{t:"Appraise", sub:"Appraising the evidence"},{t:"Integrate", sub:"Integrating the data"},{t:"Decide", sub:"Making a decision, e.g. whether to give a drug or which diagnostic test is most accurate"}]},
- {t:"note", label:"Links to", text:"CE20 M1.2 (PICO model): the well-built clinical question supplies the terms used in the search."},
- why(1,"Why must a well-built clinical question come before searching the literature?","The terms of the question become the search terms. Without a defined patient, intervention, comparison and outcome, the search has no specific words to combine, so it returns too much or irrelevant material.")
-]},
-{id:"m2.1-s2", title:"II. Ask Experts", blocks:[
- {t:"head", text:"Who are the experts?"},
- {t:"table", title:"Experts to consult", head:["Expert","Who they are"], rows:[
-  ["**Board-certified specialist: Diplomate**","Passed the board exam for their specialty (e.g. Internal Medicine, Surgery, Obstetrics and Gynecology, Pediatrics)"],
-  ["**Board-certified specialist: Fellow**","Higher level than Diplomate: already passed the diplomate exam, practiced for more than 2 years, and complied with their specialty society's requirements"],
-  ["**Pharmacist**","Expert to consult for drug-related questions"]], noFolders:true, widths:[35,65]},
- {t:"head", text:"Unstructured vs structured sources"},
- {t:"columns", head:["Non-structured source","More structured source"], cols:[["Asking an expert directly"],["Attending postgraduate courses","Conventions","Seminars","Workshops"]]},
- {t:"head", text:"How do we get the information?"},
- {t:"prose", text:"Example: you are a clinical clerk in the hospital managing a patient. During the **physical examination** (PE) you gather information to make a diagnosis and develop a treatment plan."},
- {t:"list", items:[
-  "Ask experts, such as a cardiologist, about the diagnosis and proper management of the patient.",
-  "Attend conferences and conventions for ideas and insights on how to make or manage the patient's diagnosis and treatment.",
-  "Ask colleagues for their opinions and clinical experiences.",
-  "**Pharmaceutical industry**: medical representatives (med reps) from different companies give information on drug formulation, indications, dosage and adverse effects. They know more about how drugs are formulated and how they should be used in patient management."]},
- {t:"list", items:[
-  "Doctors must be well informed about the **effects and safety** of drugs.",
-  "Pharmaceutical companies may focus more on promoting the positive aspect of their drug.",
-  "Doctors must be the ones selecting the best drug for their patients."]},
- {t:"head", text:"Information from the pharmaceutical industry"},
- {t:"list", items:[
-  "May be verbal, written or computerized.",
-  "Readily available, with a large budget for promotion.",
-  "Emphasizes the **positive aspect** of the drug with little coverage of the negative aspect: it highlights efficacy while downplaying adverse drug reactions, drug interactions and safety.",
-  "Commercial information is tailored to a specific situation or prescriber.",
-  "Some doctors rely heavily on it: they rely on med reps instead of reading journals, **randomized controlled trials** (RCTs, studies that assign patients to groups by chance) or **systematic reviews** (structured summaries of all studies on one question).",
-  "Disadvantage: it introduces **bias** (a systematic tilt away from the truth), because representatives promote their own product so physicians will prescribe it.",
-  "Doctors must not rely solely on the pharmaceutical industry. They must acquire the skill to search and appraise literature themselves for balanced information."]},
- {t:"list", items:[
-  "If you have specific questions about a drug, ask the **manufacturer** directly: they have the most accurate and detailed information about their product.",
-  "Make your questions **specific** rather than broad or generic.",
-  "This helps you understand both the advantages and disadvantages of the drug."]},
- why(2,"1. Why is a med rep's information considered biased even when each statement is true? 2. Why ask a manufacturer a specific question instead of a generic one?","1. Selection: efficacy is highlighted while adverse reactions, interactions and safety are downplayed, because the aim is to get the product prescribed. 2. A specific question gets the detailed product fact you need, including the disadvantage, while a broad one invites a general promotional answer.")
-]},
-{id:"m2.1-s3", title:"III. Textbooks, Personal Files and Journals", blocks:[
- {t:"head", text:"Major textbooks"},
- {t:"prose", text:"Textbooks can be a useful reference. Example: **Harrison's** incorporates recent guidelines, systematic reviews and RCTs. The disadvantage is time and source:"},
- {t:"list", items:[
-  "Information may be **outdated**, as references are often three or more years old.",
-  "There is typically a **3-to-5-year delay** (Harrison's updates roughly every 3 years), so the latest RCTs, guidelines, systematic reviews and **meta-analyses** (pooled statistical analyses of several studies) are not yet reflected.",
-  "A textbook is a **secondary source** (a compilation with author input) rather than primary research (the original study).",
-  "Foreign or US-based textbooks may reflect drugs that are not locally appropriate in Asia."]},
- {t:"head", text:"Finding articles in your files"},
- {t:"list", items:[
-  "**Limited in scope**: your file may not contain articles that answer your specific clinical question.",
-  "Articles may not be **peer-reviewed** or from credible sources, and findings may lack **external validity** (generalizability to the general population)."]},
- {t:"head", text:"Searching in the library"},
- {t:"table", title:"Types of journal in the library", head:["Journal type","Features"], rows:[
-  ["**Non-peer-reviewed journal**","Not evaluated by peers. Published directly upon author submission without review"],
-  ["**Sponsored journal**, a sponsored medical journal (\"throw aways\")","Glossy, easily digestible, free of charge, more advertisement, published by a non-professional society, deficient in critical editorials"],
-  ["**Peer-reviewed journal** (scholarly publication)","The author's work, research or ideas are scrutinized by experts in the same field (peers), considered necessary to ensure academic scientific quality"]], noFolders:true, widths:[32,68]},
- {t:"prose", text:"Example of **peer review**: a pulmonologist reviews a pulmonary medicine article."},
- {t:"head", text:"General and specialized journals"},
- {t:"prose", text:"**General journals** carry general types of articles. **JAMA** (Journal of the American Medical Association) is one of the most important general medical journals. **Specialized journals** are published according to specialty, such as **Chest** for pulmonary diseases and **Journal of Stroke** for stroke cases."},
- {t:"figrow", figs:[F(1,"JAMA, a general medical journal."),F(2,"Chest and the International Journal of Stroke, specialized journals.",null,"Figure No. 2 & 3")]},
- why(3,"1. Why can a current textbook still miss the newest evidence? 2. Why does peer review raise quality?","1. Writing and publishing take years, so studies from the last 3 to 5 years are not yet compiled into it. 2. Experts in the same field scrutinize the work before publication, so errors and weak claims are more likely to be caught than when an article is published directly on submission.")
-]},
-{id:"m2.1-s4", title:"IV. Drug References and Computerized Search", blocks:[
- {t:"head", text:"Drug compendia"},
- {t:"prose", text:"**Drug compendia** are publications that list the drugs available in the market. **MIMS** is a compendium of all the drugs available in the market, giving the drug name, brand name, strength and dosage."},
- fig(4,"MIMS cover and a sample MIMS page.",null,"Figure No. 4 & 5"),
- {t:"prose", text:"Sample entry (December 2022 edition, azithromycin): classification **Macrolide**, brand name Azimax, manufacturer Cathay Drug."},
- {t:"table", title:"MIMS entry abbreviations", head:["Code","Meaning"], rows:[
-  ["C","Content or component (generic name, e.g. Azithromycin monohydrate)"],["Rx","Requires prescription"],["I","Indication"],["D","Dosage"],["A","Advice (e.g. before or after meals)"],["CI","Contraindication"],["SP","Special precaution"],["AR","Adverse reaction"],["INT","Interaction"],["PP","Presentation and packaging (plus cost per box, tablet or bottle)"]], noFolders:true, widths:[18,82]},
- {t:"head", text:"Can MIMS be used for evidence-based management?"},
- {t:"prose", text:"MIMS is **limited** because its content only features the **mechanism of action** (MOA), brand names, dosage form, dose and price. It is only updated **quarterly**, so it easily becomes outdated."},
- {t:"columns", head:["MIMS advantages","MIMS disadvantages"], cols:[
-  ["Provides options when choosing drugs for conditions such as hypertension and asthma","Gives the cost of each tablet"],
-  ["Only tells you the known drugs in the market","Does not indicate which drug is the most efficacious, since it only gives effects, side effects, formulations, cost and similar factors","Cannot calculate the comparative risk of adverse effects between drugs"]]},
- {t:"head", text:"Philippine National Drug Formulary (PNDF)"},
- {t:"list", items:[
-  "Contains drugs that are assembled or created by the **government**.",
-  "If a doctor prescribes a drug that is not in the National Formulary, the patient **cannot reimburse** it from **PhilHealth**.",
-  "Downloadable if you search. Latest edition: **8th Edition (2019)**, updated November 2022, downloadable for free from the PhilHealth website.",
-  "Contains the **Essential Medicines List**: generic name (active ingredient), preparation (tablet, oral, liquid) and strength.",
-  "Flags **reserve antimicrobials** that cannot be prescribed without permission.",
-  "Limitation: does **not** answer clinical efficacy questions.",
-  "Abroad, physicians also rely on standard references such as the **Physicians' Desk Reference** and national clinical formularies."]},
- fig(6,"Philippine National Drug Formulary covers (8th and 7th editions)."),
- {t:"head", text:"Computerized search"},
- {t:"prose", text:"Using **Google, Yahoo or MSN** as the main search engine is **not advisable**, because the data may not be accurate, proofread or within the timeframe. Results may include non-peer-reviewed articles or AI-generated content."},
- fig(7,"General web search engines."),
- why(4,"1. Why can neither MIMS nor the PNDF tell you which of two drugs works better? 2. Why does it matter to a Filipino patient whether a drug is in the PNDF?","1. Both list products and their details (name, form, strength, cost) but do not compare outcomes from studies, which is what efficacy requires. 2. PhilHealth does not reimburse a drug outside the National Formulary, so the patient pays for it.")
-]},
-{id:"m2.1-s5", title:"V. PubMed and MeSH", blocks:[
- {t:"list", items:[
-  "**PubMed** is a free search engine accessing primarily the **MEDLINE** database of references and abstracts on life sciences and biomedical topics. {MK}",
-  "The **US National Library of Medicine** at the National Institute for Health in Bethesda, Maryland maintains the MEDLINE database.",
-  "PubMed contains **clinical queries**."]},
- fig(8,"PubMed home page, with Clinical Queries boxed."),
- {t:"head", text:"Medical Subject Headings (MeSH)"},
- {t:"list", items:[
-  "**MeSH** is MEDLINE's comprehensive **controlled vocabulary** (a fixed list of approved terms) for indexing journal articles and books in the life sciences. It serves as a **thesaurus** that facilitates searching.",
-  "It consists of sets of terms naming **descriptors** in a **hierarchical structure** that permits searching at various levels of specificity.",
-  "It is used for indexing articles from 5,400 of the world's leading biomedical journals for the MEDLINE/PubMed database."]},
- {t:"head", text:"Accessing MeSH in PubMed"},
- {t:"flow", label:"Diagram 2", title:"Accessing MeSH", nodes:[
-  {t:"Open PubMed", sub:"Scroll to the bottom of the page"},{t:"Click MeSH"},{t:"Enter a term", sub:"e.g. asthma"},{t:"View indexing terms", sub:"All subclassifications used by PubMed: occupational asthma, aspirin-induced asthma, exercise-induced asthma"}]},
- why(5,"Why does a controlled vocabulary help when authors use different words for the same disease?","Each article is indexed under one approved heading whatever wording the author used, so searching the heading retrieves them together, and the hierarchy lets you go broader (asthma) or narrower (occupational asthma).")
-]},
-{id:"m2.1-s6", title:"VI. Search Strategies in PubMed", blocks:[
- {t:"head", text:"Boolean operators"},
- {t:"prose", text:"**Boolean operators** are the words AND, OR and NOT, which set how search terms are combined."},
- {t:"table", title:"Table No. 1 · Boolean operators", head:["Operator","Search example","How it works"], rows:[
-  ["**AND**","children AND poverty","**Narrows** a search: retrieves results that have both keywords (the intersection)"],
-  ["**OR**","advertising OR marketing","**Expands** a search: retrieves results that have either keyword. Useful for synonyms"],
-  ["**NOT**","sustainable NOT environment","**Narrows** a search: excludes results with unwanted keywords. Be careful, you may omit too many results"]], noFolders:true, widths:[18,32,50]},
- {t:"list", items:[
-  "**AND is the usual operator**, because what is needed is the intersection of terms: the article that contains both words, strictly that combination. {MK}",
-  "**OR** gets articles containing either advertising or marketing. Some articles may combine both, but it will be a big amount of data.",
-  "**NOT** will not get any article that contains that word or topic."]},
- {t:"note", label:"Source note", text:"The trans also writes that OR gets articles \"that contain the 2 words\". Its table and example show that OR retrieves articles with **either** word, not necessarily both."},
- {t:"head", text:"Other strategies"},
- {t:"prose", text:"Enclosed words in parenthesis, phrase quotes and truncation refine a search further."},
- {t:"table", title:"Phrase quotes, parentheses and truncation", head:["Strategy","What it does","Example or caution"], rows:[
-  ["**Double quotes**","Searches the words as a phrase. Use when the phrase is not in MeSH","\"affirmative action\", \"working mother\""],
-  ["**Parentheses**","The terms and operations inside are searched **first**. Must be used to group terms joined by OR","\"Global warming\" AND \"sea level\" AND (California OR \"pacific coast\")"],
-  ["**Truncation** with * (asterisk wildcard)","Finds all terms that begin with a given string of text","mimic* retrieves mimic, mimics, mimicking. **Not recommended for PubMed**: it expands the search to everything containing the root word"]], noFolders:true, widths:[24,38,38]},
- why(6,"1. Why does AND shrink the result count while OR grows it? 2. Why must OR terms sit inside parentheses? 3. Why is truncation discouraged in PubMed?","1. AND keeps only the overlap of the two sets of articles, while OR keeps everything in either set. 2. The parentheses make the alternatives combine first, so the combined set is then intersected with the other terms. 3. Every word starting with the root is pulled in, which expands the search with irrelevant results.")
-]},
-{id:"m2.1-s7", title:"VII. Application: Clinical Scenario 1", blocks:[
- {t:"case", label:"Clinical case", kind:"study", prompt:"AB, a 50-year-old male, has **high LDL cholesterol** levels. The physician discussed the possibility of starting him on **statins** to lower his cholesterol level. However, ==he is hesitant to take statins because of the cost and possible adverse effects==. He requested that he would try to change his lifestyle first before starting medications. Clinical dilemma: should the physician push statin therapy or agree to the patient's preference for lifestyle change first?", findings:[["BP","120/80"],["PE","Overweight but other findings are unremarkable"],["Laboratory test","Elevated LDL cholesterol"],["Risk factors","No other risk factors"]]},
- {t:"head", text:"Step 1: Identify terms fit for your PICO question"},
- {t:"table", title:"Scenario 1 PICO", head:["Element","Content"], rows:[["Patient / Problem","Among adults with high cholesterol"],["Intervention","How effective is weight loss"],["Comparison","Compared to statin"],["Outcome","Prevention"],["Type of question","Therapy"]], noFolders:true, widths:[30,70]},
- {t:"prose", text:"Full clinical question: \"Among adults with high cholesterol, how effective is lifestyle change compared to statin in reducing high LDL cholesterol levels?\""},
- {t:"head", text:"Step 2: Create a search strategy"},
- {t:"list", items:[
-  "**Underline key terms**, the most specific to your question. Shorten them: you cannot use the actual question in searching.",
-  "Isolate single terms only. Do **not** enter filler words like \"among\", \"adults\" or \"the\".",
-  "**Number the PICO elements** in order of importance from 1 to 4.",
-  "Think of **alternative spellings, synonyms and truncations**."]},
- {t:"table", title:"Table No. 2 · Order of importance", head:["PICO","Key term","Ranking"], rows:[["P","High cholesterol","1"],["I","Weight loss","2"],["C","Statin","3"],["O","Prevention","4"]], noFolders:true, widths:[20,55,25]},
- {t:"head", text:"Step 3: Go to PubMed"},
- {t:"prose", text:"Go to https://pubmed.ncbi.nlm.nih.gov, then go to **Advanced Search**."},
- fig(10,"The Advanced link under the PubMed search box."),
- {t:"head", text:"Step 4: Searching"},
- {t:"list", ord:true, items:[
-  "Type the chosen term in the search bar and press search, starting from PICO rank 1 up to rank 4.",
-  "High cholesterol gives 166,949 results. Weight loss (or lifestyle change) gives 189,405 results. Prevention gives more than 3,000,000 results.",
-  "Click **Advanced** again after each search.",
-  "Repeat until all your terms have been searched."]},
- {t:"figrow", figs:[F(11,"Advanced Search Builder."),F(12,"Searching each term and adding it to the query box.")]},
- fig(13,"Click Advanced again after a search."),
- {t:"head", text:"Step 5: Combine the terms"},
- {t:"prose", text:"PubMed shows your **search history**. Combine all 4 terms by typing **#1 AND #2 AND #3 AND #4** in the search bar, then click Search. The numbers need not be 1 to 4: use the appropriate numbers from your own search history."},
- {t:"figrow", figs:[F(14,"Search history with the four searches."),F(15,"Combining the searches with AND.")]},
- {t:"note", label:"Source note", text:"Counts differ between the trans text and its screenshot: Figure No. 14 shows 174,847 (high cholesterol), 201,146 (weight loss), 73,952 (statin) and 3,554,780 (prevention). The counts change as PubMed adds articles."},
- {t:"head", text:"Step 6: Choosing your journal"},
- {t:"list", items:[
-  "The search revealed **82 results**. To narrow them, use the **filters** on the left side of the page.",
-  "**Publication year**: limiting by publication year is **not recommended**.",
-  "**Type of research** (e.g. Randomized Controlled Trial): selecting RCT narrowed the 82 results to **7 articles**.",
-  "After applying the filter, choose the better journals for answering your query."]},
- {t:"figrow", figs:[F(16,"Filters panel."),F(17,"RCT filter leaving 7 results.")]},
- {t:"figrow", figs:[F(18,"The selected article in the results list."),F(19,"Its abstract, conclusion boxed.")]},
- {t:"head", text:"Selected study and evidence-based decision"},
- {t:"table", title:"Scenario 1 decision", head:["Item","Content"], rows:[["Article","Simvastatin versus therapeutic lifestyle changes and supplements: randomized primary prevention trial"],["Result","Lifestyle change combined with ingestion of **red yeast rice and fish oil** reduced LDL cholesterol in proportions similar to standard therapy with simvastatin"],["Decision","Agree with the patient's preference to try lifestyle change first (evidence-based)"]], noFolders:true, widths:[22,78]},
- {t:"note", label:"AI suggests", text:"The trial's alternative group received lifestyle change plus **red yeast rice and fish oil**, so it does not show that lifestyle change alone matches simvastatin. The abstract in Figure No. 19 also asks for confirmation in larger trials."},
- why(7,"1. Why is the actual clinical question not typed into PubMed? 2. Why are the four searches joined with AND rather than OR?","1. PubMed searches the individual words, so filler words inflate and dilute the results. Only the specific key terms are searched. 2. The answer needs articles that deal with all four elements together, which is the intersection. OR would return every article on any one of them.")
-]},
-{id:"m2.1-s8", title:"VIII. Application: Clinical Scenario 2", blocks:[
- {t:"case", label:"Clinical case", kind:"study", prompt:"On a medical mission in a community with low resources, a 20-year-old female has a complaint of **dysuria** (painful urination) and **frequency**. Clinical dilemma: without a medical technologist or urinalysis facility, can you start antibiotic treatment based on history and PE alone?"},
- {t:"head", text:"Step 1: PICO"},
- {t:"table", title:"Scenario 2 PICO", head:["Element","Content"], rows:[["Patient / Problem","Urinary tract infection (UTI)"],["Intervention","History"],["Comparison","Culture"],["Outcome","Accuracy"]], noFolders:true, widths:[30,70]},
- {t:"prose", text:"Full clinical question: \"Among patients with dysuria, is clinical history compared to urine culture accurate in establishing the diagnosis?\""},
- {t:"note", label:"Links to", text:"CE20 M1.2 framed this dysuria scenario with urinalysis as the comparison. This module uses urine culture."},
- {t:"head", text:"Step 2: Create a search strategy"},
- {t:"prose", text:"Underline the key terms most specific to your question, number the PICO elements in order of importance from 1 to 4, and think of alternate spellings, synonyms and truncations."},
- {t:"table", title:"Table No. 3 · Order of importance", head:["PICO","Key term","Ranking"], rows:[["P","UTI","1"],["I","History","2"],["C","Culture","3"],["O","Accuracy","4"]], noFolders:true, widths:[20,55,25]},
- {t:"head", text:"Step 3: PubMed search"},
- {t:"list", ord:true, items:[
-  "Type the term ranked 1 into the search box and press search.",
-  "Go back to the search builder, type the next term and press search.",
-  "Repeat until you have typed all four search terms. The search history then looks like the one in Figure No. 21.",
-  "Go to the search builder and add the word **AND** to reduce the number of articles to a manageable number."]},
- {t:"figrow", figs:[F(20,"First term (UTI) in the builder."),F(21,"Search history with the four terms.")]},
- {t:"prose", text:"This year's combined search resulted in **17 articles**. You can reduce them by limiting the search to RCTs only (an optional step), then look for the article that will answer your clinical question."},
- {t:"figrow", figs:[F(22,"Combining the four searches."),F(23,"Results of the combined search.")]},
- {t:"head", text:"Selected study and evidence-based decision"},
- {t:"prose", text:"Article: \"History and PE exam plus laboratory testing for the diagnosis of adult female UTI\"."},
- {t:"list", items:[
-  "**No single history or PE finding** can accurately rule in or rule out UTI in symptomatic women. {MK}",
-  "Urinalysis with **positive nitrite** or **moderate pyuria** (white cells in urine) and/or **bacteriuria** (bacteria in urine) are accurate predictors of UTI.",
-  "If the pretest probability of UTI is low, a **negative urinalysis** can rule out the diagnosis.",
-  "Decision: **do not start antibiotics** based on history and PE alone. Request a urinalysis."]},
- fig(24,"Abstract results of the selected study."),
- {t:"head", text:"Study results: likelihood ratio and threshold"},
- {t:"prose", text:"**Pretest probability** is the chance of disease before a finding, and **posttest probability** is the chance after it. A **likelihood ratio** (LR) says how strongly a finding moves one to the other (near 1 means hardly at all). The **therapeutic threshold** is the probability above which you treat."},
- {t:"list", items:[
-  "History and PE have a **positive likelihood ratio** that is insufficient to alter the pretest probability.",
-  "The patient has a 50% chance of UTI based on history and PE. A likelihood range of 0.8 to 2.2 will not alter the posttest probability.",
-  "With pretest probability set at 50% and therapeutic threshold 80%, the patient is treated only when the probability surpasses the threshold.",
-  "A positive history and PE will not change management if the threshold for treatment has not been reached.",
-  "So history and PE are not enough to exceed the posttest probability needed to start treatment."]},
- {t:"flow", label:"Diagram 3", title:"Why history and PE alone do not start antibiotics", nodes:[
-  {t:"Pretest 50%", sub:"Chance of UTI"},{t:"History and PE", sub:"+LR 0.8 to 2.2, little change"},{t:"Below 80%", sub:"Treatment threshold not reached"},{t:"Request urinalysis", sub:"Do not start antibiotics yet"}]},
- {t:"note", label:"AI suggests", text:"The trans says history and PE are not enough to \"exceed the posttest probability\". The likely meaning is that they cannot raise the posttest probability above the **therapeutic threshold** of 80%."},
- why(8,"1. Why does an LR near 1 leave the decision unchanged? 2. Why can a negative urinalysis rule out UTI only when pretest probability is low?","1. It barely moves the probability, so a 50% pretest probability stays well short of the 80% threshold. 2. Starting low, a negative result pushes the probability low enough to dismiss the diagnosis. Starting high, the remaining probability may still be meaningful.")
-]},
-{id:"m2.1-s9", title:"IX. PubMed Search Troubleshooting", blocks:[
- {t:"list", items:[
-  "If your search yields **zero or irrelevant results**, modify your search terms: your wording may not match PubMed's **indexed terms**.",
-  "**Avoid long phrases** (e.g. \"56-year-old female\"): PubMed searches every individual word (including \"the\"), which excessively inflates results."]},
- why(9,"A search returns nothing useful. What are the two likeliest faults in the typed terms?","The wording does not match PubMed's indexed terms (check MeSH), or a long phrase was typed so that each word was searched separately and swamped the results.")
-]},
-{id:"m2.1-s10", title:"X. Final Review", blocks:[
- {t:"key", label:"Must remember", items:[
-  "EBM → ask, search, appraise, integrate, decide.",
-  "Textbooks lag 3 to 5 years and are secondary sources. Peer review is the mark of a scholarly journal.",
-  "MIMS and PNDF list drugs but do not answer which drug is most efficacious.",
-  "PubMed is free, searches MEDLINE, and MeSH is its controlled vocabulary.",
-  "AND narrows to the overlap, OR expands, NOT excludes. Truncation is not recommended in PubMed.",
-  "Search single key terms ranked by PICO, then combine with #1 AND #2 AND #3 AND #4.",
-  "History and PE alone cannot rule UTI in or out: request a urinalysis."]}
-]}
-],
-summary:[
- "## I. Practicing Evidence-Based Medicine",
- "Ask a well-built question → search → appraise → integrate → make a decision",
- "## II. Ask Experts",
- "**Diplomate** → passed the specialty board exam",
- "**Fellow** → diplomate, practiced more than 2 years, met society requirements",
- "**Pharmacist** → drug-related questions",
- "Asking an expert → non-structured, courses and conventions → more structured",
- "**Pharmaceutical industry** → readily available but stresses positives, biased",
- "- Ask the manufacturer specific questions",
- "## III. Textbooks, Personal Files and Journals",
- "**Textbook** → secondary source, 3 to 5 year delay, may not fit Asia",
- "**Personal files** → limited scope, may lack peer review and external validity",
- "**Sponsored journal** → glossy throw away with advertisement",
- "**Peer-reviewed journal** → scholarly, JAMA general, Chest and Journal of Stroke specialized",
- "## IV. Drug References and Computerized Search",
- "**MIMS** → market drugs, cost, updated quarterly, no efficacy comparison",
- "**PNDF** → government formulary, 8th Edition (2019), updated November 2022",
- "- Not in PNDF → no PhilHealth reimbursement",
- "- Flags reserve antimicrobials",
- "Google, Yahoo, MSN → not advisable",
- "## V. PubMed and MeSH",
- "**PubMed** → free, primarily MEDLINE, US National Library of Medicine",
- "**MeSH** → controlled vocabulary and thesaurus, hierarchical, 5,400 journals",
- "## VI. Search Strategies",
- "**AND** → both terms, narrows, used most",
- "**OR** → either term, expands, synonyms",
- "**NOT** → excludes, may omit too much",
- "Quotes → exact phrase, parentheses → searched first",
- "Truncation * → mimic* gives mimic, mimics, mimicking, not recommended",
- "## VII. Clinical Scenario 1",
- "Rank P, I, C, O from 1 to 4 and search single terms",
- "82 results → RCT filter → 7 articles, do not limit by publication year",
- "Lifestyle change plus red yeast rice and fish oil → similar LDL fall to simvastatin",
- "## VIII. Clinical Scenario 2",
- "17 articles for UTI, History, Culture, Accuracy",
- "Positive nitrite, moderate pyuria, bacteriuria → predict UTI",
- "Pretest 50%, +LR 0.8 to 2.2, threshold 80% → urinalysis before antibiotics",
- "## IX. Troubleshooting",
- "No results → change terms to indexed wording",
- "Long phrase → every word searched, results inflate",
- "## Commonly confused",
- "AND vs OR → overlap vs either",
- "Diplomate vs Fellow → passed boards vs higher level after more than 2 years",
- "MIMS vs PNDF → market compendium vs government formulary",
- "Textbook vs journal article → secondary compilation vs primary research"
-],
-quiz:[
-{key:"exam", label:"Recall and Understanding", items:[
- Q("Which step of practicing EBM follows asking a well-built clinical question?",1,"Searching the literature",[["Appraising the found evidence","Appraisal needs articles that the search has not yet found."],["Integrating the data","Integration comes after appraisal."],["Making a decision","The decision is the last step."]],"The order is ask, search, appraise, integrate, decide. (Sec. I)"),
- Q("Which describes a Fellow as distinct from a Diplomate?",1,"Practiced over 2 years and met society requirements",[["Has only just passed the specialty board examination","That describes a Diplomate."],["Is the expert consulted for drug-related questions","That describes the pharmacist."],["Represents a company and explains its products","That is a medical representative."]],"A Fellow has passed the diplomate exam, practiced for more than 2 years and complied with society requirements. (Sec. II)"),
- Q("Which is a non-structured source of information?",1,"Asking an expert directly",[["Attending a postgraduate course","A course is a more structured source."],["Joining a specialty convention","A convention is a more structured source."],["Attending a skills workshop","A workshop is a more structured source."]],"Asking an expert directly is non-structured. (Sec. II)"),
- Q("A textbook is classified as which kind of source?",1,"Secondary source",[["Primary research","Primary research is the original study, not a compilation."],["Sponsored journal","A sponsored journal is a periodical with advertising."],["Controlled vocabulary","That describes MeSH."]],"A textbook is a compilation with author input. (Sec. III)"),
- Q("Which journal is the trans's example of a general medical journal?",1,"JAMA",[["Chest","Chest is specialized for pulmonary diseases."],["Journal of Stroke","It is specialized for stroke."],["MIMS","MIMS is a drug compendium."]],"JAMA is one of the most important general medical journals. (Sec. III)"),
- Q("Which is a feature of sponsored medical journals?",1,"Deficient in critical editorials",[["Rigorous review by field experts","That describes peer-reviewed journals."],["Published by professional societies","They are published by non-professional societies."],["Sold by paid subscription only","They are free of charge."]],"Throw aways are glossy, free, full of advertising and weak in critical editorials. (Sec. III)"),
- Q("In a MIMS entry, what does SP stand for?",1,"Special precaution",[["Side effect profile","Adverse reactions are coded AR."],["Supply and packaging","Packaging is coded PP."],["Standard preparation","This is not a MIMS code in the trans."]],"SP is special precaution. (Sec. IV)"),
- Q("In a MIMS entry, which code covers contraindications?",1,"CI",[["C","C is content or component."],["I","I is indication."],["INT","INT is interaction."]],"CI is contraindication. (Sec. IV)"),
- Q("How often is MIMS updated, according to the trans?",1,"Quarterly",[["Monthly","The trans does not say monthly."],["Every 3 years","That is roughly Harrison's update cycle."],["Every 5 years","That is the upper textbook delay."]],"MIMS is updated quarterly, so it becomes easily outdated. (Sec. IV)"),
- Q("Which database does PubMed primarily access?",1,"MEDLINE",[["MeSH","MeSH is the vocabulary used to index, not the database."],["MIMS drug list","MIMS is a drug compendium."],["PNDF","PNDF is the government drug formulary."]],"PubMed is a free search engine accessing primarily MEDLINE. (Sec. V)"),
- Q("Who maintains the MEDLINE database?",1,"US National Library of Medicine",[["Philippine Health Insurance Corporation","PhilHealth reimburses drugs and hosts the PNDF download."],["American Medical Association","It publishes JAMA."],["US Food and Drug Administration","The trans does not name it."]],"The US National Library of Medicine in Bethesda maintains it. (Sec. V)"),
- Q("MeSH is used to index articles from how many leading biomedical journals?",1,"5,400",[["3,000","No such figure is given for MeSH."],["7,500","No such figure is given."],["166,949","That is a result count for high cholesterol."]],"MeSH indexes articles from 5,400 journals. (Sec. V)"),
- Q("Why is industry information considered unbalanced?",2,"It stresses efficacy and downplays safety",[["It is hard for physicians to obtain","It is readily available."],["It is nearly always several years out of date","Lag is the textbook problem."],["It contains no information on dosing","Representatives do give dosage."]],"Positive aspects are emphasized while adverse reactions, interactions and safety get little coverage. (Sec. II)"),
- Q("Why may a textbook not reflect the latest RCTs?",2,"Its updates lag by 3 to 5 years",[["Its authors avoid using trial data","Textbooks such as Harrison's do incorporate RCTs."],["It is published without any editing","That is not stated."],["It is funded by drug companies","That is not stated for textbooks."]],"The publication delay means recent studies are not yet included. (Sec. III)"),
- Q("Why is MIMS alone insufficient to choose the most efficacious drug?",2,"It lists products but compares no outcomes",[["It omits the price of every listed tablet","It does give cost."],["It excludes all drugs for any chronic diseases","It gives options for hypertension and asthma."],["It lists only government-supplied drugs","That is closer to the PNDF."]],"It gives effects, formulations and cost but no comparative efficacy or risk. (Sec. IV)"),
- Q("Why is a general web search engine discouraged as the main source?",2,"Results may be inaccurate or unvetted",[["It cannot find any published medical articles","It can find them, but without quality control."],["It charges a fee for every search","No fee is mentioned."],["It searches only MeSH headings","MeSH is used by MEDLINE and PubMed."]],"Data may not be accurate, proofread or timely, and may be AI-generated. (Sec. IV)"),
- Q("What is the effect of joining two terms with OR?",2,"The search expands to either term",[["The search narrows down to both terms","That is AND."],["The second term is excluded","That is NOT."],["The two words become one phrase","That needs double quotes."]],"OR retrieves articles with either keyword, useful for synonyms. (Sec. VI)"),
- Q("What is the main risk of using NOT?",2,"Relevant results may be omitted",[["The total result count may double","NOT reduces results."],["Every synonym gets added","OR is used for synonyms."],["The root word gets expanded","That is truncation."]],"NOT excludes any article with the word, so you may omit too many. (Sec. VI)"),
- Q("Why is truncation not recommended in PubMed?",2,"It pulls in every word sharing the root",[["It returns only the exact phrase you typed","That is what quotes do."],["It removes all articles with the root","That would be NOT."],["It works only inside parentheses","No such rule is given."]],"Truncation expands the search to all words beginning with the root. (Sec. VI)"),
- Q("What do parentheses do in a PubMed search?",2,"Make the terms inside run first",[["Exclude the terms inside them","NOT excludes terms."],["Force the words into one phrase","Double quotes do that."],["Add all endings to a root word","The asterisk does that."]],"Operations inside parentheses are searched first and must group OR terms. (Sec. VI)")
-]},
-{key:"cases", label:"Case-based", items:[
- Q("A clerk has a question about how a new drug interacts with her patient's medicine and wants the most detailed product information. Whom should she ask, and how?",3,"The manufacturer, with a specific question",[["The manufacturer, with a broad, generic question","Broad questions are discouraged."],["A colleague, with a general question","A colleague lacks detailed product data."],["A sponsored journal, by browsing it","These are advertising-heavy and weakly critical."]],"Manufacturers have the most detailed information when the question is specific. (Sec. II)"),
- Q("A physician saved several reprints years ago and finds none that fits today's patient. Which limitation is this?",3,"Limited scope of personal files",[["Publication delay of textbooks","The source here is personal files."],["Bias of industry information","No company material is involved."],["Excess results from long phrases","No search was run."]],"Personal files may not contain an article answering the specific question. (Sec. III)"),
- Q("A glossy free magazine full of drug advertisements arrives at a clinic. How should it be classified?",3,"Sponsored journal, a throw away",[["Peer-reviewed scholarly journal","Those undergo expert scrutiny."],["Government drug formulary","The PNDF is a formulary, not a magazine."],["Specialized society journal","Throw aways come from non-professional societies."]],"Glossy, free, heavy advertising identifies a sponsored journal. (Sec. III)"),
- Q("A patient's prescribed drug is not in the National Formulary. What follows?",3,"PhilHealth will not reimburse it",[["Pharmacies may not dispense it","The trans states only a reimbursement consequence."],["It becomes a reserve antimicrobial","Reserve antimicrobials are flagged within the PNDF."],["MIMS removes it from its listing","MIMS lists drugs available in the market."]],"Drugs outside the National Formulary cannot be reimbursed from PhilHealth. (Sec. IV)"),
- Q("A student wants articles on poverty as it affects children only. Which search fits?",3,"children AND poverty",[["children OR poverty","OR returns articles on either topic."],["children NOT poverty","This removes the poverty articles."],["poverty NOT children","This removes the child articles."]],"AND gives the intersection. (Sec. VI)"),
- Q("A search must cover global warming and sea level in either California or the Pacific coast. Which is correct?",3,"\"Global warming\" AND \"sea level\" AND (California OR \"pacific coast\")",[["\"Global warming\" OR \"sea level\" OR (California AND \"pacific coast\")","The operators are reversed."],["\"Global warming\" AND \"sea level\" NOT (California OR \"pacific coast\")","NOT removes the wanted places."],["\"Global warming\" AND (\"sea level\" OR California) AND \"pacific coast\"","This groups a topic with a place instead of the two places."]],"Synonymous places are joined by OR inside parentheses. (Sec. VI)"),
- Q("A resident types \"56-year-old female with cough\" and gets a huge, irrelevant list. What is the best fix?",3,"Search only the specific key terms",[["Add more descriptive words about the patient","More words inflate results further."],["Join every word with OR","OR expands the search."],["Truncate the longest word","Truncation expands the search."]],"PubMed searches every word of a long phrase. (Sec. IX)"),
- Q("A search of 82 articles on a therapy question is too large. Which refinement does the trans favor?",3,"Filter by article type such as RCT",[["Limit the list by year of publication","The trans says this is not recommended."],["Replace AND with OR","OR enlarges the result."],["Add a truncated term","Truncation expands the search."]],"The RCT filter narrowed 82 results to 7. (Sec. VII)"),
- Q("A clerk's history shows #3 as UTI, #4 as History, #5 as Culture and #6 as Accuracy. What should be typed to combine them?",3,"#3 AND #4 AND #5 AND #6",[["#1 AND #2 AND #3 AND #4","Those numbers are not the ones for these terms."],["#3 OR #4 OR #5 OR #6","OR would expand the results."],["#3 NOT #4 NOT #5 NOT #6","NOT excludes the other terms."]],"Use the appropriate numbers from your own search history. (Sec. VII)"),
- Q("A hypertensive man asks which of several brands is cheapest per tablet. Which source answers this directly?",3,"MIMS",[["MeSH","MeSH is an indexing vocabulary."],["A textbook","Textbooks are not price lists."],["PubMed RCT filter","Trials address effects rather than current shelf price."]],"MIMS gives the cost of each tablet. (Sec. IV)"),
- Q("A woman with dysuria has a pretest probability of UTI of 50% and positive history findings with an LR of at most 2.2. The treatment threshold is 80%. What is the best step?",4,"Request a urinalysis before treating",[["Start empiric antibiotics for her at once","The threshold has not been reached."],["Rule out UTI and discharge her","History and PE cannot rule it out either."],["Repeat the history until positive","History findings do not move probability enough."]],"History and PE are insufficient to cross the threshold. (Sec. VIII)"),
- Q("A dipstick in a symptomatic woman shows positive nitrite. How should this be read?",4,"It accurately predicts UTI",[["It rules out UTI","A negative urinalysis, at low pretest probability, rules out."],["It adds nothing to history","Nitrite is an accurate predictor."],["It replaces the need to treat","It supports the diagnosis and therefore treatment."]],"Positive nitrite, moderate pyuria and bacteriuria are accurate predictors. (Sec. VIII)"),
- Q("A man wants lifestyle change instead of a statin. Which statement is supported by the selected trial?",4,"Lifestyle plus two supplements matched simvastatin",[["Lifestyle change on its own clearly beat simvastatin","The trial did not test lifestyle alone."],["Simvastatin failed to lower LDL cholesterol","Both groups lowered LDL."],["Statins should never be used for prevention","The trial makes no such claim."]],"The alternative arm included red yeast rice and fish oil. (Sec. VII)"),
- Q("A woman with a low pretest probability of UTI has a negative urinalysis. What can you conclude?",4,"The diagnosis can be ruled out",[["The diagnosis is confirmed","A negative test does not confirm disease."],["Antibiotics should be started now","There is no support for disease."],["The result has no meaning","It is informative at low pretest probability."]],"A negative urinalysis rules out UTI when pretest probability is low. (Sec. VIII)")
-]},
-{key:"prof", label:"Professor-style (Unit Test pattern)", items:[
- Q("A clinician needs the newest evidence on a therapy first published last year. Which source is LEAST likely to contain it?",3,"A major textbook",[["A peer-reviewed journal","Journals publish new studies first."],["A PubMed search","It retrieves recent MEDLINE records."],["A specialty convention","Conventions carry current updates."]],"Pattern: source lag. Textbooks trail by 3 to 5 years. (Sec. III)"),
- Q("Which of the following is NOT a characteristic of throw away journals?",3,"Expert peer scrutiny",[["Free of charge","This is one of their features."],["Glossy and easy to digest","This is one of their features."],["More advertisement","This is one of their features."]],"Pattern: negative stem. Peer scrutiny is borrowed from scholarly journals. (Sec. III)"),
- Q("Which statement about the PNDF is FALSE?",3,"It settles which drug is most efficacious",[["It lists generic name and strength","True of its Essential Medicines List."],["It flags the reserve antimicrobials too","This is true."],["It affects PhilHealth reimbursement","This is true."]],"Pattern: negative stem. The PNDF does not answer clinical efficacy questions. (Sec. IV)"),
- Q("A reserve antimicrobial is wanted on the ward. Which reference flags that permission is needed?",3,"PNDF",[["MIMS","MIMS is a market compendium."],["MeSH","MeSH indexes literature."],["JAMA","It is a general journal."]],"Pattern: same class, one discriminator. Only the government formulary flags reserve drugs. (Sec. IV)"),
- Q("A student wants to see the subtypes under asthma that PubMed uses for indexing. What should be opened?",3,"MeSH",[["The RCT filter","Filters narrow results by article type."],["The NOT operator","NOT excludes terms."],["The truncation wildcard","It matches word endings, not indexed subtypes."]],"Pattern: tool to task. MeSH shows the hierarchy of terms. (Sec. V)"),
- Q("A search for mimic* is run. Which result set should be expected?",3,"Mimic, mimics and mimicking",[["Only the exact word mimic","The asterisk adds endings."],["Every article lacking mimic","That would be NOT."],["Only the phrase in quotes","No quotes were used."]],"Pattern: predict the output. The wildcard finds words starting with the root. (Sec. VI)"),
- Q("A two-word concept is not a MeSH term. How should it be entered?",3,"In double quotes",[["In parentheses","Parentheses set the order of operations."],["With an asterisk","That truncates."],["Joined by OR","That retrieves either word alone."]],"Pattern: symbol to function. Quotes search the words as a phrase. (Sec. VI)"),
- Q("Which is the correct handling of \"among adults with\" when building a search?",3,"Leave the filler words out",[["Enter them in double quotes","They carry no searchable concept."],["Join them to P with OR","This inflates results."],["Rank them as the first term","Rank belongs to PICO key terms."]],"Pattern: trap. Isolate specific key terms only. (Sec. VII)"),
- Q("For the high cholesterol search, which term is ranked 2?",1,"Weight loss",[["High cholesterol","It is rank 1, the P."],["Statin","It is rank 3, the C."],["Prevention","It is rank 4, the O."]],"Pattern: series. P, I, C, O were ranked 1 to 4. (Sec. VII)"),
- Q("In the UTI search, what is ranked 3?",1,"Culture",[["UTI","It is rank 1."],["History","It is rank 2."],["Accuracy","It is rank 4."]],"Pattern: series. The comparison is culture. (Sec. VIII)"),
- Q("How many articles did this year's combined UTI search return?",1,"17",[["7","That was the RCT-filtered LDL search."],["82","That was the combined LDL search."],["948","That is the pooled patient number shown in the abstract figure."]],"Pattern: number swap. The UTI search gave 17 articles. (Sec. VIII)"),
- Q("After the RCT filter, how many LDL articles remained?",1,"7",[["4","Four is the number of search terms."],["17","That is the UTI search."],["82","That is before filtering."]],"Pattern: number swap. 82 narrowed to 7. (Sec. VII)"),
- Q("A doctor reads only company leaflets before prescribing. Which problem is most likely?",3,"Biased appraisal of the drug",[["Delayed textbook editions","No textbook is involved."],["Truncated search terms","No search is run."],["Loss of external validity of files","That is the personal file issue."]],"Pattern: scenario to principle. Company material promotes its own product. (Sec. II)"),
- Q("A cardiologist is asked about a patient in the hallway. How is this source described?",3,"Non-structured",[["Structured","Courses and conventions are the more structured sources."],["Secondary print","No printed compilation is used."],["Controlled vocabulary","That is MeSH."]],"Pattern: classification. Direct consultation is non-structured. (Sec. II)"),
- Q("A clerk frames: adults with high cholesterol, weight loss, statin, prevention. Which type of question is this?",3,"Therapy",[["Diagnosis","No test is being evaluated."],["Prognosis","No course over time is asked."],["Etiology","No cause or risk factor is asked."]],"Pattern: integration. PICO from M1.2 sets the type, which leads to the RCT filter. (Sec. VII)"),
- Q("In the UTI question, urine culture plays which PICO role?",3,"Comparison",[["Intervention","History is the intervention."],["Outcome","Accuracy is the outcome."],["Population","Patients with UTI are the population."]],"Pattern: integration. The reference method is the comparison. (Sec. VIII)"),
- Q("For a therapy question, why does the RCT filter help appraisal and search together?",4,"It keeps the study type suited to therapy",[["It keeps only the very newest publications","Year limits are a separate filter."],["It removes all industry funding","No funding filter is described."],["It guarantees the study is unbiased","Appraisal is still required."]],"Pattern: integration. Question type guides the study design to select. (Sec. VII)"),
- Q("An LR of 1.0 is obtained from a symptom. What happens to a 50% pretest probability?",4,"It stays at about 50%",[["It rises above 80%","An LR of 1 does not raise probability."],["It falls to zero","An LR of 1 does not lower it."],["It doubles to certainty","An LR is not applied to probability that way."]],"Pattern: integration. An LR near 1 barely changes probability. (Sec. VIII)"),
- Q("After appraising the lifestyle trial, the physician agrees with the patient's preference. Which EBM steps does this show?",4,"Integrating and deciding",[["Asking and searching","Those came earlier."],["Searching and then filtering","The article was already chosen."],["Asking and appraising","The decision step is missing."]],"Pattern: integration. Evidence plus preference leads to a decision. (Sec. I, VII)"),
- Q("A search returns zero results. What is the best next step?",3,"Reword the terms to indexed ones",[["Lengthen the phrase that was typed","Long phrases cause further problems."],["Add a NOT operator","NOT narrows even more."],["Limit by publication year","A limit cannot add results."]],"Pattern: troubleshooting. Wording may not match indexed terms. (Sec. IX)")
-]}
-],
-match:[
- {id:"m2.1-match1", title:"Source and its main limitation", left:"Source", right:"Limitation", pairs:[["Textbook","Delay of several years, secondary source"],["Personal files","Limited scope"],["Industry information","Stresses the positive aspect"],["MIMS","Cannot compare efficacy or adverse risk"],["General web engine","Data may be inaccurate or unvetted"]]},
- {id:"m2.1-match2", title:"Search symbol and function", left:"Symbol", right:"Function", pairs:[["AND","Articles with both terms"],["OR","Articles with either term"],["NOT","Excludes a term"],["Double quotes","Searches a phrase"],["Parentheses","Searched first"],["Asterisk","Truncation of a root"]]},
- {id:"m2.1-match3", title:"MIMS code and meaning", left:"Code", right:"Meaning", pairs:[["C","Content or generic component"],["A","Advice such as timing with meals"],["SP","Special precaution"],["AR","Adverse reaction"],["INT","Interaction"],["PP","Presentation and packaging"]]}
-]
-}});
-
-(window.SUMMARY_TABLE_PATCHES = window.SUMMARY_TABLE_PATCHES || []).push({key:"CE20|m2.1", value:{title:"M2.1 · Searching the Literature", tables:[
- {title:"Sources of information", head:["Source","Strength","Weakness"], rows:[["**Experts**","Direct insight","Non-structured"],["**Industry**","Readily available, detailed product data","Biased toward positives"],["**Textbook**","Useful reference","Delayed, secondary"],["**Peer-reviewed journal**","Expert scrutiny","Must be searched and appraised"],["**PubMed**","Free access to MEDLINE","Needs specific terms"]]},
- {title:"MIMS and PNDF", head:["Feature","MIMS","PNDF"], rows:[["Content","Drugs in the market, brand and cost","Government formulary, Essential Medicines List"],["Special point","Updated quarterly","PhilHealth reimbursement, reserve antimicrobials"],["Efficacy questions","Not answered","Not answered"]]},
- {title:"Search operators", head:["Operator","Effect"], rows:[["**AND**","Narrows"],["**OR**","Expands"],["**NOT**","Excludes"],["**Quotes**","Phrase"],["**Parentheses**","Run first"],["**Asterisk**","Truncation"]]},
- {title:"Two scenarios", head:["Item","LDL","UTI"], rows:[["Key terms","High cholesterol, weight loss, statin, prevention","UTI, history, culture, accuracy"],["Result count","82, then 7 with RCT","17"],["Decision","Lifestyle change first","Urinalysis before antibiotics"]]}
-]}});
-if (window.__dcApplyPatches) window.__dcApplyPatches();
-})();
 </script>
 <script>
 /* All subjects, all periods · PED20 M14 standard for every module without a hand-written layout patch:
