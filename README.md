@@ -12,6 +12,6 @@
 | CE20 | [Prelims](CE20-2S-Prelims.html) |  |  |
 | PSYC20 | [Prelims](PSYC20-2S-Prelims.html) |  |  |
 | RAD20 | [Prelims](RAD20-2S-Prelims.html) |  |  |
-| PPR22 |  |  |  |
+| PPR22 | [Prelims](PPR22-2S-Prelims.html) |  |  |
 
 All subjects: https://kaijumilwaukee.github.io/MED-Master-Reviewers-2nd-Sem/
