@@ -8383,7 +8383,7 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
             </div>
           </sc-if>
         </div>
-        <h1 style="margin:0;flex:0 0 auto;line-height:1.1;font-family:var(--f-sans);font-size:2.25rem;font-weight:600;letter-spacing:-.036em;color:var(--ink)">{{ subject.title }}</h1>
+        <h1 style="margin:0;flex:0 0 auto;line-height:1.1;font-family:var(--f-sans);font-size:2.25rem;font-weight:600;letter-spacing:-.036em;color:var(--ink)" data-mr-name=""><span data-mr-kick="">Master Reviewer</span><span>{{ subject.title }}</span></h1>
 
         <div style="display:flex;gap:2px;padding:2px;border-radius:10px;background:color-mix(in srgb, var(--ink) 8%, transparent);flex:0 0 auto;margin-left:auto" data-hdr-views="">
           <sc-for list="{{ viewTabs }}" as="v" hint-placeholder-count="3">
@@ -8529,17 +8529,18 @@ body::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--ac) 58%,
     </sc-if>
     <sc-if value="{{ heroCardOn }}">
       <div data-hero-card="1" style="{{ hero.fieldStyle }}">
-        <div style="{{ hero.cardStyle }}">
+        <div data-mr-book="" style="{{ hero.cardStyle }}">
           <div style="display:flex;flex-direction:column;gap:2px">
-            <div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ac);font-family:var(--f-mono);font-size:0.66rem;font-weight:700;letter-spacing:-.02em;box-shadow:0 2px 6px rgba(0,0,0,.25)">{{ hero.Mono }}</div>
+            <div data-mr-badge="" style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ac);font-family:var(--f-mono);font-size:0.66rem;font-weight:700;letter-spacing:-.02em;box-shadow:0 2px 6px rgba(0,0,0,.25)">{{ hero.Mono }}</div>
           </div>
-          <div style="font-family:var(--f-mono);font-size:clamp(2.6rem,6vw,3.4rem);font-weight:700;line-height:.9;letter-spacing:-.04em;text-shadow:0 2px 6px rgba(0,0,0,.35)">{{ hero.CardNum }}</div>
+          <div><div data-mr-vol="">Module</div><div data-mr-num="" style="font-family:var(--f-mono);font-size:clamp(2.6rem,6vw,3.4rem);font-weight:700;line-height:.9;letter-spacing:-.04em;text-shadow:0 2px 6px rgba(0,0,0,.35)">{{ hero.CardNum }}</div></div>
         </div>
         <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column">
-          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><div style="font-size:0.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.9">{{ hero.Kicker }}</div><sc-if value="{{ hasAssess }}"><span style="{{ assessStyle }}">{{ assessLabel }}</span></sc-if></div>
-          <div style="margin-top:6px;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;line-height:1.12;letter-spacing:-.025em;text-wrap:balance">{{ hero.Title }}</div>
-          <div style="margin-top:9px;font-size:0.9rem;font-weight:500;opacity:.92">{{ hero.Meta }}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
+          <div data-mr-label="">Master Reviewer</div>
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><div data-mr-kicker="" style="font-size:0.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.9">{{ hero.Kicker }}</div><sc-if value="{{ hasAssess }}"><span style="{{ assessStyle }}">{{ assessLabel }}</span></sc-if></div>
+          <div data-mr-title="" style="margin-top:6px;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;line-height:1.12;letter-spacing:-.025em;text-wrap:balance">{{ hero.Title }}</div>
+          <div data-mr-meta="" style="margin-top:9px;font-size:0.9rem;font-weight:500;opacity:.92">{{ hero.Meta }}</div>
+          <div data-mr-chips="" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
             <sc-for list="{{ hero.Chips }}" as="hc" hint-placeholder-count="3"><span style="padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:0.74rem;font-weight:600">{{ hc }}</span></sc-for>
           </div>
         </div>
@@ -14250,6 +14251,34 @@ document.addEventListener('DOMContentLoaded',run);setTimeout(run,300);})();</scr
 [style*="background: rgba(255, 255, 255, 0.22)"][style*="font-family: var(--f-mono)"]{background:rgba(0,0,0,.22)!important}
 </style><style data-mr-theme-fix-css>/* MR-PATCH theme fix v3: the top bar is near-opaque so its tab labels read over bright content scrolled under it */
 div.no-print[style*="position: sticky"][style*="backdrop-filter"]{background:color-mix(in srgb, var(--surface) 95%, transparent)!important}
+</style>
+<style id="mr-book">
+/* MR-PATCH book identity: the Master Reviewer is the book (hero book card, bookmark ribbons, label) */
+[data-mr-name]{display:flex;flex-direction:column;gap:3px}
+[data-mr-name]{font-size:1.75rem !important;font-weight:700 !important;line-height:1.08 !important}
+[data-mr-kick]{font-size:.76rem;font-weight:600;line-height:1;letter-spacing:0;color:var(--ac-dk);white-space:nowrap}
+[data-hero-card]{gap:26px 38px !important}
+[data-mr-book]{position:relative;border-radius:5px 10px 10px 5px !important;padding:16px 14px 16px 38px !important;box-shadow:3px 0 0 #D9D5C8,6px 0 0 #F1EEE4,9px 0 0 #D9D5C8,12px 0 0 #F1EEE4,13px 0 0 #BDB8A8,0 18px 30px -16px rgba(0,0,0,.7) !important}
+[data-mr-book]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:5px 0 0 5px;background:linear-gradient(180deg,transparent 34px,rgba(255,255,255,.55) 34px 36px,transparent 36px 42px,rgba(255,255,255,.55) 42px 44px,transparent 44px calc(100% - 44px),rgba(255,255,255,.55) calc(100% - 44px) calc(100% - 42px),transparent calc(100% - 42px) calc(100% - 36px),rgba(255,255,255,.55) calc(100% - 36px) calc(100% - 34px),transparent calc(100% - 34px)),color-mix(in srgb,var(--ac) 48%,#000)}
+[data-mr-badge]{align-self:flex-start;width:auto !important;height:26px !important;padding:0 9px;border-radius:4px !important;background:#fff !important;color:color-mix(in srgb,var(--ac) 70%,#000) !important;font-family:var(--f-sans) !important;font-size:.72rem !important;letter-spacing:0 !important}
+[data-mr-vol]{margin-bottom:5px;font-family:var(--f-sans);font-size:.84rem;font-weight:600;line-height:1}
+[data-mr-num]{font-family:var(--f-sans) !important;font-size:clamp(3.2rem,7vw,4.6rem) !important;font-weight:800 !important;line-height:.82 !important}
+[data-mr-label]{margin-bottom:12px;font-size:1.06rem;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+[data-mr-kicker]{font-size:.74rem !important;font-weight:600 !important;letter-spacing:.1em !important;opacity:1 !important}
+[data-mr-title]{margin-top:5px !important;font-size:clamp(1.8rem,4.1vw,2.95rem) !important;font-weight:800 !important;line-height:1.05 !important;letter-spacing:-.032em !important}
+[data-mr-meta]{margin-top:12px !important;font-size:.95rem !important;font-weight:400 !important;opacity:1 !important}
+[data-mr-chips]{gap:4px 0 !important;margin-top:14px !important}
+[data-mr-chips]>span{padding:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;font-size:.84rem !important;font-weight:600 !important}
+[data-mr-chips]>span+span::before{content:"";display:inline-block;width:1px;height:.8em;margin:0 12px;background:rgba(255,255,255,.5)}
+.rv-sec>[data-sec-hdr]{min-height:66px;box-sizing:border-box;margin-bottom:26px !important;padding:8px 18px 8px 76px !important}
+.rv-sec [data-sec-pill]{padding-left:0 !important}
+.rv-sec [data-sec-tab]{position:absolute;left:-58px;top:-13px}
+.rv-sec [data-sec-tab]>span{box-sizing:border-box;width:44px !important;height:80px !important;padding-bottom:12px;border:0 !important;border-radius:0 !important;background:var(--mr-rb) !important;color:var(--mr-rt) !important;text-shadow:none !important;font-weight:700 !important;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+html{--mr-rb:color-mix(in srgb,var(--comp) 88%,#000);--mr-rt:#fff}
+html[data-theme="dark"]{--mr-rb:var(--comp);--mr-rt:#1E1206}
+.rv-rail button[data-rail-item="on"]::before{content:"";position:absolute;right:29px;top:0;width:12px;height:24px;background:var(--mr-rb);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+@media (max-width:700px){[data-mr-kick]{display:none}[data-mr-label]{margin-bottom:10px}}
+@media print{[data-sec-tab]>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </body>
 </html>
