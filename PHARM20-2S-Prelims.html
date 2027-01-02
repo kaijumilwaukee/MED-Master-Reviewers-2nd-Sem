@@ -25098,7 +25098,7 @@ class Component extends DCLogic {
 </script>
 <script data-drug-maps>
 /* Opens a module's drug map from its title card. Add one line per new map. */
-(function(){var MAPS={"Thyroid Hormones and Antithyroid Drugs":"PHARM20-M3-Drug-Map.html"};
+(function(){var MAPS={"Thyroid Hormones and Antithyroid Drugs":"PHARM20-M3-Drug-Map.html","Pancreatic Hormones and Anti-Diabetic Drugs":"PHARM20-M6-Drug-Map.html"};
 function place(){var t=document.querySelector('[data-mr-title]'),old=document.getElementById('rv-drug-map'),u=t&&MAPS[t.textContent.trim()];
 if(!u){if(old)old.remove();return}if(old&&old.parentElement===t.parentElement&&old.getAttribute('href')===u)return;if(old)old.remove();
 var a=document.createElement('a');a.id='rv-drug-map';a.href=u;a.textContent='Open the drug map →';
