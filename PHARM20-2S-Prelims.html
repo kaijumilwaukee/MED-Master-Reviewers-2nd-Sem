@@ -4046,7 +4046,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {"t":"head","text":"Diagnosis of iron deficiency anemia","lvl":2},
       {"t":"list","items":["Common CBC findings: **low MCV** (microcytic red blood cells), **low MCH** (decreased hemoglobin content per red blood cell), and **microcytic, hypochromic RBCs**.","**Serum ferritin** is the ==best initial== laboratory test for assessing iron stores; low ferritin strongly suggests iron deficiency."]},
       {"t":"head","text":"Pharmacokinetics of iron","lvl":2},
-      {"t":"table","head":["Step","What happens"],"rows":[["Absorption","Duodenum and proximal jejunum (DMT1 for Fe2+, HCP1 for heme)"],["Transport","**Transferrin**"],["Storage","**Ferritin**, in intestinal mucosal cells, macrophages in the liver, spleen and bone, and parenchymal liver cells"],["Elimination","Mostly excreted in **feces**; also bile, urine, sweat"]],"caption":"There is no active excretion route, so balance is set at absorption."},
+      {t:"entity", kind:"Mineral", name:"Iron", subtitle:"Pharmacokinetics", rows:[
+      ["Absorption","Duodenum and proximal jejunum (DMT1 for Fe2+, HCP1 for heme)"],
+      ["Transport","**Transferrin**"],
+      ["Storage","**Ferritin**, in intestinal mucosal cells, macrophages in the liver, spleen and bone, and parenchymal liver cells"],
+      ["Elimination","Mostly excreted in **feces**; also bile, urine, sweat"]
+    ], caption:"There is no active excretion route, so balance is set at absorption."},
       {"t":"note","label":"Book note","text":"Katzung: there is no mechanism for excretion of iron; small amounts leave by exfoliation of intestinal mucosal cells, and losses total no more than 1 mg per day. Because serum ferritin is in equilibrium with storage ferritin, the serum ferritin level can be used to estimate total body iron stores. {BK}"},
       {"t":"head","text":"Iron requirements","lvl":1},
       {"paper":"gg", "bookLabel":"TABLE 41–4", "bookTitle":"Daily Iron Absorption Requirement", "widths":[28, 22, 30, 20], "align":["left", "center", "center", "center"], "pad":"snug", "t":"table","fromFig":"Figure No. 6","head":["Subject","Requirement (ug/kg)","Available, poor to good diet (ug/kg)","Safety factor"],"rows":[["Infant","67","33-66","0.5-1"],["Child","22","48-96","2-4"],["Adolescent (male)","21","30-60","1.5-3"],["Adolescent (female)","20","30-60","1.5-3"],["Adult (male)","13","26-52","2-4"],["Adult (female)","21","18-36","1-2"],["Mid-to-late pregnancy","80","18-36","0.22-0.45"]],"caption":"A safety factor below 1 (infants, mid-to-late pregnancy) means even a good diet cannot meet the need, so supplementation is needed."},
@@ -4160,7 +4165,12 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
     blocks: [
       {"t":"head","text":"Overview","lvl":1},
       {"t":"list","items":["**Vitamin B12** and **folic acid** have a connection (the methylfolate trap, below).","Source: food (egg, milk, salmon, mushroom, mutton, and chicken).","**Vegetarians** are at risk for developing vitamin B12 deficiency.","Acts as a **cofactor**.","B12 is the **extrinsic factor**: when absorbed, it binds to the **intrinsic factor (IF)** for easy absorption in the ileum.","**Megaloblastic anemia** of B12 deficiency comes with GI symptoms and ==neurologic abnormalities==; folate deficiency causes megaloblastic anemia ==without neurologic symptoms==.","The ultimate source of vitamin B12 is **microbial synthesis**.","Risk factor: diet. The chief dietary source of vitamin B12 is **meat (especially liver), eggs, and dairy products**.","In **pernicious anemia**, patients **lack IF**, so vitamin B12 cannot be absorbed."]},
-      {"t":"table","head":["Step","Vitamin B12"],"rows":[["Absorption","1-5 mcg absorbed, bound to intrinsic factor, in the **distal ileum**"],["Storage","**Liver**"],["Transport","**Transcobalamin II**"],["Elimination","Urine and stool"]],"caption":"Pharmacokinetics of vitamin B12."},
+      {t:"entity", kind:"Vitamin", name:"Vitamin B12", subtitle:"Overview", rows:[
+      ["Absorption","1-5 mcg absorbed, bound to intrinsic factor, in the **distal ileum**"],
+      ["Storage","**Liver**"],
+      ["Transport","**Transcobalamin II**"],
+      ["Elimination","Urine and stool"]
+    ], caption:"Pharmacokinetics of vitamin B12."},
       {"t":"note","label":"Book note","text":"Katzung: the diet contains 5-30 mcg of B12 daily, the adult store is 3000-5000 mcg, and daily need is only about 2 mcg, so it takes about 5 years for stores to run out if absorption stops. Deoxyadenosylcobalamin and methylcobalamin are the active forms; cyanocobalamin and hydroxocobalamin are the therapeutic forms. {BK}"},
       {"t":"head","text":"Absorption, transport and storage (seven steps)","lvl":2},
       {"t":"flow","label":"Diagram 6","title":"Path of dietary vitamin B12","nodes":[{"t":"Dietary intake","sub":"B12 enters the GI tract in food"},{"t":"Release in stomach","sub":"Gastric acid and enzymes free B12 from food proteins"},{"t":"Intrinsic factor made","sub":"By gastric parietal cells"},{"t":"B12-IF complex forms"},{"t":"Terminal ileum absorption","sub":"Through specific receptors"},{"t":"Transport","sub":"Bound to transcobalamin II"},{"t":"Storage","sub":"Mainly the liver"}]},
@@ -4276,18 +4286,32 @@ window.SUBJECTS = (window.SUBJECTS || []).filter(function(s){ return s.code === 
       {"t":"case","label":"Question","prompt":"Batch 2028 (old trans). Can you give a megakaryocyte growth factor to a patient with dengue hemorrhagic fever? {MK}","answer":"No. It takes time (weeks) for the bone marrow to be stimulated to produce platelets.","rationale":"If given in dengue, the patient may already have been sent home and the platelets may already have risen through the natural course before the drug takes effect. Efficacy-wise, it is not to be given. Based on studies it is NOT recommended; IV fluids are still recommended to manage dengue fever. {OT}"},
       {"t":"list","items":["Patients with dengue hemorrhagic fever have **hemoconcentration and thrombocytopenia**.","Commonly asked by guardians of DHF patients: \"What will raise the platelets?\" Common household remedies are tea made with **tawa-tawa** and quail egg (itlog pugo).","Main pathophysiology: ==CAPILLARY LEAK== (increased capillary permeability).","When there is bleeding, a (platelet) **transfusion** can be given.","Patients are mostly given **fluids**; according to Doc, in her practice she rarely gives transfusion if the patient is still stable."]},
       {"t":"head","text":"Thrombopoietin (TPO) receptor agonists","lvl":1},
-      {"t":"list","items":["**Romiplostim**, **eltrombopag**, **avatrombopag**.","Used in patients with **chronic immune thrombocytopenia** who failed to respond adequately to previous treatment with steroids, immunoglobulins, or splenectomy.","Thrombopoietin receptor agonist: when they bind to the receptor, they stimulate **platelet production**.","Rarely given in **acute ITP**, because those patients are still responsive to steroids.",
-        "**Eltrombopag** and **avatrombopag** are taken **orally**; **romiplostim** is a once-weekly **subcutaneous** injection. {BK}","\"Mostly given in patients with ==CHRONIC ITP== (idiopathic thrombocytopenic purpura), not responding to conventional treatment: steroids, IVIG.\""]},
+      {t:"entity", kind:"Drug", name:"TPO receptor agonists", subtitle:"Thrombopoietin (TPO) receptor agonists · oral or SC", rows:[
+      ["Examples","**Romiplostim**, **eltrombopag**, **avatrombopag**","key"],
+      ["Mechanism","**Thrombopoietin receptor agonist**: when they bind to the receptor, they stimulate **platelet production**"],
+      ["Indications","Used in patients with **chronic immune thrombocytopenia** who failed to respond adequately to previous treatment with steroids, immunoglobulins, or splenectomy. \"Mostly given in patients with ==CHRONIC ITP== (idiopathic thrombocytopenic purpura), not responding to conventional treatment: steroids, IVIG.\""],
+      ["Limitation","Rarely given in **acute ITP**, because those patients are still responsive to steroids"],
+      ["Route","**Eltrombopag** and **avatrombopag** are taken **orally**; **romiplostim** is a once-weekly **subcutaneous** injection. {BK}"],
+      ["Adverse effects: eltrombopag","==Hepatotoxic==; **portal vein thrombosis**. Liver function must be monitored, particularly in patients with **hepatitis C**"],
+      ["Adverse effects: romiplostim","Increases the **blast count** and risk of progression to **acute myeloid leukemia**"],
+      ["Adverse effects: on stopping","**Rebound thrombocytopenia** has been observed following discontinuation of TPO agonists"]
+    ]},
       {"t":"note","label":"Corrected · Book","text":"The trans says that binding the receptor \"would stimulate platelet activation\". Thrombopoietin receptor agonists increase **platelet production** (a dose-dependent rise in platelet count), not platelet activation (Katzung Ch 33)."},
       {"t":"note","label":"Book note","text":"Katzung: romiplostim is a peptide given once weekly by subcutaneous injection; eltrombopag is an oral nonpeptide agonist also approved for thrombocytopenia in hepatitis C; avatrombopag is oral and also used in chronic liver disease before procedures. All are used at the minimal dose that keeps platelets above 50,000/uL. {BK}"},
       {"t":"head","text":"IL-11","lvl":1},
-      {"t":"list","items":["**Oprelvekin**.","Approved for the ==secondary prevention of thrombocytopenia== in patients receiving cytotoxic chemotherapy for **non-myeloid cancers**."]},
+      {t:"entity", kind:"Drug", name:"Oprelvekin", subtitle:"Recombinant IL-11", rows:[
+      ["Indications","Approved for the ==secondary prevention of thrombocytopenia== in patients receiving cytotoxic chemotherapy for **non-myeloid cancers**"],
+      ["Adverse effects","Fatigue, headache, dizziness, cardiovascular effects, **anemia** (secondary to hemodilution), **dyspnea** (due to fluid accumulation in the lungs), **transient atrial arrhythmias**; **hypokalemia** has also been seen in some patients"],
+      ["Course","All these adverse effects appear to be reversible"]
+    ]},
       {"t":"case","label":"Doc's Patient","prompt":"A patient with dengue had an initial platelet count of 224, then 90 the following day, then 30, then 10. Can you give oprelvekin to the patient?","answer":"No.","rationale":"It would take time for IL-11 to stimulate platelet synthesis. Pathophysiology: in dengue the low platelets are caused by destruction."},
       {"t":"head","text":"Fostamatinib","lvl":1},
-      {"t":"prose","text":"**Fostamatinib** is a **tyrosine kinase inhibitor prodrug** approved for patients with **chronic immune thrombocytopenia** who have had an inadequate response to other therapies."},
+      {t:"entity", kind:"Drug", name:"Fostamatinib", subtitle:"Tyrosine kinase inhibitor prodrug", rows:[
+      ["Mechanism","**Tyrosine kinase inhibitor prodrug**"],
+      ["Indications","Approved for patients with **chronic immune thrombocytopenia** who have had an inadequate response to other therapies"],
+      ["Adverse effects","Diarrhea, hypertension, hepatic toxicity, and neutropenia"]
+    ]},
       {"t":"note","label":"Book note","text":"Katzung: its active metabolite R406 inhibits SYK tyrosine kinase, blocking B-cell and Fc receptor signaling and so decreasing antibody-mediated platelet removal. {BK}"},
-      {"t":"head","text":"Adverse effects","lvl":1},
-      {"t":"list","items":["**IL-11**: fatigue, headache, dizziness, cardiovascular effects, **anemia** (secondary to hemodilution), **dyspnea** (due to fluid accumulation in the lungs), **transient atrial arrhythmias**; **hypokalemia** has also been seen in some patients. All these adverse effects appear to be reversible.","**Eltrombopag**: ==hepatotoxic==; **portal vein thrombosis**. Liver function must be monitored, particularly in patients with **hepatitis C**.","**Romiplostim**: increases the **blast count** and risk of progression to **acute myeloid leukemia**. **Rebound thrombocytopenia** has been observed following discontinuation of TPO agonists.","**Fostamatinib**: diarrhea, hypertension, hepatic toxicity, and neutropenia."]},
       {"t":"note","label":"Book note","text":"Katzung specifies that romiplostim raises blast count and AML risk in patients with myelodysplastic syndromes, and that portal vein thrombosis has been reported with eltrombopag, romiplostim and avatrombopag in chronic liver disease. {BK}"}
     ]
   },
@@ -6985,7 +7009,11 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       {"t":"note","label":"Source note","text":"The trans lists these side effects twice (page 7 and page 8); the second list adds insulin resistance and idiopathic intracranial hypertension, both merged above."},
       {"t":"note","label":"Book note","text":"Katzung: pediatric adverse events include pseudotumor cerebri, **slipped capital femoral epiphysis**, progression of scoliosis, edema, hyperglycemia, and increased risk of asphyxiation in severely obese **Prader-Willi** patients with upper airway obstruction or sleep apnea; Turner patients have more otitis media. GH is contraindicated with known **active malignancy**. GH **increases cytochrome P450 activity**, which may lower levels of drugs metabolized by it. Adult edema, myalgias and arthralgias remit with dose reduction. {BK}"},
       {"t":"head","text":"IGF-1 (mecasermin)","lvl":2},
-      {"t":"list","items":["**Mecasermin**: recombinant human IGF-1.","**Mecasermin rinfabate**: IGF-1 with **IGFBP-3**.","==Adverse effect of IGF-1: hypoglycemia.=="]},
+      {t:"entity", kind:"Drug", name:"Mecasermin", subtitle:"Recombinant human IGF-1", rows:[
+      ["What it is","**Mecasermin**: recombinant human IGF-1"],
+      ["Other form","**Mecasermin rinfabate**: IGF-1 with **IGFBP-3**","key"],
+      ["Adverse effects","==Adverse effect of IGF-1: hypoglycemia=="]
+    ]},
       {"t":"note","label":"Corrected · Book","text":"The trans writes \"Mecasermin rinafibrate\". The drug is **mecasermin rinfabate** (Katzung Ch 37), a complex of rhIGF-1 and rhIGFBP-3 that lengthens IGF-1 half-life."},
       {"t":"note","label":"Book note","text":"Katzung: mecasermin is for severe **IGF-1 deficiency not responsive to GH** (GH receptor or signaling mutations, neutralizing GH antibodies, IGF-1 gene defects). To avoid hypoglycemia a carbohydrate-containing meal or snack is eaten within 20 minutes of the dose. Other effects: intracranial hypertension, adenotonsillar hypertrophy, lipohypertrophy, raised liver enzymes. {BK}"},
       {"t":"head","text":"GHRH and its analogues","lvl":2},
@@ -7092,7 +7120,13 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       {"t":"prose","text":"Gonadotropin-releasing hormone (hypothalamus) → gonadotropin receptor (pituitary) → FSH and LH secretion. **GnRH receptor antagonists** block this receptor."},
       {"t":"note","label":"Doc said","text":"If your goal is to **rapidly suppress FSH and LH**, give a **GnRH receptor antagonist**. A GnRH analog initially causes a **flare effect**, wherein FSH and LH rise before they are eventually suppressed."},
       {"t":"head","text":"Clinical pharmacology","lvl":1},
-      {"t":"list","items":["Inhibit the secretion of FSH and LH in a **dose-dependent** manner.","SQ injection: 0.25 mg daily.","For **preventing the LH surge** during controlled ovarian hyperstimulation.","Well tolerated.","When used for ovulation induction with gonadotropins, the most serious toxicity is **ovarian hyperstimulation syndrome**."]},
+      {t:"entity", kind:"Drug", name:"GnRH antagonists", subtitle:"GnRH receptor antagonists · SQ injection", rows:[
+      ["Mechanism","Inhibit the secretion of FSH and LH in a **dose-dependent** manner"],
+      ["Indications","For **preventing the LH surge** during controlled ovarian hyperstimulation"],
+      ["Dose","SQ injection: 0.25 mg daily"],
+      ["Tolerability","Well tolerated","clin"],
+      ["Toxicity","When used for ovulation induction with gonadotropins, the most serious toxicity is **ovarian hyperstimulation syndrome**"]
+    ]},
       {"t":"table","title":"Table No. 11 · GnRH receptor antagonists","head":["Drugs","Indication"],"rows":[["**Ganirelix**, **cetrorelix**","Approved for use in **controlled ovarian stimulation** procedures"],["**Abarelix**, **degarelix**","Approved for men with **advanced prostate cancer**"],["**Relugolix**, **elagolix**, **linzagolix**","**Endometriosis** and moderate to severe pain or abnormal uterine bleeding symptoms of **uterine fibroids**"]],"caption":"Two injectables per indication, plus the newer oral agents."},
       {"t":"note","label":"Book note","text":"Katzung: ganirelix, cetrorelix, abarelix and degarelix are synthetic decapeptide **competitive antagonists**; elagolix, relugolix and linzagolix are **orally active nonpeptide** antagonists. Degarelix starts at 240 mg SC, then 80 mg every 28 days, and causes injection-site reactions and raised liver enzymes. Ganirelix and cetrorelix commonly cause nausea and headache; a single 3.0-mg dose of cetrorelix suppresses LH for 96 hours. {BK}"},
       {"t":"table","head":["Feature","GnRH agonist (continuous)","GnRH antagonist"],"rows":[["Mechanism","Activates GnRH receptor, then downregulates it","Blocks the GnRH receptor directly"],["Onset of suppression (key)","After a **flare** (7-10 days of rising FSH, LH, testosterone)","**Immediate**, no flare"],["Examples","Leuprolide, goserelin, triptorelin, nafarelin, histrelin","Ganirelix, cetrorelix, degarelix, abarelix"],["Best when","Long-term suppression (precocious puberty)","Immediate testosterone suppression in metastatic prostate cancer"]],"pearl":"A flare is undesirable when testosterone must fall now, so the antagonist wins in metastatic prostate cancer.","caption":"Agonist vs antagonist comes down to the flare."},
@@ -7129,7 +7163,19 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     blocks: [
       {"t":"prose","text":"The posterior pituitary hormones, **vasopressin** and **oxytocin**, are synthesized in neuronal cell bodies in the **hypothalamus**, transported via their axons to the posterior pituitary, stored there, and then released into the circulation."},
       {"t":"head","text":"Oxytocin","lvl":1},
-      {"t":"list","items":["**Peptide hormone** that participates in **labor and delivery**.","Elicits **milk ejection** in lactating women by stimulating **myoepithelial cells** in the mammary gland.","During the **2nd half of pregnancy**, uterine smooth muscle increases its expression of oxytocin receptors and becomes increasingly sensitive to endogenous oxytocin.","A 9-amino acid peptide with an intrapeptide **disulfide crosslink**; its sequence differs from vasopressin at ==positions 3 and 8==.","Given **IV/IM**, but **not as an IV bolus**: it will cause excessive contractions (tetany).","Not bound to plasma proteins; eliminated by the **kidneys and liver**; half-life of 5 minutes.","Acts through **G protein-coupled receptors** and the ~~phosphoinositide-calcium~~ second messenger system to contract uterine smooth muscle; also stimulates release of **prostaglandins and leukotrienes** that augment contractions.","**Small doses** increase both frequency and force of contractions; **higher doses** give **sustained contractions**; high doses in pregnant women can lead to **uterine tetany or ruptured placenta**.","\"Love hormone\": released in large amounts during sexual intercourse, childbirth and affectionate contact like hugging; increases feelings of love and trust."]},
+      {t:"entity", kind:"Drug", name:"Oxytocin", subtitle:"Posterior pituitary peptide hormone · IV or IM, never IV bolus", rows:[
+      ["What it is","**Peptide hormone** that participates in **labor and delivery**. A 9-amino acid peptide with an intrapeptide **disulfide crosslink**; its sequence differs from vasopressin at ==positions 3 and 8=="],
+      ["Mechanism","Acts through **G protein-coupled receptors** and the ~~phosphoinositide-calcium~~ second messenger system to contract uterine smooth muscle; also stimulates release of **prostaglandins and leukotrienes** that augment contractions"],
+      ["Effects: breast","Elicits **milk ejection** in lactating women by stimulating **myoepithelial cells** in the mammary gland"],
+      ["Effects: uterus","During the **2nd half of pregnancy**, uterine smooth muscle increases its expression of oxytocin receptors and becomes increasingly sensitive to endogenous oxytocin","clin"],
+      ["Route","Given **IV/IM**, but **not as an IV bolus**: it will cause excessive contractions (tetany)"],
+      ["Distribution","Not bound to plasma proteins"],
+      ["Elimination","Eliminated by the **kidneys and liver**"],
+      ["Half-life","5 minutes"],
+      ["Dose and response","**Small doses** increase both frequency and force of contractions; **higher doses** give **sustained contractions**"],
+      ["Toxicity","High doses in pregnant women can lead to **uterine tetany or ruptured placenta**"],
+      ["Note","\"Love hormone\": released in large amounts during sexual intercourse, childbirth and affectionate contact like hugging; increases feelings of love and trust."]
+    ]},
       {"t":"note","label":"Book note","text":"Katzung: oxytocin induces labor when expedited delivery is needed (uncontrolled maternal diabetes, worsening preeclampsia, intrauterine infection, ruptured membranes after 34 weeks), augments protracted labor, and controls postpartum bleeding from uterine atony. Toxicity comes from excessive contractions (fetal distress, **placental abruption**, uterine rupture) or vasopressin-receptor activation (fluid retention, water intoxication, hyponatremia); **bolus injection causes hypotension**, so it is given as a dilute controlled infusion. {BK}"},
       {"t":"figure","slot":"m2-f21","label":"Figure No. 21","caption":"Tocolytic therapy for preterm labor.","describes":"A myometrial cell. Oxytocin binds the OXT receptor, activating PLC → IP3 → Ca2+ release; Ca2+ entry through L-type and ligand-gated Ca2+ channels activates calmodulin and MLCK, phosphorylating myosin for contraction. Drug sites: OXT receptor antagonists block the oxytocin receptor; β2 agonists raise cAMP and PKA, inhibiting MLCK; NO donors raise cGMP; Ca2+ channel blockers and MgSO4 block calcium entry; COX inhibitors block arachidonic acid → PGF2α, which acts on the FP receptor."},
       {"t":"head","text":"Contraindications","lvl":2},
@@ -9986,14 +10032,24 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     blocks: [
       {"t":"head","text":"Levothyroxine (T4)","lvl":1},
       {"t":"entity","kind":"Drug","name":"Levothyroxine (T4)","subtitle":"Synthetic thyroid hormone · per orem","rows":[["Mechanism","Synthetic **T4**, converted peripherally by ~~5'-deiodinase~~ to produce both **T3 and T4**"],["Indications","==Drug of choice== for hypothyroidism; replacement and suppression therapy"],["Absorption","Best absorbed in the **duodenum and ileum**; oral bioavailability 80%; needs an empty stomach, 30 minutes before breakfast"],["Distribution","Bound mainly to ~~thyroxine-binding globulin (TBG)~~"],["Metabolism","Peripheral conversion to T3 by ~~5'-deiodinase~~ in liver, thyroid and kidney"],["Excretion","Not specified in the trans"],["Half-life","7 days (long)"],["Dose","Replacement 1.6-1.7 mcg/kg; thyroid cancer 2.2-3.0 mcg/kg; by age in Table No. 3"],["Adverse effects","Virtually no adverse drug reaction at a ==normal dose==; overdose gives hyperthyroidism, underdose gives hypothyroidism"],["Interactions","**Omeprazole** and other drugs taken on an empty stomach compete for absorption; **calcium carbonate** is taken with it in Case 1"],["Note","Dosage should be adjusted every 3 months, and the dose is easily adjusted according to the patient's response {MK}"]],"mk":true,"caption":"Chosen for stability, uniform content, low cost and a 7-day half-life, not for potency."},
-      {"t":"list","items":["**Synthetic levothyroxine (T4)** is the ==preparation of choice== for replacement and suppression therapy due to its stability, uniform content, low cost, long half-life of 7 days, and conversion to produce both T3 and T4.","**Pharmacokinetics**: best absorbed in the **duodenum and ileum**; oral bioavailability 80%.","**Affordability**: very cheap.","**Adverse drug reactions**: no adverse drug reaction for LT4 at a normal dose; **hyperthyroidism** with overdose; **hypothyroidism** with underdose. The dose can be easily adjusted due to the patient's response.","Dosage should be **adjusted every 3 months**."]},
       {"t":"head","text":"Desiccated thyroid","lvl":1},
-      {"t":"list","items":["**Inexpensive**.","==Not recommended for replacement therapy== due to its antigenicity (animal extracts of thyroid tissue), instability, and variable hormone content.","100 mg of desiccated thyroid is equivalent to 0.1 mg of T4."]},
+      {t:"entity", kind:"Drug", name:"Desiccated thyroid", subtitle:"Animal extract of thyroid tissue", rows:[
+      ["Cost","**Inexpensive**","interp"],
+      ["Limitation","==Not recommended for replacement therapy== due to its antigenicity (animal extracts of thyroid tissue), instability, and variable hormone content"],
+      ["Dose equivalence","100 mg of desiccated thyroid is equivalent to 0.1 mg of T4"]
+    ]},
       {"t":"note","label":"AI suggests","text":"The trans spells this preparation \"Dessicated Thyroid\". The accepted spelling is **desiccated thyroid**, used above."},
       {"t":"head","text":"Liothyronine (T3)","lvl":1},
-      {"t":"list","items":["3-4 times more active than levothyroxine.","==Not recommended for routine replacement therapy== due to its higher cost, shorter half-life of 24 hours, and greater potential for cardiotoxicity."]},
+      {t:"entity", kind:"Drug", name:"Liothyronine (T3)", subtitle:"Synthetic T3", rows:[
+      ["Potency","3-4 times more active than levothyroxine","key"],
+      ["Half-life","Shorter, 24 hours"],
+      ["Limitation","==Not recommended for routine replacement therapy== due to its higher cost, shorter half-life of 24 hours, and greater potential for cardiotoxicity"]
+    ]},
       {"t":"head","text":"Liotrix (T4 and T3)","lvl":1},
-      {"t":"list","items":["A 4:1 combination of synthetic **T4 and T3**.","**Disadvantages**: expensive; the same disadvantages as liothyronine, namely higher cost, shorter half-life of 24 hours, and greater potential for cardiotoxicity."]},
+      {t:"entity", kind:"Drug", name:"Liotrix (T4 and T3)", subtitle:"Synthetic T4 and T3 in one preparation", rows:[
+      ["What it is","A 4:1 combination of synthetic **T4 and T3**"],
+      ["Limitation","**Disadvantages**: expensive; the same disadvantages as liothyronine, namely higher cost, shorter half-life of 24 hours, and greater potential for cardiotoxicity"]
+    ]},
       {"t":"table","title":"Thyroid preparations compared","head":["Feature","Levothyroxine (T4)","Desiccated thyroid","Liothyronine (T3)","Liotrix (T4 and T3)"],"rows":[["Composition","Synthetic T4","Animal thyroid extract","Synthetic T3","Synthetic T4 and T3, 4:1"],["Half-life","7 days","Variable","24 hours","24 hours"],["Potency vs T4","1","Variable","3-4x more active","Mixed"],["Cost","Very cheap","Inexpensive","Higher cost","Expensive"],["Recommended for routine replacement (key)","**Yes, drug of choice**","**No**, antigenic, unstable, variable content","**No**, cardiotoxicity risk","**No**, same drawbacks as T3 plus cost"]],"noFolders":true,"pearl":"Three of the four are rejected for routine replacement, each for a different reason: desiccated for unreliability, liothyronine for cardiotoxicity, liotrix for cost.","caption":"The key row is the only one the exam needs: only levothyroxine is recommended."},
       {"t":"case","label":"Why?","prompt":"Why is a long half-life an advantage in a replacement hormone, when for most drugs a short half-life is safer?","answer":"Because replacement aims at a steady level, and a 7-day half-life smooths out missed doses and absorption swings.","rationale":"Thyroid hormone acts through gene transcription, so the target is a constant tissue level rather than a peak. With a 7-day half-life, a single missed dose barely moves the serum concentration, and once-daily dosing gives almost no peak-to-trough swing. A 24-hour half-life drug like liothyronine produces peaks that transiently overstimulate the heart, which is exactly the greater potential for cardiotoxicity the trans lists against it."},
       {"t":"case","label":"Why?","prompt":"Why can a T4-only preparation treat a patient whose active hormone is T3?","answer":"Because peripheral 5'-deiodinase converts T4 to T3 in the target tissues, so giving T4 supplies both hormones.","rationale":"D1 in thyroid, kidney and liver and D2 in brain, pituitary, brown adipose tissue, heart and skeletal muscle convert T4 to T3 locally (Section III). Giving T4 therefore lets each tissue generate the T3 it needs at its own rate, which is physiologically closer to normal than giving T3 directly. The trans states this as one of the reasons levothyroxine is the preparation of choice: conversion produces both T3 and T4."}
@@ -10063,26 +10119,51 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
     blocks: [
       {"t":"head","text":"Anion inhibitors","lvl":1},
       {"t":"note","label":"Doc said","text":"Be familiar with this one na lang siguro kasi clinically hindi naman sila masyado ginagamit (just be familiar with this one, because clinically they are not used much). {OT}"},
-      {"t":"list","items":["**Monovalent anions** such as **perchlorate (ClO4-)**, **pertechnetate (TcO4-)**, and **thiocyanate (SCN-)**.","**MOA**: block uptake of iodide by the gland through ==competitive inhibition of the iodide transport mechanism==. Effectiveness is unpredictable.","Monovalent anions block thyroid hormone synthesis by competitively inhibiting the **active transport of iodide** into the thyroid gland.","**Pertechnetate and perchlorate**: little clinical use; used to diagnose **organification defects**. Pertechnetate is used for **thyroid scanning**.","**Potassium perchlorate** is no longer used clinically because it causes ==aplastic anemia==."]},
-      {"t":"list","items":["**Perchlorate**: 750 mg OD for adults with Graves' disease and amiodarone-induced thyrotoxicosis; causes severe **aplastic anemia** in large doses (2-3 g/day). {OT}","**Thiocyanate**: in large doses can also inhibit **organification**. {OT}","**Clinical use**: the ==perchlorate discharge test==, a diagnostic test for iodide organification defect. If positive, you know there is a problem with organification. {OT}"]},
+      {t:"entity", kind:"Drug", name:"Anion inhibitors", subtitle:"Monovalent anions · block iodide uptake", rows:[
+      ["Examples","**Monovalent anions** such as **perchlorate (ClO4-)**, **pertechnetate (TcO4-)**, and **thiocyanate (SCN-)**","key"],
+      ["Mechanism","Block uptake of iodide by the gland through ==competitive inhibition of the iodide transport mechanism==: they block thyroid hormone synthesis by competitively inhibiting the **active transport of iodide** into the thyroid gland"],
+      ["Limitation","Effectiveness is unpredictable"],
+      ["Use: pertechnetate and perchlorate","Little clinical use; used to diagnose **organification defects**. Pertechnetate is used for **thyroid scanning**"],
+      ["Use: perchlorate discharge test","**Clinical use**: the ==perchlorate discharge test==, a diagnostic test for iodide organification defect. If positive, you know there is a problem with organification. {OT}","clin"],
+      ["Dose: perchlorate","750 mg OD for adults with Graves' disease and amiodarone-induced thyrotoxicosis {OT}"],
+      ["Thiocyanate in large doses","Can also inhibit **organification**. {OT}","key"],
+      ["Toxicity","**Potassium perchlorate** is no longer used clinically because it causes ==aplastic anemia==. Perchlorate causes severe **aplastic anemia** in large doses (2-3 g/day). {OT}"]
+    ]},
       {"t":"note","label":"AI suggests","text":"The trans prints the test as a diagnostic test for \"Iodid Organification Defect\"; the intended word is **iodide**, used above."},
       {"t":"head","text":"Iodinated contrast media","lvl":2},
-      {"t":"list","items":["Examples: **ipodate**, **iopanoic acid** (by mouth), **diatrizoate** (intravenous).","They act by ==inhibiting conversion of T4 to T3== in liver, kidney, pituitary, and brain.","**Not FDA approved**.","Since many symptoms of thyrotoxicosis result from **sympathetic hyperactivity**, **guanethidine** or **beta-adrenergic blockers** have also been used for treatment."]},
+      {t:"entity", kind:"Drug", name:"Iodinated contrast media", subtitle:"Oral or IV · block T4 to T3 conversion", rows:[
+      ["Examples","**Ipodate**, **iopanoic acid** (by mouth), **diatrizoate** (intravenous)","key"],
+      ["Mechanism","They act by ==inhibiting conversion of T4 to T3== in liver, kidney, pituitary, and brain"],
+      ["Limitation","**Not FDA approved**"],
+      ["Adjunct drugs","Since many symptoms of thyrotoxicosis result from **sympathetic hyperactivity**, **guanethidine** or **beta-adrenergic blockers** have also been used for treatment"]
+    ]},
       {"t":"head","text":"Iodides: potassium iodide solution","lvl":1},
-      {"t":"list","items":["Many thyroid actions, including inhibition of hormone release by reducing ~~thyroglobulin proteolysis~~, and decrease in size and vascularity of the hyperplastic gland.","Thyrotoxic symptoms improve ==within 2-7 days==.","They ==should not be used alone==, because the gland can **escape** from the iodide block in 2-8 weeks, causing severe exacerbation of thyrotoxicosis in an iodine-enriched gland.","Avoid chronic use in pregnancy due to placental passage and the risk of **fetal goiter**.","Watch out for **angioedema** with iodides.","High-dose iodides, for example **potassium iodide**, **SSKI**, **Lugol's solution** and intravenous contrast agents, are used for **thyroid storm**."]},
+      {t:"entity", kind:"Drug", name:"Iodides", subtitle:"Potassium iodide, SSKI, Lugol's solution", rows:[
+      ["Mechanism","Many thyroid actions, including inhibition of hormone release by reducing ~~thyroglobulin proteolysis~~, and decrease in size and vascularity of the hyperplastic gland"],
+      ["Onset","Thyrotoxic symptoms improve ==within 2-7 days==","pk"],
+      ["Indications","**Adjunct treatment in thyroid storm**: high-dose iodides, for example **potassium iodide**, **SSKI**, **Lugol's solution** and intravenous contrast agents, are used. **In preparation for thyroidectomy**: used 7-10 days prior to surgery; can decrease the size and vascularity of the hyperplastic gland and ==prevents massive bleeding during the operation==. **Protect the thyroid from radioactive iodine fallout** following a nuclear accident"],
+      ["Limitation","==Not used as monotherapy in hyperthyroidism==. They ==should not be used alone==, because the gland can **escape** from the iodide block in 2-8 weeks, causing severe exacerbation of thyrotoxicosis in an iodine-enriched gland"],
+      ["Pregnancy","Avoid chronic use in pregnancy due to placental passage and the risk of **fetal goiter**"],
+      ["Adverse effects","Adverse reactions are **uncommon**: acneiform rash, swollen salivary glands, mucous membrane ulceration, conjunctivitis, rhinorrhea, metallic taste, drug fever, bleeding disorders, and anaphylaxis. Watch out for **angioedema** with iodides"]
+    ]},
       {"t":"columns","head":["Advantages of iodides","Disadvantages of iodides"],"cols":[["Simplicity","Inexpensive","Relatively nontoxic","Absence of glandular destruction"],["**Escape** from the block","Aggravation of thyrotoxicosis","Allergic reactions","Increased intraglandular iodine","Can delay onset of thioamide therapy","Prevents use of radioactive iodine therapy for several weeks"]],"caption":"Every disadvantage follows from loading the gland with substrate; that is also why iodides must be given after, not before, RAI planning. {OT}"},
-      {"t":"head","text":"Adverse reactions of iodides","lvl":2},
-      {"t":"list","items":["Adverse reactions are **uncommon**: acneiform rash, swollen salivary glands, mucous membrane ulceration, conjunctivitis, rhinorrhea, metallic taste, drug fever, bleeding disorders, and anaphylaxis."]},
-      {"t":"head","text":"Clinical uses of iodides","lvl":2},
-      {"t":"list","items":["**Adjunct treatment in thyroid storm**.","**In preparation for thyroidectomy**: used 7-10 days prior to surgery; can decrease the size and vascularity of the hyperplastic gland and ==prevents massive bleeding during the operation==.","**Protect the thyroid from radioactive iodine fallout** following a nuclear accident.","==Not used as monotherapy in hyperthyroidism==."]},
       {"t":"table","title":"Iodide preparations","head":["Preparation","Iodine content"],"rows":[["**Saturated Solution of Potassium Iodide (SSKI)**","38 mg/drop"],["**Lugol's solution**","6.3 mg/drop"]],"caption":"SSKI carries about six times the iodine per drop, so the preparations are not interchangeable drop for drop."},
       {"t":"case","label":"Why?","prompt":"Why do iodides prevent massive bleeding during thyroidectomy?","answer":"They decrease the size and vascularity of the hyperplastic gland over the 7 to 10 days before surgery.","rationale":"A thyrotoxic gland is hyperplastic and highly vascular. Iodide reduces both, so the surgeon operates on a smaller, firmer, less bloody gland. The timing matters: the effect takes 7 to 10 days to develop, and the gland escapes the iodide block after 2 to 8 weeks, so the window is narrow in both directions."},
       {"t":"head","text":"Corticosteroids","lvl":1},
-      {"t":"list","items":["**Inhibit peripheral conversion of T4 to T3**.","Aside from the control of **thyroid eye disease**, using steroids also has an effect on the conversion of T4 to T3.","When educating the patient about the need for steroids, explain that aside from helping prevent **thyroiditis** in patients undergoing radioactive iodine (RAI) therapy, steroids also help control thyroid hormone levels by reducing the conversion of T4 (the less active thyroid hormone) into T3 (the more active thyroid hormone). This conversion effect is a **secondary effect** only. {OT}","**Immunosuppression** of thyroid-stimulating antibodies.","**Antipyretic**.","May be used for treatment of **adrenal insufficiency** in patients with **thyroid storm**."]},
+      {t:"entity", kind:"Drug", name:"Corticosteroids", subtitle:"Adjunct in hyperthyroidism", rows:[
+      ["Mechanism","**Inhibit peripheral conversion of T4 to T3**. **Immunosuppression** of thyroid-stimulating antibodies. **Antipyretic**"],
+      ["Indications","Control of **thyroid eye disease**. May be used for treatment of **adrenal insufficiency** in patients with **thyroid storm**"],
+      ["Patient advice","Aside from the control of thyroid eye disease, using steroids also has an effect on the conversion of T4 to T3. When educating the patient about the need for steroids, explain that aside from helping prevent **thyroiditis** in patients undergoing radioactive iodine (RAI) therapy, steroids also help control thyroid hormone levels by reducing the conversion of T4 (the less active thyroid hormone) into T3 (the more active thyroid hormone). This conversion effect is a **secondary effect** only. {OT}","clin"]
+    ]},
       {"t":"note","label":"Links to","text":"The steroid role in Graves' ophthalmopathy connects back to Section VII, where RAI is said to worsen exophthalmos unless steroids are administered and controlled."},
       {"t":"head","text":"Beta-adrenergic receptor blockers","lvl":1},
-      {"t":"list","items":["Act **peripherally rather than at the thyroid gland**.","**Prevention of cardiac complications** of hyperthyroidism. {OT}","**Mechanism of action**: uncertain, may relate to inhibition of ~~deiodination~~, that is peripheral conversion of T4 to T3.","Also blocks the **sympathetic (adrenergic) effects** of hyperthyroidism, especially on the heart.","==Avoid in patients with asthma==."]},
-      {"t":"prose","text":"This drug is usually given to patients with **overt hyperthyroidism**, especially those who experience cardiac symptoms such as palpitations, increased heart rate, and elevated blood pressure, or an exaggerated heart rate response after physical activity. Beta blockers are given to help control these symptoms while the underlying hyperthyroidism is being treated. Aside from controlling the cardiovascular manifestations of hyperthyroidism, they also have the additional effect of reducing the peripheral conversion of T4 to T3."},
+      {t:"entity", kind:"Drug", name:"Beta-adrenergic receptor blockers", subtitle:"Adjunct in hyperthyroidism · symptom control", rows:[
+      ["Site of action","Act **peripherally rather than at the thyroid gland**","key"],
+      ["Mechanism","**Mechanism of action**: uncertain, may relate to inhibition of ~~deiodination~~, that is peripheral conversion of T4 to T3. Also blocks the **sympathetic (adrenergic) effects** of hyperthyroidism, especially on the heart"],
+      ["Indications","Usually given to patients with **overt hyperthyroidism**, especially those who experience cardiac symptoms such as palpitations, increased heart rate, and elevated blood pressure, or an exaggerated heart rate response after physical activity. Given to help control these symptoms while the underlying hyperthyroidism is being treated. **Prevention of cardiac complications** of hyperthyroidism. {OT}"],
+      ["Added effect","Aside from controlling the cardiovascular manifestations of hyperthyroidism, they also have the additional effect of reducing the peripheral conversion of T4 to T3","clin"],
+      ["Contraindications","==Avoid in patients with asthma=="]
+    ]},
       {"t":"table","title":"Beta-blockers used in hyperthyroidism","head":["Drug","Dose"],"rows":[["**Atenolol**","50-100 mg/day OD-BID"],["**Metoprolol**","50-100 mg/day OD-BID"],["**Propranolol**","20-40 mg TID-QID, or 2 mg/kg/day in children; ==usually what is given=="]],"caption":"Propranolol is the default because at high doses it also inhibits D1 and so reduces T4 to T3 conversion."},
       {"t":"note","label":"Clinical pearl","text":"If you are not sure that the patient is hyperthyroid, you may initially give a beta-blocker in patients with no cardiac comorbidities."},
       {"t":"table","title":"The four adjuncts compared","head":["Feature","Anion inhibitors","Iodides","Corticosteroids","Beta-blockers"],"rows":[["Site of action","Iodide transport into the gland","Hormone release and gland vascularity","Peripheral T4 to T3 conversion, immune system","Peripheral beta receptors, D1 conversion"],["Onset","Unpredictable","2-7 days","Not stated","Fastest, symptom control"],["Main clinical use (key)","**Diagnosis of organification defects**, thyroid scanning","**Thyroid storm**, 7-10 days before thyroidectomy","Thyroid eye disease, prevent thyroiditis after RAI, adrenal insufficiency in storm","**Cardiac symptom control** in overt hyperthyroidism"],["Key caution","Potassium perchlorate causes **aplastic anemia**","**Escape** in 2-8 weeks, never monotherapy, fetal goiter","Secondary conversion effect only","Avoid in **asthma**"]],"noFolders":true,"pearl":"Only the beta-blocker treats the patient without touching the hormone; the other three all act somewhere on the synthesis and release pathway.","caption":"Match each adjunct to the step of Section II it blocks, and the caution follows from the mechanism."},
@@ -10103,7 +10184,15 @@ if (window.__dcApplyPatches) window.__dcApplyPatches();
       {"t":"head","text":"Safety and precautions","lvl":1},
       {"t":"list","items":["**Side effects are minimal**.","**Avoid in children**: may inhibit bone growth.","Avoid in **pregnant women** or those intending pregnancy: after RAI therapy, pregnancy is not allowed for a period of 6 months to 1 year. Both males and females are advised to avoid conception during this time, and contraceptives are encouraged among those who are sexually active.","RAI does not commonly cause **permanent infertility**, although temporary effects on reproductive function may occur, especially with repeated or high-dose treatments.","There is a concern regarding **secondary malignancies**, but the risk is generally low with usual treatment doses. The more immediate concern is the need for **radiation precautions and temporary isolation** of the patient following RAI administration, primarily to protect household members and other individuals from unnecessary radiation exposure.","RAI does not necessarily produce immediate unwanted effects in every patient. However, in **palliative patients**, at cumulative activities of approximately ==500 mCi or higher==, there is an increased concern for **blood dysplasias** and **secondary solid malignancies**.","**Safety record**: RAI therapy has been safely used since the ==late 1960s==. At standard treatment doses it does not significantly increase the risk of secondary cancers, leukemia, or infertility; such risks are mainly associated with very high cumulative doses used in palliative cancer care."]},
       {"t":"head","text":"Radioactive iodine (RAI): pharmacology","lvl":1},
-      {"t":"list","items":["Given as an oral solution or capsulized. 131I is rapidly absorbed and ==concentrated in the thyroid gland==.","**Thyroid parenchyma destruction** becomes evident within weeks up to 2-3 months, seen in the form of **epithelial swelling**, **necrosis**, **follicular disruption**, **edema**, and **leukocyte infiltration**.","Therapeutic effect depends on emission of **beta rays** with a penetration range of 400-2000 mm, an effective half-life of 5 days, and a physical half-life of 8 days.","If therapy has been inadequate, the necessity for further treatment is apparent ==within 6-12 months==. Repeat treatment is uncommon and occurs only in a small proportion of patients, about 1 in 10 to 1 in 20."]},
+      {t:"entity", kind:"Drug", name:"Radioactive iodine (131I)", subtitle:"Radioisotope · oral solution or capsule", rows:[
+      ["Mechanism","Therapeutic effect depends on emission of **beta rays** with a penetration range of 400-2000 mm"],
+      ["Route","Given as an oral solution or capsulized"],
+      ["Absorption","131I is rapidly absorbed"],
+      ["Distribution","==Concentrated in the thyroid gland=="],
+      ["Half-life","An effective half-life of 5 days, and a physical half-life of 8 days"],
+      ["Effects on the gland","**Thyroid parenchyma destruction** becomes evident within weeks up to 2-3 months, seen in the form of **epithelial swelling**, **necrosis**, **follicular disruption**, **edema**, and **leukocyte infiltration**"],
+      ["Repeat treatment","If therapy has been inadequate, the necessity for further treatment is apparent ==within 6-12 months==. Repeat treatment is uncommon and occurs only in a small proportion of patients, about 1 in 10 to 1 in 20"]
+    ]},
       {"t":"note","label":"AI suggests","text":"The trans writes the 131I penetration range as 400-2000 mm, which would be up to two metres of tissue and is not compatible with a beta emitter used for local ablation. The intended unit is almost certainly micrometres, that is 400-2000 micrometres, which is 0.4-2 mm. The trans value is kept as printed above; check the unit against Doc's slide."},
       {"t":"note","label":"AI suggests","text":"The trans writes \"131L is rapidly absorbed\". The isotope is **131I** (iodine-131, also written I-131); the L is a transcription error for I, and the corrected form is used above."},
       {"t":"note","label":"Clinical pearl","text":"For example, in a patient with hyperthyroidism treated with RAI, thyroid function tests ==should not be repeated immediately==, because the therapeutic effects of RAI take about 2-3 months to become evident."},
@@ -12876,9 +12965,9 @@ var MOD = {
       ["Note","**Pentagastrin** is a potent stimulator of calcitonin secretion"]
     ]},
     {t:"head", text:"Glucocorticoids"},
-    {t:"list", items:[
-      "Useful in intermediate-term treatment in reversing the hypercalcemia associated with **lymphomas** and **granulomatous diseases** such as **sarcoidosis**, or vitamin D intoxication.",
-      "Inhibit bone mineral maintenance; prolonged administration may result in **osteoporosis** in adults and **stunted skeletal development** in children."
+    {t:"entity", kind:"Drug", name:"Glucocorticoids", subtitle:"Secondary regulators of bone mineral", rows:[
+      ["Indications","Useful in intermediate-term treatment in reversing the hypercalcemia associated with **lymphomas** and **granulomatous diseases** such as **sarcoidosis**, or vitamin D intoxication"],
+      ["Adverse effects","Inhibit bone mineral maintenance; prolonged administration may result in **osteoporosis** in adults and **stunted skeletal development** in children"]
     ]},
     {t:"note", label:"Links to", text:"PHARM20 M7 Adrenocorticosteroids (Prelims): glucocorticoid adverse effects; Section I case of this module."},
     {t:"head", text:"Estrogen"},
@@ -12902,16 +12991,18 @@ var MOD = {
   /* ================= VII ================= */
   {id:"m4-s7", title:"VII. Non-hormonal Agents Affecting Bone Mineral Homeostasis", blocks:[
     {t:"head", text:"Bisphosphonates"},
-    {t:"list", items:[
-      "Analogs of **pyrophosphate** in which the P-O-P bond has been replaced with a non-hydrolyzable ==P-C-P bond==.",
-      "Ability to retard the formation and dissolution of **hydroxyapatite crystals** within and outside the skeletal system.",
-      "They localize to regions of bone resorption and exert their greatest effects on **osteoclasts**. {MK}",
-      "Decrease intestinal calcium transport and calcium level; metabolic effects: inhibit glycolysis, inhibit acid and alkaline phosphatases.",
-      "Other complex cellular effects: on vitamin D production and calcium absorption from the GI tract, and direct effects on osteoclasts, including inhibition of ~~farnesyl pyrophosphate synthase~~, an enzyme that appears to play a critical role in osteoclast survival.",
-      "Used in **Paget's disease**, **hypercalcemia secondary to malignancy**, and **osteoporosis**.",
-      "**Food reduces their absorption**: usually given premeal, 30 minutes before food intake, because they complex with food. {OT}",
-      "Nearly half of the absorbed drug accumulates in bone; the remainder is excreted unchanged in the urine.",
-      "Contraindications: decreased renal function, esophageal motility disorders, peptic ulcer disease."
+    {t:"entity", kind:"Drug", name:"Bisphosphonates", subtitle:"Pyrophosphate analogs · oral or IV", rows:[
+      ["What it is","Analogs of **pyrophosphate** in which the P-O-P bond has been replaced with a non-hydrolyzable ==P-C-P bond=="],
+      ["Mechanism","They localize to regions of bone resorption and exert their greatest effects on **osteoclasts**. {MK} Ability to retard the formation and dissolution of **hydroxyapatite crystals** within and outside the skeletal system. Direct effects on osteoclasts include inhibition of ~~farnesyl pyrophosphate synthase~~, an enzyme that appears to play a critical role in osteoclast survival"],
+      ["Other actions","Decrease intestinal calcium transport and calcium level; metabolic effects: inhibit glycolysis, inhibit acid and alkaline phosphatases. Other complex cellular effects: on vitamin D production and calcium absorption from the GI tract","bio"],
+      ["Indications","Used in **Paget's disease**, **hypercalcemia secondary to malignancy**, and **osteoporosis**"],
+      ["Absorption","**Food reduces their absorption**: usually given premeal, 30 minutes before food intake, because they complex with food. {OT}"],
+      ["Distribution","Nearly half of the absorbed drug accumulates in bone"],
+      ["Excretion","The remainder is excreted unchanged in the urine"],
+      ["Adverse effects: low oral doses","Primary toxicity of the low oral doses used for osteoporosis: ==gastric and esophageal irritation==. To reduce it, patients take the drugs with large quantities of water and avoid situations that permit esophageal reflux"],
+      ["Adverse effects: higher doses","The higher doses used to treat hypercalcemia and bone metastases have been associated with **renal impairment** and **osteonecrosis of the jaw**; a dental checkup and routine creatinine test are advised"],
+      ["Contraindications","Decreased renal function, esophageal motility disorders, peptic ulcer disease"],
+      ["Least potent member","**Etidronate**: least potent, largely replaced by other agents in this class","interp"]
     ]},
     {t:"table", head:["Feature","Alendronate","Risedronate","Ibandronate","Zoledronate"], rows:[
       ["Daily oral dose","10 mg/day","5 mg/day","2.5 mg/day","Not oral"],
@@ -12926,30 +13017,27 @@ var MOD = {
       ["Quarterly injection","Ibandronate"],
       ["Annual infusion","Zoledronate"]
     ], caption:"Table No. 4 · Bisphosphonate treatment of osteoporosis.", noFolders:true},
-    {t:"list", items:[
-      "**Etidronate**: least potent, largely replaced by other agents in this class.",
-      "Primary toxicity of the low oral doses used for osteoporosis: ==gastric and esophageal irritation==. To reduce it, patients take the drugs with large quantities of water and avoid situations that permit esophageal reflux.",
-      "The higher doses used to treat hypercalcemia and bone metastases have been associated with **renal impairment** and **osteonecrosis of the jaw**; a dental checkup and routine creatinine test are advised."
-    ]},
     {t:"head", text:"Calcimimetics"},
-    {t:"list", items:[
-      "**Cinacalcet** activates the calcium-sensing receptor (parathyroid gland) and blocks PTH secretion.",
-      "Used in the treatment of secondary hyperparathyroidism in chronic kidney disease and of **parathyroid carcinoma**. {MK}",
-      "In hypercalcemia the calcium sensors are stimulated, producing negative feedback that inhibits PTH release. In hypocalcemia they are not stimulated and PTH secretion continues.",
-      "Hypocalcemia plus a calcimimetic: the calcium sensors are stimulated anyway, inhibiting PTH secretion.",
-      "**Etelcalcetide** is a second calcium receptor agonist (Figure No. 13); toxicity of the class: nausea, hypocalcemia in CKD patients."
+    {t:"entity", kind:"Drug", name:"Cinacalcet", subtitle:"Calcimimetic · calcium receptor agonist", rows:[
+      ["Mechanism","**Cinacalcet** activates the calcium-sensing receptor (parathyroid gland) and blocks PTH secretion"],
+      ["Indications","Used in the treatment of secondary hyperparathyroidism in chronic kidney disease and of **parathyroid carcinoma**. {MK}"],
+      ["Calcium sensor","In hypercalcemia the calcium sensors are stimulated, producing negative feedback that inhibits PTH release. In hypocalcemia they are not stimulated and PTH secretion continues","key"],
+      ["In hypocalcemia","Hypocalcemia plus a calcimimetic: the calcium sensors are stimulated anyway, inhibiting PTH secretion","caution"],
+      ["Same class","**Etelcalcetide** is a second calcium receptor agonist (Figure No. 13)","key"],
+      ["Toxicity","Toxicity of the class: nausea, hypocalcemia in CKD patients"]
     ]},
     {t:"head", text:"Plicamycin (mithramycin)"},
-    {t:"list", items:[
-      "**Cytotoxic antineoplastic antibiotic**: binds DNA and interrupts DNA-directed RNA synthesis in bone-resorbing cells (osteoclasts), interfering with their function and formation and blocking PTH effects on them.",
-      "Used to reduce serum calcium and bone resorption in Paget's disease and hypercalcemia.",
-      "Because of the risk of serious toxicity (eg, **thrombocytopenia**, hemorrhage, hepatic and renal damage), it is mainly restricted to ==short-term treatment of serious hypercalcemia==."
+    {t:"entity", kind:"Drug", name:"Plicamycin (mithramycin)", subtitle:"Cytotoxic antineoplastic antibiotic", rows:[
+      ["Mechanism","**Cytotoxic antineoplastic antibiotic**: binds DNA and interrupts DNA-directed RNA synthesis in bone-resorbing cells (osteoclasts), interfering with their function and formation and blocking PTH effects on them"],
+      ["Indications","Used to reduce serum calcium and bone resorption in Paget's disease and hypercalcemia"],
+      ["Toxicity","Serious toxicity (eg, **thrombocytopenia**, hemorrhage, hepatic and renal damage)"],
+      ["Limitation","Because of the risk of serious toxicity, it is mainly restricted to ==short-term treatment of serious hypercalcemia=="]
     ]},
     {t:"head", text:"Thiazides"},
-    {t:"list", items:[
-      "Treat bone mineral disorders by **reducing renal calcium excretion**; may increase the effectiveness of PTH in stimulating calcium reabsorption by the renal tubules, or act on calcium reabsorption secondarily.",
-      "In the **DCT**: thiazides block Na reabsorption at the luminal surface and increase Ca-Na exchange at the basolateral membrane, enhancing calcium reabsorption into the blood.",
-      "The reduced calcium in the urine can lead to an increased serum calcium; thiazides cause a net **decrease** in calcium lost in urine."
+    {t:"entity", kind:"Drug", name:"Thiazides", subtitle:"Diuretics · distal convoluted tubule", rows:[
+      ["Indications","Treat bone mineral disorders by **reducing renal calcium excretion**"],
+      ["Mechanism","In the **DCT**: thiazides block Na reabsorption at the luminal surface and increase Ca-Na exchange at the basolateral membrane, enhancing calcium reabsorption into the blood. They may increase the effectiveness of PTH in stimulating calcium reabsorption by the renal tubules, or act on calcium reabsorption secondarily"],
+      ["Effects on calcium","The reduced calcium in the urine can lead to an increased serum calcium; thiazides cause a net **decrease** in calcium lost in urine"]
     ]},
     {t:"table", head:["Diuretic class","Net urinary calcium","Bone consequence"], rows:[
       ["**Thiazides**","Net decrease","Can raise serum calcium; helpful in hypercalciuria"],
@@ -12957,13 +13045,12 @@ var MOD = {
       ["**Loop diuretics**","Significant increase","Can increase the risk of reduced bone density"]
     ], noFolders:true},
     {t:"head", text:"Fluoride"},
-    {t:"list", items:[
-      "Effective for prophylaxis of **dental caries** and treatment of osteoporosis, but ==not the drug of choice== in managing osteoporosis.",
-      "Accumulates in bones and teeth, where it may stabilize the hydroxyapatite crystal.",
-      "Excess fluoride: **mottling of the enamel** proportionate to the concentration above 1 ppm.",
-      "Appropriate concentrations in drinking water or toothpaste have a well-documented ability to reduce dental caries.",
-      "Chronic exposure, especially in high concentrations, may increase new bone synthesis; it is not clear whether this new bone is normal in strength. Clinical trials in osteoporosis have not demonstrated a reduction in fractures.",
-      "Acute toxicity (usually from ingestion of **rat poison**) presents with gastrointestinal and neurologic symptoms."
+    {t:"entity", kind:"Drug", name:"Fluoride", subtitle:"Mineral used for caries and bone", rows:[
+      ["Mechanism","Accumulates in bones and teeth, where it may stabilize the hydroxyapatite crystal"],
+      ["Indications","Effective for prophylaxis of **dental caries** and treatment of osteoporosis, but ==not the drug of choice== in managing osteoporosis. Appropriate concentrations in drinking water or toothpaste have a well-documented ability to reduce dental caries"],
+      ["Limitation","Chronic exposure, especially in high concentrations, may increase new bone synthesis; it is not clear whether this new bone is normal in strength. Clinical trials in osteoporosis have not demonstrated a reduction in fractures"],
+      ["Toxicity: excess","Excess fluoride: **mottling of the enamel** proportionate to the concentration above 1 ppm"],
+      ["Toxicity: acute","Acute toxicity (usually from ingestion of **rat poison**) presents with gastrointestinal and neurologic symptoms"]
     ]},
     {t:"head", text:"RANK ligand (RANKL) inhibitor"},
     {t:"entity", kind:"Drug", name:"Denosumab", subtitle:"Human monoclonal antibody against RANKL · subcutaneous", rows:[
@@ -12978,18 +13065,28 @@ var MOD = {
   ]},
   /* ================= VIII ================= */
   {id:"m4-s8", title:"VIII. Other Drugs with Effects on Serum Calcium and Phosphate", blocks:[
-    {t:"table", head:["Drug","What it is","Action and use","Caution"], rows:[
-      ["**Strontium ranelate**","An organic ion bound to 2 atoms of strontium","Promotes osteoclast apoptosis and increases bone formation markers; used in Europe for treatment of osteoporosis",""],
-      ["**Gallium nitrate**","Gallium salt","Inhibits bone resorption; manages the hypercalcemia of some malignancies and possibly Paget's disease","Nephrotoxicity: patients must be well hydrated with good renal output"],
-      ["**Sevelamer (Renvela)**","Phosphate-binding gel","With calcium supplements and dietary phosphate restriction, treats **hyperphosphatemia**, a common complication of renal failure, hypoparathyroidism and vitamin D intoxication",""]
-    ], noFolders:true},
+    {t:"entity", kind:"Drug", name:"Strontium ranelate", subtitle:"Organic ion bound to strontium", rows:[
+      ["What it is","An organic ion bound to 2 atoms of strontium"],
+      ["Mechanism","Promotes osteoclast apoptosis and increases bone formation markers"],
+      ["Indications","Used in Europe for treatment of osteoporosis"]
+    ]},
+    {t:"entity", kind:"Drug", name:"Gallium nitrate", subtitle:"Gallium salt", rows:[
+      ["Mechanism","Inhibits bone resorption"],
+      ["Indications","Manages the hypercalcemia of some malignancies and possibly Paget's disease"],
+      ["Toxicity","Nephrotoxicity: patients must be well hydrated with good renal output"]
+    ]},
+    {t:"entity", kind:"Drug", name:"Sevelamer (Renvela)", subtitle:"Phosphate-binding gel", rows:[
+      ["What it is","Phosphate-binding gel"],
+      ["Indications","With calcium supplements and dietary phosphate restriction, treats **hyperphosphatemia**, a common complication of renal failure, hypoparathyroidism and vitamin D intoxication"]
+    ]},
     {t:"head", text:"Romosozumab"},
-    {t:"list", items:[
-      "PTH also inhibits the production and secretion of ~~sclerostin~~ from osteocytes. Sclerostin is one of several proteins that block **osteoblast** proliferation by inhibiting the ~~WNT signaling pathway~~.",
-      "Antibodies against sclerostin (eg, **romosozumab**) have recently been approved for osteoporosis: an **anabolic agent**.",
-      "210 mg SC monthly doses for one year; no renal adjustment is required.",
-      "Should not be used in patients at risk of **stroke** or **coronary vascular disease**.",
-      "Following the one-year treatment, patients are started on an antiresorptive to maintain the bone gained; adequate intake of calcium and vitamin D must be maintained."
+    {t:"entity", kind:"Drug", name:"Romosozumab", subtitle:"Antibody against sclerostin · SC monthly", rows:[
+      ["Target","PTH also inhibits the production and secretion of ~~sclerostin~~ from osteocytes. Sclerostin is one of several proteins that block **osteoblast** proliferation by inhibiting the ~~WNT signaling pathway~~","key"],
+      ["Mechanism","Antibodies against sclerostin (eg, **romosozumab**): an **anabolic agent**"],
+      ["Indications","Have recently been approved for osteoporosis"],
+      ["Dose","210 mg SC monthly doses for one year; no renal adjustment is required"],
+      ["Contraindications","Should not be used in patients at risk of **stroke** or **coronary vascular disease**"],
+      ["After treatment","Following the one-year treatment, patients are started on an antiresorptive to maintain the bone gained; adequate intake of calcium and vitamin D must be maintained","clin"]
     ]},
     {t:"note", label:"Corrected · Book", text:"The trans writes that sclerostin blocks \"osteoclast\" proliferation. Katzung (and the trans's own post-lecture rationale) state sclerostin inhibits WNT signaling in **osteoblast** lineage cells, so blocking it stimulates bone formation."},
     {t:"head", text:"Bone mineral density over time"},
@@ -15579,10 +15676,10 @@ var MOD = {
     ], rule:"Any one of these means an estrogen-containing method is not given. Consider progestin-only or nonhormonal methods according to the specific clinical condition. {MK}"},
     {t:"head", text:"Progestin-only contraceptive methods"},
     {t:"head", text:"Progestin-only pills (POPs)", lvl:2},
-    {t:"list", items:[
-      "**Mechanism**: thickening of ~~cervical mucus~~ is the major effect. Traditional **norethindrone** pills suppress ovulation ==less consistently== than **drospirenone** pills.",
-      "**Counseling and timing**: missed-pill instructions and backup requirements are formulation-specific. The dosing window is ==very strict==: missing by 4 hours causes effectiveness to decline.",
-      "**Preferred population**: ideal for ==breastfeeding women==, because POPs do not decrease breast milk supply, unlike estrogen-containing methods. {MK}"
+    {t:"entity", kind:"Drug", name:"Progestin-only pills (POPs)", subtitle:"Progestin-only contraceptive · oral", rows:[
+      ["Mechanism","Thickening of ~~cervical mucus~~ is the major effect. Traditional **norethindrone** pills suppress ovulation ==less consistently== than **drospirenone** pills"],
+      ["Preferred population","Ideal for ==breastfeeding women==, because POPs do not decrease breast milk supply, unlike estrogen-containing methods. {MK}","clin"],
+      ["Counseling and timing","Missed-pill instructions and backup requirements are formulation-specific. The dosing window is ==very strict==: missing by 4 hours causes effectiveness to decline","caution"]
     ]},
     {t:"head", text:"Injectable progestin", lvl:2},
     {t:"entity", kind:"Drug", name:"Depot medroxyprogesterone acetate (DMPA)", subtitle:"Injectable progestin · for example Depo-Trust", rows:[
@@ -15659,16 +15756,16 @@ var MOD = {
       ["Uses","Selected hormone receptor-positive advanced breast cancer"],
       ["Note","It removes the receptor itself rather than competing at it, which is what separates it from a SERM."]
     ]},
-    {t:"prose", text:"**Aromatase inhibitors** (**anastrozole**, **letrozole**, **exemestane**) reduce estrogen synthesis by inhibiting ~~aromatase~~. They act ==one step earlier== than a SERM, inhibiting the aromatase produced in granulosa cells and preventing the conversion of androgens to estrogens."},
+    {t:"entity", kind:"Drug", name:"Aromatase inhibitors", subtitle:"Anastrozole, letrozole, exemestane", rows:[
+      ["Mechanism","**Aromatase inhibitors** (**anastrozole**, **letrozole**, **exemestane**) reduce estrogen synthesis by inhibiting ~~aromatase~~. They act ==one step earlier== than a SERM, inhibiting the aromatase produced in granulosa cells and preventing the conversion of androgens to estrogens"],
+      ["Uses","**Clinical uses**: ER-positive breast cancer"],
+      ["Ovulation induction","**Letrozole** is also the ==first-line ovulation induction agent== for primary and secondary infertility, especially in PCOS, at 2.5-7.5 mg once daily for 5 days","clin"],
+      ["Adverse effects","**Safety**: can cause ~~arthralgia~~ and ==accelerate bone loss=="]
+    ]},
     {t:"columns", head:["Nonsteroidal inhibitors","Steroidal aromatase inactivator"], cols:[
       ["**Anastrozole**","**Letrozole**"],
       ["**Exemestane**"]
     ], caption:"The steroidal agent inactivates the enzyme, the nonsteroidal agents inhibit it reversibly."},
-    {t:"list", items:[
-      "**Clinical uses**: ER-positive breast cancer.",
-      "**Letrozole** is also the ==first-line ovulation induction agent== for primary and secondary infertility, especially in PCOS, at 2.5-7.5 mg once daily for 5 days.",
-      "**Safety**: can cause ~~arthralgia~~ and ==accelerate bone loss==."
-    ]},
     {t:"note", label:"AI explains", text:"Accelerated bone loss is the predictable consequence of the mechanism rather than an unrelated toxicity: estrogen limits bone resorption, and an aromatase inhibitor removes estrogen production altogether, so the brake on resorption is lifted."},
     {t:"head", text:"Mifepristone"},
     {t:"entity", kind:"Drug", name:"Mifepristone", subtitle:"Progesterone receptor antagonist · also antiglucocorticoid", rows:[
@@ -15719,9 +15816,9 @@ var MOD = {
       {t:"Endogenous FSH gradually increases"},
       {t:"Follicle selection and development of a dominant follicle"}
     ], caption:"The effect is indirect: the drug lowers estrogen so that the pituitary raises FSH on its own."},
-    {t:"list", items:[
-      "**Guideline role**: ==first-line pharmacologic ovulation induction== for anovulatory infertility due to PCOS when no other infertility factors are present.",
-      "**PCOS dosing pearl**: because PCOS patients have ==high baseline endogenous estrogen==, they often require high-dose letrozole, 7.5 mg, instead of the usual 2.5 mg, to recruit a dominant follicle. {MK}"
+    {t:"entity", kind:"Drug", name:"Letrozole", subtitle:"Aromatase inhibitor · oral ovulation induction", rows:[
+      ["Indications","**Guideline role**: ==first-line pharmacologic ovulation induction== for anovulatory infertility due to PCOS when no other infertility factors are present"],
+      ["Dose","**PCOS dosing pearl**: because PCOS patients have ==high baseline endogenous estrogen==, they often require high-dose letrozole, 7.5 mg, instead of the usual 2.5 mg, to recruit a dominant follicle. {MK}"]
     ]},
     {t:"head", text:"Gonadotropins and ovulatory triggers"},
     {t:"table", title:"Exogenous gonadotropins and the trigger", head:["Agent","What it does"], rows:[
@@ -17056,18 +17153,18 @@ var MOD = {
     ]},
     {t:"head", text:"Insulin: profile"},
     {t:"prose", text:"Therapeutic insulin is produced via ~~recombinant DNA technology~~, modifying the amino acid sequence of human insulin. The preparations are grouped as **short acting** (very rapid acting, and short or regular) and **long acting** (intermediate acting, and long acting)."},
-    {t:"table", title:"Table No. 5 · Insulin scorecard", head:["Parameter","Profile"], rows:[
-      ["**Route**","Primarily SC. IV infusions for DKA, the perioperative period, labor and delivery, and the ICU. ==Never give long-acting insulin IV, IM or in pumps=="],
-      ["**Efficacy**","High to very high"],
-      ["**Hypoglycemia**","==Yes==, hence the need for patient monitoring"],
-      ["**Weight change**","Weight gain (a good option for thin, underweight or wasting patients)"],
-      ["**CVS effects**","Major adverse cardiovascular effects (MACE) and heart failure: neutral"],
-      ["**Renal effects**","DKD: neutral. ==Lower doses needed in CKD==: insulin is an active drug cleared by the kidneys, so impaired renal clearance prolongs its effect and increases hypoglycemia risk"],
-      ["**Cost**","Low to high depending on preparation"],
-      ["**Mode of action**","Transmembrane receptor tyrosine kinase, as in Section I"],
-      ["**Indications**","T1DM (Katzung). T2DM, initiated at HbA1c ==> 10%== or CBG/plasma glucose ==> 300 mg/dL==. {MK}"],
-      ["**Adverse effects and cautions**","Injection site reactions. Lipohypertrophy: a local lipogenic effect from repeated injections in the same site. High risk of hypoglycemia {HL}"]
-    ], widths:[26,74], pad:"snug", caption:"The HbA1c > 10% or glucose > 300 mg/dL cut-off is the brain-icon line of this module."},
+    {t:"entity", kind:"Drug", name:"Insulin", subtitle:"Hormone replacement · Table No. 5, Insulin scorecard", rows:[
+      ["Mechanism","Transmembrane receptor tyrosine kinase, as in Section I"],
+      ["Indications","T1DM (Katzung). T2DM, initiated at HbA1c ==> 10%== or CBG/plasma glucose ==> 300 mg/dL==. {MK}"],
+      ["Route","Primarily SC. IV infusions for DKA, the perioperative period, labor and delivery, and the ICU. ==Never give long-acting insulin IV, IM or in pumps=="],
+      ["Efficacy","High to very high","interp"],
+      ["Hypoglycemia","==Yes==, hence the need for patient monitoring","danger"],
+      ["Weight change","Weight gain (a good option for thin, underweight or wasting patients)","interp"],
+      ["CVS effects","Major adverse cardiovascular effects (MACE) and heart failure: neutral","interp"],
+      ["Renal effects","DKD: neutral. ==Lower doses needed in CKD==: insulin is an active drug cleared by the kidneys, so impaired renal clearance prolongs its effect and increases hypoglycemia risk","interp"],
+      ["Cost","Low to high depending on preparation","interp"],
+      ["Adverse effects and cautions","Injection site reactions. Lipohypertrophy: a local lipogenic effect from repeated injections in the same site. High risk of hypoglycemia {HL}"]
+    ], caption:"The HbA1c > 10% or glucose > 300 mg/dL cut-off is the brain-icon line of this module."},
     {t:"head", text:"Insulin dosing computation"},
     {t:"flow", label:"Diagram 5", title:"From body weight to units per meal", nodes:[
       {t:"Total daily requirement", sub:"0.4–1.0 units/kg/day times body weight"},
@@ -17141,18 +17238,18 @@ var MOD = {
   /* ================= V ================= */
   {id:"m6-s5", title:"V. Biguanides (Metformin)", blocks:[
     {t:"prose", text:"**Metformin** is the only biguanide currently available. **Phenformin** and **buformin** were withdrawn in the 1970s due to ==lactic acidosis==."},
-    {t:"table", title:"Table No. 7 · Biguanide (metformin) scorecard", head:["Parameter","Profile"], rows:[
-      ["**Efficacy**","High"],
-      ["**Hypoglycemia**","No"],
-      ["**Weight change**","Neutral"],
-      ["**CVS effects**","MACE: potential benefit. Heart failure: neutral"],
-      ["**Renal effects**","DKD: neutral. ==Contraindicated if eGFR < 30=="],
-      ["**Cost**","Low"],
-      ["**Indications**","First-line oral treatment for T2DM, alone or combined with other glucose-lowering agents. Infertility in women with PCOS. ==Drug of choice for fasting hyperglycemia or impaired fasting glucose=="],
-      ["**Adverse effects**","Nausea, indigestion, abdominal cramps or bloating, and diarrhea {HL} Direct GI effects interfere with absorption of glucose and bile salts. Potential vitamin B12 deficiency (megaloblastic anemia)"],
-      ["**Contraindications**","eGFR < 30, GI intolerance, potential vitamin B12 deficiency"],
-      ["**Interactions**","Cationic drugs eliminated by renal tubular secretion (**cimetidine**, **furosemide**, **nifedipine**) may compete for common renal tubular transport systems"]
-    ], widths:[24,76], pad:"snug", caption:"High efficacy, no hypoglycemia, no weight gain and low cost in one drug is why it is first line."},
+    {t:"entity", kind:"Drug", name:"Metformin", subtitle:"Biguanide · Table No. 7, Biguanide (metformin) scorecard", rows:[
+      ["Indications","First-line oral treatment for T2DM, alone or combined with other glucose-lowering agents. Infertility in women with PCOS. ==Drug of choice for fasting hyperglycemia or impaired fasting glucose=="],
+      ["Efficacy","High","interp"],
+      ["Hypoglycemia","No","clin"],
+      ["Weight change","Neutral","interp"],
+      ["CVS effects","MACE: potential benefit. Heart failure: neutral","interp"],
+      ["Renal effects","DKD: neutral. ==Contraindicated if eGFR < 30==","interp"],
+      ["Cost","Low","interp"],
+      ["Adverse effects","Nausea, indigestion, abdominal cramps or bloating, and diarrhea {HL} Direct GI effects interfere with absorption of glucose and bile salts. Potential vitamin B12 deficiency (megaloblastic anemia)"],
+      ["Contraindications","eGFR < 30, GI intolerance, potential vitamin B12 deficiency"],
+      ["Interactions","Cationic drugs eliminated by renal tubular secretion (**cimetidine**, **furosemide**, **nifedipine**) may compete for common renal tubular transport systems"]
+    ], caption:"High efficacy, no hypoglycemia, no weight gain and low cost in one drug is why it is first line."},
     {t:"note", label:"AI suggests", text:"The trans lists \"potential vitamin B12 deficiency\" under both adverse effects and contraindications. It behaves as an ==adverse effect to screen for== (Katzung advises periodic B12 screening), not as a reason to refuse the drug."},
     {t:"head", text:"Mode of action {HL}"},
     {t:"flow", label:"Diagram 6", title:"How metformin lowers fasting glucose", nodes:[
@@ -17228,19 +17325,23 @@ var MOD = {
     ]},
     {t:"case", label:"Question", kind:"question", prompt:"Nakakagutom ba ang SGLT2 inhibitors? (Do SGLT2 inhibitors make you hungry?)", answer:"No. They stop working once blood glucose drops below the saturation level, so they do not push sugar too low.", rationale:"They also make the patient urinate more, which makes them good for blood pressure."},
     {t:"head", text:"Scorecard and safety"},
-    {t:"table", title:"Table No. 8 · SGLT2 inhibitors scorecard", head:["Parameter","Profile"], rows:[
-      ["**Examples**","**Empagliflozin**, **dapagliflozin**, **canagliflozin**, **ertugliflozin**"],
-      ["**Efficacy**","Intermediate to high"],
-      ["**Hypoglycemia**","No"],
-      ["**Weight change**","Weight loss (2–4 kg)"],
-      ["**CVS effects**","MACE benefit (empagliflozin, canagliflozin, and dapagliflozin, updated: it also has heart benefits). ==Heart failure benefit==: the diuretic effect reduces volume"],
-      ["**Renal effects**","==DKD benefit==: reduces hyperfiltration-induced fibrosis. eGFR < 20–25: contraindicated, no studies"],
-      ["**Cost**","High (about ₱70–₱200 per tablet, once daily)"],
-      ["**Mode of action**","Reduces glucose reclamation in the proximal tubule"],
-      ["**Pharmacokinetics**","Good oral bioavailability (60%–80%), ==unaffected by food==. {HL} Peak in 1–2 h. About 90% protein bound. Half-life about 12 h, suitable for ==once-daily dosing==. {HL} Glucuronidated into inactive metabolites excreted renally, with virtually no renal excretion of parent drug"],
-      ["**Adverse effects**","Nocturnal polyuria. Genital mycotic infections. Volume depletion (mild diuresis, hypotension). Bacterial UTIs, cystitis and pyelonephritis due to glucosuria (advise patients to stay hydrated). ==Euglycemic DKA=="],
-      ["**Contraindications**","eGFR < 20–25, DKA risk"]
-    ], widths:[24,76], pad:"snug", caption:"Good for the heart and the kidney: when the stem says heart failure or albuminuria, think of this row first."},
+    {t:"entity", kind:"Drug", name:"SGLT2 inhibitors", subtitle:"Oral, once daily · Table No. 8, SGLT2 inhibitors scorecard", rows:[
+      ["Examples","**Empagliflozin**, **dapagliflozin**, **canagliflozin**, **ertugliflozin**","key"],
+      ["Mechanism","Reduces glucose reclamation in the proximal tubule"],
+      ["Absorption","Good oral bioavailability (60%–80%), ==unaffected by food==. {HL} Peak in 1–2 h"],
+      ["Distribution","About 90% protein bound"],
+      ["Metabolism","Glucuronidated into inactive metabolites"],
+      ["Excretion","Inactive metabolites excreted renally, with virtually no renal excretion of parent drug"],
+      ["Half-life","About 12 h, suitable for ==once-daily dosing==. {HL}"],
+      ["Efficacy","Intermediate to high","interp"],
+      ["Hypoglycemia","No","clin"],
+      ["Weight change","Weight loss (2–4 kg)","interp"],
+      ["CVS effects","MACE benefit (empagliflozin, canagliflozin, and dapagliflozin, updated: it also has heart benefits). ==Heart failure benefit==: the diuretic effect reduces volume","interp"],
+      ["Renal effects","==DKD benefit==: reduces hyperfiltration-induced fibrosis. eGFR < 20–25: contraindicated, no studies","interp"],
+      ["Cost","High (about ₱70–₱200 per tablet, once daily)","interp"],
+      ["Adverse effects","Nocturnal polyuria. Genital mycotic infections. Volume depletion (mild diuresis, hypotension). Bacterial UTIs, cystitis and pyelonephritis due to glucosuria (advise patients to stay hydrated). ==Euglycemic DKA=="],
+      ["Contraindications","eGFR < 20–25, DKA risk"]
+    ], caption:"Good for the heart and the kidney: when the stem says heart failure or albuminuria, think of this row first."},
     {t:"note", label:"Doc said", text:"The drug lowers blood pressure through sodium and water loss and osmotic diuresis, and it rests the kidneys: \"pinapahinga niya yung kidney\"."},
     {t:"head", text:"Euglycemic DKA", lvl:2},
     {t:"prose", text:"With glucose reabsorption blocked, glucose is wasted in the urine, so blood sugar ==appears normal== while the cells lack glucose and shift to fat and protein breakdown, producing ketones. The danger is that the normal glucose reading hides the ketoacidosis. Katzung adds the behavioral half: a type 1 patient with a normal reading withholds or reduces insulin, and that insulin lack is what starts the ketosis, so the class ==should not be used in type 1 diabetes== or in very insulin-deficient type 2 patients. {BK}"},
@@ -17271,19 +17372,19 @@ var MOD = {
     ], caption:"The stomach and brain actions explain both the weight loss and the nausea."},
     {t:"prose", text:"GLP-1 stimulates insulin secretion, inhibits glucagon release, delays gastric emptying and reduces food intake. It ==normalizes both fasting and postprandial== insulin secretion and glucose: the lecture compares its fasting effect with metformin (biguanides) and its postprandial effect with the SGLT2 inhibitors. {HL}"},
     {t:"note", label:"AI suggests", text:"Take the SGLT2 inhibitor comparison as a memory aid only. SGLT2 inhibitors waste glucose whenever it is above the threshold, in both the fasting and the fed state. The classes Katzung describes as ==specifically postprandial== are repaglinide and nateglinide, the α-glucosidase inhibitors and pramlintide."},
-    {t:"table", title:"Table No. 9 · GLP-1 receptor agonists scorecard", head:["Parameter","Profile"], rows:[
-      ["**Examples**","**Dulaglutide**, **exenatide**, **lixisenatide**, **liraglutide**, **semaglutide** (marketed as Ozempic and Wegovy, same drug and manufacturer)"],
-      ["**Route**","Dulaglutide, exenatide, lixisenatide and liraglutide: SC. ==Semaglutide: oral and SC== (oral semaglutide is not yet available in the Philippines)"],
-      ["**Efficacy**","High to very high"],
-      ["**Hypoglycemia**","No"],
-      ["**Weight change**","Weight loss (3–5 kg in 4–6 months)"],
-      ["**CVS effects**","MACE benefit. Heart failure: positive (beneficial)"],
-      ["**Renal effects**","DKD benefit. No dose adjustments for dulaglutide, liraglutide and semaglutide"],
-      ["**Cost**","High (about ₱4,000/week, or ₱8,000–₱12,000/month for weekly injections)"],
-      ["**Mode of action**","Activates the ~~GLP-1 receptor~~, a class B GPCR of the glucagon receptor family, expressed in β-cells, peripheral and central nervous systems, heart and vasculature, kidney, lung and GI mucosa"],
-      ["**Indications**","T2DM, as monotherapy or as adjunctive therapy when glycemic targets are not met. Also noted under T1DM adjunct in lecture"],
-      ["**Adverse effects**","GI effects (nausea, vomiting). ==Pancreatitis==. {HL} Gallbladder disease (enhances gallbladder stone formation). Non-arteritic anterior ischemic optic neuropathy (NAION): ==painless vision loss in one eye=="]
-    ], widths:[24,76], pad:"snug", caption:"Heart, kidney and weight benefits together, paid for in cost and nausea."},
+    {t:"entity", kind:"Drug", name:"GLP-1 receptor agonists", subtitle:"Incretin mimetics · Table No. 9, GLP-1 receptor agonists scorecard", rows:[
+      ["Examples","**Dulaglutide**, **exenatide**, **lixisenatide**, **liraglutide**, **semaglutide** (marketed as Ozempic and Wegovy, same drug and manufacturer)","key"],
+      ["Mechanism","Activates the ~~GLP-1 receptor~~, a class B GPCR of the glucagon receptor family, expressed in β-cells, peripheral and central nervous systems, heart and vasculature, kidney, lung and GI mucosa"],
+      ["Indications","T2DM, as monotherapy or as adjunctive therapy when glycemic targets are not met. Also noted under T1DM adjunct in lecture"],
+      ["Route","Dulaglutide, exenatide, lixisenatide and liraglutide: SC. ==Semaglutide: oral and SC== (oral semaglutide is not yet available in the Philippines)"],
+      ["Efficacy","High to very high","interp"],
+      ["Hypoglycemia","No","clin"],
+      ["Weight change","Weight loss (3–5 kg in 4–6 months)","interp"],
+      ["CVS effects","MACE benefit. Heart failure: positive (beneficial)","interp"],
+      ["Renal effects","DKD benefit. No dose adjustments for dulaglutide, liraglutide and semaglutide","interp"],
+      ["Cost","High (about ₱4,000/week, or ₱8,000–₱12,000/month for weekly injections)","interp"],
+      ["Adverse effects","GI effects (nausea, vomiting). ==Pancreatitis==. {HL} Gallbladder disease (enhances gallbladder stone formation). Non-arteritic anterior ischemic optic neuropathy (NAION): ==painless vision loss in one eye=="]
+    ], caption:"Heart, kidney and weight benefits together, paid for in cost and nausea."},
     {t:"note", label:"Doc said", text:"If abdominal pain develops in a patient on a GLP-1 agonist, immediately order ==serum lipase==. Pancreatitis is reversible but potentially fatal, an ICU-level problem."},
     {t:"note", label:"Book note", text:"Katzung lists GLP-1 receptor agonists for type 2 diabetes only. The T1DM adjunct use is from the lecture (an old trans had \"GLP-1 inhibitors\" in that list, which was a slip for agonists). {BK}"},
     {t:"head", text:"Pharmacokinetics, drug by drug"},
@@ -17323,19 +17424,19 @@ var MOD = {
       {t:"Incretin levels rise", sub:"More than 2-fold"},
       {t:"More insulin, less glucagon", sub:"Only while glucose is high"}
     ], caption:"The ceiling is the patient's own GLP-1 output, which is why the class is weaker than the injected agonists and weight neutral."},
-    {t:"table", title:"Table No. 10 · DPP-4 inhibitors scorecard", head:["Parameter","Profile"], rows:[
-      ["**Efficacy**","Intermediate (generally weaker than metformin and others)"],
-      ["**Hypoglycemia**","No"],
-      ["**Weight change**","Neutral"],
-      ["**CVS effects**","Neutral. ==Saxagliptin increases heart failure risk=="],
-      ["**Renal effects**","Neutral in DKD. ==Linagliptin requires no renal dose adjustment== (biliary and fecal excretion) {HL}"],
-      ["**Cost**","High"],
-      ["**Effect on the enzyme**","Reduces DPP-4 activity by >95% for 12 hours, raising plasma incretin concentrations >2-fold"],
-      ["**Adverse effects**","No consistent adverse effects. Pancreatitis. Joint pains (patients may report \"rayuma\"). ==Bullous pemphigoid=="],
-      ["**Contraindications**","Liver failure (linagliptin and saxagliptin)"],
-      ["**Interactions**","Lower the saxagliptin dose with strong ~~CYP3A4~~ inhibitors: ketoconazole, atazanavir, clarithromycin, indinavir, itraconazole, nefazodone, nelfinavir, ritonavir, saquinavir, telithromycin"],
-      ["**Place in therapy**","Used only as adjuncts and for milder diabetes cases. Frequently co-formulated with SGLT2 inhibitors (empagliflozin/linagliptin, dapagliflozin/sitagliptin). Brand names mentioned: Jardiance (empagliflozin) and Forxiga (dapagliflozin)"]
-    ], widths:[24,76], pad:"snug", caption:"Mild, neutral and well tolerated: the drug for an elderly patient with a modest HbA1c and bad kidneys."},
+    {t:"entity", kind:"Drug", name:"DPP-4 inhibitors", subtitle:"Gliptins · Table No. 10, DPP-4 inhibitors scorecard", rows:[
+      ["Effect on the enzyme","Reduces DPP-4 activity by >95% for 12 hours, raising plasma incretin concentrations >2-fold","key"],
+      ["Place in therapy","Used only as adjuncts and for milder diabetes cases. Frequently co-formulated with SGLT2 inhibitors (empagliflozin/linagliptin, dapagliflozin/sitagliptin). Brand names mentioned: Jardiance (empagliflozin) and Forxiga (dapagliflozin)","clin"],
+      ["Efficacy","Intermediate (generally weaker than metformin and others)","interp"],
+      ["Hypoglycemia","No","clin"],
+      ["Weight change","Neutral","interp"],
+      ["CVS effects","Neutral. ==Saxagliptin increases heart failure risk==","interp"],
+      ["Renal effects","Neutral in DKD. ==Linagliptin requires no renal dose adjustment== (biliary and fecal excretion) {HL}","interp"],
+      ["Cost","High","interp"],
+      ["Adverse effects","No consistent adverse effects. Pancreatitis. Joint pains (patients may report \"rayuma\"). ==Bullous pemphigoid=="],
+      ["Contraindications","Liver failure (linagliptin and saxagliptin)"],
+      ["Interactions","Lower the saxagliptin dose with strong ~~CYP3A4~~ inhibitors: ketoconazole, atazanavir, clarithromycin, indinavir, itraconazole, nefazodone, nelfinavir, ritonavir, saquinavir, telithromycin"]
+    ], caption:"Mild, neutral and well tolerated: the drug for an elderly patient with a modest HbA1c and bad kidneys."},
     {t:"head", text:"The five gliptins compared"},
     {t:"table", title:"DPP-4 inhibitors side by side", head:["Drug","Binding to DPP-4","Elimination","Discriminator"], rows:[
       ["**Linagliptin**","Competitive","Extensively protein-bound, cleared by the ==hepatobiliary system==, little renal clearance","5 mg daily, ==no renal adjustment== {BK}"],
@@ -17370,18 +17471,18 @@ var MOD = {
       ["~~Adiponectin~~","~~GLUT1~~ and ~~GLUT4~~ expression","Preadipocyte-to-adipocyte differentiation"],
       ["Free fatty acids","Hepatic glucose output","~~Resistin~~","~~PAI-1~~, ~~MMP-9~~, ~~CRP~~ and ~~IL-6~~"]
     ], caption:"Adiponectin up and resistin down is the pair to remember: the good adipokine rises, the one named for resistance falls."},
-    {t:"table", title:"Table No. 11 · Thiazolidinediones scorecard", head:["Parameter","Profile"], rows:[
-      ["**Efficacy**","High"],
-      ["**Hypoglycemia**","No"],
-      ["**Weight change**","Weight gain"],
-      ["**CVS effects**","Pioglitazone: potential MACE benefit (helps burn atherosclerotic plaque). Rosiglitazone: neutral MACE. ==Both increase risk for heart failure== (water and fluid retention, the main reason for decreased use today)"],
-      ["**Renal effects**","DKD neutral. No dose adjustments needed, safe in renal insufficiency. Causes fluid retention"],
-      ["**Cost**","Low"],
-      ["**Pharmacokinetics**","Absorbed in 2–3 hours, ==unaffected by food==. {HL} Metabolized by the liver. Slow onset: maximal glycemic effects take ==1–3 months=="],
-      ["**Adverse effects**","Heart failure, fluid retention, fractures and osteoporosis, weight gain"],
-      ["**Contraindications**","Active hepatic disease, heart failure"],
-      ["**Interactions**","**Gemfibrozil** impedes TZD metabolism and can double plasma levels (dose reduction required)"]
-    ], widths:[24,76], pad:"snug", caption:"Water, weight and weak bones: the three W's of the adverse effects."},
+    {t:"entity", kind:"Drug", name:"Thiazolidinediones", subtitle:"PPAR-γ agonists · Table No. 11, Thiazolidinediones scorecard", rows:[
+      ["Pharmacokinetics","Absorbed in 2–3 hours, ==unaffected by food==. {HL} Metabolized by the liver. Slow onset: maximal glycemic effects take ==1–3 months=="],
+      ["Efficacy","High","interp"],
+      ["Hypoglycemia","No","clin"],
+      ["Weight change","Weight gain","interp"],
+      ["CVS effects","Pioglitazone: potential MACE benefit (helps burn atherosclerotic plaque). Rosiglitazone: neutral MACE. ==Both increase risk for heart failure== (water and fluid retention, the main reason for decreased use today)","interp"],
+      ["Renal effects","DKD neutral. No dose adjustments needed, safe in renal insufficiency. Causes fluid retention","interp"],
+      ["Cost","Low","interp"],
+      ["Adverse effects","Heart failure, fluid retention, fractures and osteoporosis, weight gain"],
+      ["Contraindications","Active hepatic disease, heart failure"],
+      ["Interactions","**Gemfibrozil** impedes TZD metabolism and can double plasma levels (dose reduction required)"]
+    ], caption:"Water, weight and weak bones: the three W's of the adverse effects."},
     {t:"head", text:"Pioglitazone versus rosiglitazone"},
     {t:"table", title:"Pioglitazone versus rosiglitazone", head:["Feature","Pioglitazone","Rosiglitazone"], rows:[
       ["Receptor","PPAR-γ with some PPAR-α activity","PPAR-γ"],
@@ -17445,18 +17546,22 @@ var MOD = {
     {t:"head", text:"Sulfonylureas"},
     {t:"prose", text:"A **sulfonylurea** is a ==secretagogue==: it increases insulin secretion by binding to a 140 kDa high-affinity ~~sulfonylurea receptor (SUR1)~~ associated with the β-cell inward-rectifier ATP-sensitive potassium channel. Binding blocks potassium efflux, intracellular K⁺ rises, the membrane depolarizes, voltage-gated calcium channels open, intracellular Ca²⁺ rises and insulin is released."},
     {t:"note", label:"Clinical pearl", text:"==Hypoglycemia is worse than hyperglycemia.== Clinicians must avoid iatrogenic hypoglycemia."},
-    {t:"table", title:"Table No. 12 · Sulfonylureas scorecard", head:["Parameter","Profile"], rows:[
-      ["**Examples**","**Glyburide**, **glipizide**, **glimepiride**, **gliclazide**"],
-      ["**Efficacy**","High"],
-      ["**Hypoglycemia**","==Yes=="],
-      ["**Weight change**","Weight gain"],
-      ["**CVS effects**","MACE and HF: neutral"],
-      ["**Renal effects**","DKD: neutral. Not recommended in CKD"],
-      ["**Cost**","Low"],
-      ["**Pharmacokinetics**","Effectively absorbed from the GI tract. ==Largely protein-bound (90%–99%)==, so it stays longer in the body. {HL} Short half-lives (3–5 hours) but a duration of action of 12–24 hours, and still often dosed BID or TID in clinical practice. Metabolized by the liver and excreted in the urine"],
-      ["**Adverse effects**","Hypoglycemia. FDA warning for increased cardiovascular risk (**tolbutamide** and **glyburide**)"],
-      ["**Contraindications**","==T1DM== (no endogenous insulin, so ineffective). Pregnancy and lactation (teratogenic effects). Significant hepatic or renal insufficiency (CKD)"]
-    ], widths:[24,76], pad:"snug", caption:"Cheap and strong, but it needs a working β cell and it does not know when to stop."},
+    {t:"entity", kind:"Drug", name:"Sulfonylureas", subtitle:"Insulin secretagogues · Table No. 12, Sulfonylureas scorecard", rows:[
+      ["Examples","**Glyburide**, **glipizide**, **glimepiride**, **gliclazide**","key"],
+      ["Absorption","Effectively absorbed from the GI tract"],
+      ["Distribution","==Largely protein-bound (90%–99%)==, so it stays longer in the body. {HL}"],
+      ["Metabolism","Metabolized by the liver"],
+      ["Excretion","Excreted in the urine"],
+      ["Half-life and duration","Short half-lives (3–5 hours) but a duration of action of 12–24 hours, and still often dosed BID or TID in clinical practice"],
+      ["Efficacy","High","interp"],
+      ["Hypoglycemia","==Yes==","danger"],
+      ["Weight change","Weight gain","interp"],
+      ["CVS effects","MACE and HF: neutral","interp"],
+      ["Renal effects","DKD: neutral. Not recommended in CKD","interp"],
+      ["Cost","Low","interp"],
+      ["Adverse effects","Hypoglycemia. FDA warning for increased cardiovascular risk (**tolbutamide** and **glyburide**)"],
+      ["Contraindications","==T1DM== (no endogenous insulin, so ineffective). Pregnancy and lactation (teratogenic effects). Significant hepatic or renal insufficiency (CKD)"]
+    ], caption:"Cheap and strong, but it needs a working β cell and it does not know when to stop."},
     {t:"head", text:"Drug interactions of sulfonylureas", lvl:2},
     {t:"table", title:"What pushes a sulfonylurea too far or not far enough", head:["Direction","How","Drugs"], rows:[
       ["**Enhanced effect (hypoglycemia risk)**","Decreased hepatic metabolism, decreased renal excretion, or displacement from plasma proteins","Sulfonamides, clofibrate, salicylates, ethanol, androgens, anticoagulants, azole antifungals (fluconazole), chloramphenicol, fenfluramine, gemfibrozil, H2 antagonists, magnesium salts, methyldopa, MAOIs, probenecid, sulfinpyrazone, tricyclic antidepressants, urinary acidifiers"],
@@ -17507,33 +17612,39 @@ var MOD = {
       ["**Own adverse effect**","Mild-to-moderate hepatic transaminase elevations, especially above 300 mg/d {BK}","None singled out","None singled out"],
       ["**Dose**","50 mg twice daily before meals, up to 100 mg three times a day {BK}","25 mg three times a day, usually 50 mg three times a day {BK}","Available in Japan, Korea and India {BK}"]
     ], widths:[18,30,32,20], pad:"snug", minW:640, caption:"Acarbose stays in the gut, miglitol gets into the blood and must leave by the kidney."},
-    {t:"list", items:[
-      "**Indications**: adjuncts to diet and exercise in T2DM patients not reaching glycemic targets, with other oral antidiabetic agents or insulin.",
-      "**Class adverse effects**: malabsorption, flatulence, watery diarrhea, abdominal bloating and rare cutaneous hypersensitivity.",
-      "Because AGIs block intestinal absorption, they can also impair the absorption of other co-administered drugs.",
-      "==Treat hypoglycemia with glucose (dextrose), not sucrose==: sucrose breakdown may be blocked. This matters when an AGI is combined with a secretagogue or insulin. {BK}"
+    {t:"entity", kind:"Drug", name:"Alpha-glucosidase inhibitors", subtitle:"Acarbose, miglitol, voglibose · oral", rows:[
+      ["Indications","Adjuncts to diet and exercise in T2DM patients not reaching glycemic targets, with other oral antidiabetic agents or insulin"],
+      ["Adverse effects","**Class adverse effects**: malabsorption, flatulence, watery diarrhea, abdominal bloating and rare cutaneous hypersensitivity"],
+      ["Interactions","Because AGIs block intestinal absorption, they can also impair the absorption of other co-administered drugs"],
+      ["Pitfall","==Treat hypoglycemia with glucose (dextrose), not sucrose==: sucrose breakdown may be blocked. This matters when an AGI is combined with a secretagogue or insulin. {BK}"]
     ]},
     {t:"head", text:"Pramlintide (amylin analogue)"},
     {t:"prose", text:"~~Islet amyloid polypeptide (amylin)~~ is a 37-amino-acid peptide produced in pancreatic β-cells and ==co-secreted with insulin==. **Pramlintide** is a synthetic amylin analog with amino acid modifications to improve bioavailability (Bower and Hay, 2016). It acts on amylin receptors in specific regions of the hindbrain to reduce glucagon secretion, delay gastric emptying and promote satiety."},
-    {t:"table", title:"Table No. 15 · Pramlintide scorecard", head:["Parameter","Profile"], rows:[
-      ["**Efficacy**","Intermediate to low (modest HbA1c reduction of 0.3%–0.4%)"],
-      ["**Hypoglycemia**","==Yes==. Alone it does not lower blood glucose, but adding it to mealtime insulin increases the risk of hypoglycemia, occasionally severe"],
-      ["**Weight change**","Weight loss (about 1 kg), due to impaired absorption and diarrhea"],
-      ["**Indications**","Adjunct in ==T1DM and T2DM== patients taking mealtime insulin. Also evaluated for weight loss in nondiabetic individuals"],
-      ["**Insulin and glucagon**","Neutral effect on insulin secretion, decreases glucagon secretion"],
-      ["**Kidney**","Can be used in moderate renal disease (CrCl > 20 mL/min)"],
-      ["**Contraindications**","==Gastroparesis== or other GI motility disorders. Pregnancy Category C"],
-      ["**Key adverse effects**","Nausea and hypoglycemia"],
-      ["**Other effects**","↓ osteoclast and ↑ osteoblast activity, ↑ vasodilation and ↑ renin activity"],
-      ["**Practical points**","SC immediately before eating, 15 to 60 mcg in type 1 and 60 to 120 mcg in type 2. ==Cut mealtime insulin by 50% or more when starting==. Use a separate syringe, never mixed with insulin {BK}"]
-    ], widths:[24,76], pad:"snug", caption:"The only non-insulin drug in this module Katzung lists for type 1 as well as type 2."},
+    {t:"entity", kind:"Drug", name:"Pramlintide", subtitle:"Amylin analogue, SC · Table No. 15, Pramlintide scorecard", rows:[
+      ["Effect on insulin and glucagon","Neutral effect on insulin secretion, decreases glucagon secretion","key"],
+      ["Indications","Adjunct in ==T1DM and T2DM== patients taking mealtime insulin. Also evaluated for weight loss in nondiabetic individuals"],
+      ["Efficacy","Intermediate to low (modest HbA1c reduction of 0.3%–0.4%)","interp"],
+      ["Hypoglycemia","==Yes==. Alone it does not lower blood glucose, but adding it to mealtime insulin increases the risk of hypoglycemia, occasionally severe","danger"],
+      ["Weight change","Weight loss (about 1 kg), due to impaired absorption and diarrhea","interp"],
+      ["Renal effects","Can be used in moderate renal disease (CrCl > 20 mL/min)","interp"],
+      ["Adverse effects","Nausea and hypoglycemia"],
+      ["Other effects","↓ osteoclast and ↑ osteoblast activity, ↑ vasodilation and ↑ renin activity","bio"],
+      ["Contraindications","==Gastroparesis== or other GI motility disorders. Pregnancy Category C"],
+      ["Dose and practical points","SC immediately before eating, 15 to 60 mcg in type 1 and 60 to 120 mcg in type 2. ==Cut mealtime insulin by 50% or more when starting==. Use a separate syringe, never mixed with insulin {BK}","pk"]
+    ], caption:"The only non-insulin drug in this module Katzung lists for type 1 as well as type 2."},
     {t:"note", label:"AI suggests", text:"The trans credits the weight loss to \"impaired absorption and diarrhea\". Its own mode of action gives a better reason: ==satiety and slower gastric emptying==. Katzung agrees that the drug centrally decreases appetite."},
     {t:"note", label:"Trap", text:"Pramlintide slows gastric emptying, so oral sugar works late when this patient becomes hypoglycemic. {BK}"},
     {t:"head", text:"Minor agents (Katzung)", lvl:2},
-    {t:"table", title:"Two borrowed drugs with modest effect", head:["Drug","Original class","HbA1c fall","Adverse effects"], rows:[
-      ["**Colesevelam**","Bile acid sequestrant","0.3–0.5%","Constipation, indigestion, flatulence. Can worsen hypertriglyceridemia {BK}"],
-      ["**Bromocriptine**","Dopamine D2 agonist","0–0.2% from baseline","Nausea, fatigue, dizziness, vomiting, headache {BK}"]
-    ], widths:[20,26,20,34], pad:"snug", minW:540, caption:"Bromocriptine matches the \"loss of morning dopamine surge\" in the Egregious Eleven. Katzung calls the use of both in diabetes questionable."},
+    {t:"entity", kind:"Drug", name:"Colesevelam", subtitle:"Bile acid sequestrant", rows:[
+      ["Original class","Bile acid sequestrant","key"],
+      ["Efficacy","Modest effect: HbA1c fall 0.3–0.5%","interp"],
+      ["Adverse effects","Constipation, indigestion, flatulence. Can worsen hypertriglyceridemia {BK}"]
+    ], caption:"A borrowed drug: Katzung calls its use in diabetes questionable."},
+    {t:"entity", kind:"Drug", name:"Bromocriptine", subtitle:"Dopamine D2 agonist", rows:[
+      ["Original class","Dopamine D2 agonist","key"],
+      ["Efficacy","Modest effect: HbA1c fall 0–0.2% from baseline","interp"],
+      ["Adverse effects","Nausea, fatigue, dizziness, vomiting, headache {BK}"]
+    ], caption:"Matches the \"loss of morning dopamine surge\" in the Egregious Eleven. A borrowed drug: Katzung calls its use in diabetes questionable."},
     {t:"case", label:"Why?", prompt:"1. Why do AGIs cause flatulence and watery diarrhea? 2. Why give dextrose and not table sugar to a hypoglycemic patient on acarbose plus glipizide? 3. Why is pramlintide contraindicated in gastroparesis?", answer:"1. Because undigested carbohydrate is fermented by colonic bacteria and holds water in the lumen. 2. Because acarbose blocks the breakdown of sucrose, while dextrose is already glucose. 3. Because it slows a stomach that is already too slow.", rationale:"1. Fermentation gives CO₂, hence bloating and flatulence, and the osmotic shift gives the watery stool. 2. Table sugar is a disaccharide that needs α-glucosidase before it can be absorbed, so rescue would be delayed. 3. Delayed gastric emptying is part of its mechanism, so nausea worsens and the absorption of food and rescue sugar becomes unpredictable."}
   ]},
   /* ================= XII ================= */
@@ -18445,11 +18556,11 @@ var MOD = {
     {t:"prose", text:"**Excess mineralocorticoid effects** are ==hypertension, edema, hypokalemia and metabolic alkalosis==."},
     {t:"note", label:"Book note", text:"**Primary aldosteronism** usually comes from an adrenal adenoma, and less often from hyperplastic glands or a malignant tumor. It gives hypertension, weakness and tetany from potassium loss. Plasma renin activity and angiotensin II are ==low (suppressed)==, unlike secondary aldosteronism, so it is detected by an increased ratio of plasma aldosterone to renin. {BK}"},
     {t:"head", text:"Adrenal androgens"},
-    {t:"list", items:[
-      "**DHEA, DHEA-S and androstenedione** are weak androgens produced in the adrenal cortex.",
-      "They are precursors of the potent sex hormones testosterone and estradiol.",
-      "**DHEA supplementation** is for selected patients, e.g., women with adrenal insufficiency.",
-      "**Adverse effects** of DHEA: acne, hirsutism."
+    {t:"entity", kind:"Drug", name:"DHEA", subtitle:"Adrenal androgen · supplement", rows:[
+      ["What it is","**DHEA, DHEA-S and androstenedione** are weak androgens produced in the adrenal cortex"],
+      ["Role","They are precursors of the potent sex hormones testosterone and estradiol","key"],
+      ["Indications","**DHEA supplementation** is for selected patients, e.g., women with adrenal insufficiency"],
+      ["Adverse effects","**Adverse effects** of DHEA: acne, hirsutism"]
     ]},
     {t:"note", label:"Book note", text:"Adrenal androgens are the major precursors of estrogen in women after menopause. There is no evidence to support DHEA use to increase muscle strength or improve memory. {BK}"},
     {t:"case", label:"Why?", prompt:"1. Why does aldosterone excess cause alkalosis as well as hypokalemia? 2. Why is renin low in primary aldosteronism? 3. Why can DHEA cause acne if it is only a weak androgen?", answer:"1. Aldosterone also drives hydrogen ion secretion through the alpha-intercalated cells. 2. The gland makes aldosterone on its own, the volume expands, and the expanded volume switches off RAAS. 3. Peripheral tissues convert it to testosterone.", rationale:"1. Aldosterone moves three ions together. 2. Feedback always silences the signal above an autonomous gland. 3. A weak hormone matters when tissues can convert it to a strong one."}
