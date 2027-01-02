@@ -25060,6 +25060,15 @@ class Component extends DCLogic {
 }
 
 </script>
+<script data-drug-maps>
+/* Opens a module's drug map from its title card. Add one line per new map. */
+(function(){var MAPS={"Thyroid Hormones and Antithyroid Drugs":"PHARM20-M3-Drug-Map.html"};
+function place(){var t=document.querySelector('[data-mr-title]'),old=document.getElementById('rv-drug-map'),u=t&&MAPS[t.textContent.trim()];
+if(!u){if(old)old.remove();return}if(old&&old.parentElement===t.parentElement&&old.getAttribute('href')===u)return;if(old)old.remove();
+var a=document.createElement('a');a.id='rv-drug-map';a.href=u;a.textContent='Open the drug map →';
+a.setAttribute('style','display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;box-sizing:border-box;margin-top:14px;padding:10px 18px;border-radius:999px;background:#fff;color:#3B2399;font:700 14px system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.22)');t.parentElement.appendChild(a)}
+function go(){place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true,characterData:true})}document.body?go():document.addEventListener('DOMContentLoaded',go)})();
+</script>
 <script data-hub-link>
 (function(){var a=document.createElement('a');a.href='index.html#prelims/PHARM20';a.textContent='← All subjects';a.id='rv-all-subjects';
 a.setAttribute('style','flex:0 0 auto;display:inline-flex;align-items:center;font:600 13px system-ui,-apple-system,sans-serif;padding:9px 13px;border-radius:999px;background:rgba(27,26,30,.88);color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.12);white-space:nowrap');
