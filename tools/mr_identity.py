@@ -122,8 +122,34 @@ def why(t):
     a=t.index('<sc-if value="{{ b.isMultiA }}">'); b=t.index('</sc-if>',a)+8
     t=t[:a]+'<sc-if value="{{ b.isMultiA }}"><div data-why-list="" style="display:flex;flex-direction:column"><sc-for list="{{ b.aList }}" as="q" hint-placeholder-count="2"><div style="{{ q.row }}"><span style="{{ q.badge }}">{{ q.n }}</span><div style="min-width:0;flex:1"><span data-why-t="">{{ q.t }}</span><sc-if value="{{ q.hasMore }}"><div data-why-more="">'+parts.replace('b.rationaleParts','q.moreParts')+'</div></sc-if></div></div></sc-for></div></sc-if>'+t[b:]
     k=t.rindex('</body>'); return t[:k]+WHY_CSS+'\n'+t[k:]
+# ---- Live rules for the med-reviewer skill (Azel, Jan 2027: no more skill uploads for small updates).
+# When this runs inside a skill working copy (setup patch 29 downloads it from this repo on every build) it adds the
+# rules below to references/CONTENT-SPEC.md and its checks to scripts/audit.mjs. Add a new writing rule HERE, not in the skill.
+RULES="""
+## Live rules (loaded from tools/mr_identity.py in the 2nd sem repo; user rules, they win over the text above)
+
+- **Each explanation sits under its own number (user rule, Jan 2027).** In every multi-question `case` block (`Why?`,
+  Question, quiz), write `prompt`, `answer` and `rationale` with the same numbers: `answer` "1. ... 2. ..." is one short,
+  concise sentence per question (shown bold); `rationale` "1. ... 2. ..." is the deeper level of each (shown right under
+  that answer). Never one unnumbered paragraph covering several questions, and no "Level two:" label.
+"""
+AUDIT_AT="      if (b.t === 'figure' && !b.slot) issues.push(where + ' figure without slot');"
+AUDIT="""      /* MR-LIVE why numbers */ if (b.t === 'case' && /^\\W*1[.)]\\s[\\s\\S]*\\s\\(?2[.)]\\s/.test(b.answer || '') && b.rationale && !/^\\W*\\d[.)]\\s/.test(b.rationale)) issues.push(where + ' numbered answers need a numbered rationale: write "1. ... 2. ..." so each explanation sits under its own answer');"""
+def skill_rules(shell):
+    import os
+    root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(shell))))
+    spec,aud=os.path.join(root,'references','CONTENT-SPEC.md'),os.path.join(root,'scripts','audit.mjs')
+    if not (os.path.isfile(spec) and os.path.isfile(aud)): return
+    t=open(spec,encoding='utf-8').read().split('\n## Live rules (')[0].rstrip()+'\n'
+    open(spec,'w',encoding='utf-8').write(t+RULES)
+    a=open(aud,encoding='utf-8').read()
+    a=re.sub(r'\n      /\* MR-LIVE [^\n]*','',a)
+    if a.count(AUDIT_AT)==1: a=a.replace(AUDIT_AT,AUDIT_AT+'\n'+AUDIT)
+    else: print('note: audit.mjs anchor not found, live check skipped')
+    open(aud,'w',encoding='utf-8').write(a)
 if __name__=='__main__':
     for f in sys.argv[1:]:
         s=open(f,encoding='utf-8',newline='').read(); n=why(patch(s))
         if n!=s: open(f,'w',encoding='utf-8',newline='').write(n)
+        if f.endswith('ReviewerShell.dc.html'): skill_rules(f)
         print('patched' if n!=s else 'already',f)
